@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "policy": "policies/date-condition-birthdate-or-deathdate.json",
+  "tags": [
+    "conditions",
+    "date"
+  ],
+  "cases": [
+    {
+      "id": "conditions/birthdate-or-deathdate-born-on",
+      "text": "Pat Avery was born on 04/12/1961 in Dover.",
+      "expect": {
+        "spans": [
+          {
+            "start": 22,
+            "end": 32,
+            "type": "date",
+            "text": "04/12/1961"
+          }
+        ],
+        "filtered_text": "Pat Avery was born on 1961 in Dover."
+      },
+      "rationale": [
+        "A birth date satisfies the combined class."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/birthdate-or-deathdate-died-on",
+      "text": "Pat Avery died on 04/12/2021 in Dover.",
+      "expect": {
+        "spans": [
+          {
+            "start": 18,
+            "end": 28,
+            "type": "date",
+            "text": "04/12/2021"
+          }
+        ],
+        "filtered_text": "Pat Avery died on 2021 in Dover."
+      },
+      "rationale": [
+        "A death date satisfies the combined class."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/birthdate-or-deathdate-hearing-falls-through",
+      "text": "The hearing is set for 03/02/2026 at noon.",
+      "expect": {
+        "spans": [
+          {
+            "start": 23,
+            "end": 33,
+            "type": "date",
+            "text": "03/02/2026"
+          }
+        ],
+        "filtered_text": "The hearing is set for {{{REDACTED-date}}} at noon."
+      },
+      "rationale": [
+        "A date that is neither does not satisfy it."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}
