@@ -1,0 +1,13 @@
+{
+  "name": "zip-code-static-replace-singular-key",
+  "identifiers": {
+    "zipCode": {
+      "zipCodeFilterStrategy": [
+        {
+          "strategy": "STATIC_REPLACE",
+          "staticReplacement": "ZIPCODE"
+        }
+      ]
+    }
+  }
+}

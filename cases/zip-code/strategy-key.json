@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "tags": [
+    "regex",
+    "zip-code",
+    "policy"
+  ],
+  "cases": [
+    {
+      "id": "zip-code/canonical-strategy-key",
+      "text": "zip 90210 ok",
+      "policy": "policies/zip-code-static-replace.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 9,
+            "type": "zip-code",
+            "text": "90210"
+          }
+        ],
+        "filtered_text": "zip ZIPCODE ok"
+      },
+      "rationale": [
+        "zipCodeFilterStrategies is the ZIP code filter's strategies key, plural like every other filter's.",
+        "The strategy is STATIC_REPLACE rather than REDACT so the case shows the strategies list was read: a policy whose strategies were ignored would fall back to the default REDACT and give a different output."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/deprecated-strategy-key",
+      "text": "zip 90210 ok",
+      "policy": "policies/zip-code-static-replace-singular-key.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 9,
+            "type": "zip-code",
+            "text": "90210"
+          }
+        ],
+        "filtered_text": "zip ZIPCODE ok"
+      },
+      "rationale": [
+        "zipCodeFilterStrategy, singular, is a deprecated spelling that implementations still accept so policies written for earlier releases keep working. Retire this case when the spelling is removed.",
+        "The strategy is STATIC_REPLACE rather than REDACT so the case shows the strategies list was read: a policy whose strategies were ignored would fall back to the default REDACT and give a different output."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

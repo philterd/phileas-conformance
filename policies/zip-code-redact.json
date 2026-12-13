@@ -2,7 +2,7 @@
   "name": "zip-code-redact",
   "identifiers": {
     "zipCode": {
-      "zipCodeFilterStrategy": [
+      "zipCodeFilterStrategies": [
         {
           "strategy": "REDACT"
         }
