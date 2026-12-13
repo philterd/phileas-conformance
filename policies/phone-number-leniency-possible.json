@@ -1,0 +1,13 @@
+{
+  "name": "phone-number-leniency-possible",
+  "identifiers": {
+    "phoneNumber": {
+      "phoneNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "leniency": "POSSIBLE"
+    }
+  }
+}

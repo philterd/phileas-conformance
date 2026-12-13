@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "tags": [
+    "regex",
+    "options",
+    "tracking-number"
+  ],
+  "cases": [
+    {
+      "id": "tracking-number/all-carriers-ups",
+      "text": "tracking 1Z9YF1280343418566",
+      "policy": "policies/tracking-number-all-carriers.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 27,
+            "type": "tracking-number",
+            "text": "1Z9YF1280343418566"
+          }
+        ],
+        "filtered_text": "tracking {{{REDACTED-tracking-number}}}"
+      },
+      "rationale": [
+        "With every carrier on, a UPS 1Z number is detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/all-carriers-fedex",
+      "text": "tracking 123456789012345",
+      "policy": "policies/tracking-number-all-carriers.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 24,
+            "type": "tracking-number",
+            "text": "123456789012345"
+          }
+        ],
+        "filtered_text": "tracking {{{REDACTED-tracking-number}}}"
+      },
+      "rationale": [
+        "With every carrier on, a 15-digit FedEx number is detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/all-carriers-usps",
+      "text": "tracking EA123456789US",
+      "policy": "policies/tracking-number-all-carriers.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 22,
+            "type": "tracking-number",
+            "text": "EA123456789US"
+          }
+        ],
+        "filtered_text": "tracking {{{REDACTED-tracking-number}}}"
+      },
+      "rationale": [
+        "With every carrier on, a USPS international number (two letters, nine digits, US) is detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/ups-off",
+      "text": "tracking 1Z9YF1280343418566",
+      "policy": "policies/tracking-number-without-ups.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "tracking 1Z9YF1280343418566"
+      },
+      "rationale": [
+        "ups is false, so the UPS number of tracking-number/all-carriers-ups is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/ups-off-keeps-other-carriers",
+      "text": "tracking 123456789012345 and EA123456789US",
+      "policy": "policies/tracking-number-without-ups.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 24,
+            "type": "tracking-number",
+            "text": "123456789012345"
+          },
+          {
+            "start": 29,
+            "end": 42,
+            "type": "tracking-number",
+            "text": "EA123456789US"
+          }
+        ],
+        "filtered_text": "tracking {{{REDACTED-tracking-number}}} and {{{REDACTED-tracking-number}}}"
+      },
+      "rationale": [
+        "ups is false, which turns off only the UPS patterns: FedEx and USPS numbers are still detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/fedex-off",
+      "text": "tracking 123456789012345",
+      "policy": "policies/tracking-number-without-fedex.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "tracking 123456789012345"
+      },
+      "rationale": [
+        "fedex is false, so the 15-digit FedEx number of tracking-number/all-carriers-fedex is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/fedex-off-keeps-other-carriers",
+      "text": "tracking 1Z9YF1280343418566 and EA123456789US",
+      "policy": "policies/tracking-number-without-fedex.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 27,
+            "type": "tracking-number",
+            "text": "1Z9YF1280343418566"
+          },
+          {
+            "start": 32,
+            "end": 45,
+            "type": "tracking-number",
+            "text": "EA123456789US"
+          }
+        ],
+        "filtered_text": "tracking {{{REDACTED-tracking-number}}} and {{{REDACTED-tracking-number}}}"
+      },
+      "rationale": [
+        "fedex is false, which turns off only the FedEx patterns."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/usps-off",
+      "text": "tracking EA123456789US",
+      "policy": "policies/tracking-number-without-usps.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "tracking EA123456789US"
+      },
+      "rationale": [
+        "usps is false, so the USPS number of tracking-number/all-carriers-usps is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/usps-off-keeps-other-carriers",
+      "text": "tracking 1Z9YF1280343418566 and 123456789012345",
+      "policy": "policies/tracking-number-without-usps.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 27,
+            "type": "tracking-number",
+            "text": "1Z9YF1280343418566"
+          },
+          {
+            "start": 32,
+            "end": 47,
+            "type": "tracking-number",
+            "text": "123456789012345"
+          }
+        ],
+        "filtered_text": "tracking {{{REDACTED-tracking-number}}} and {{{REDACTED-tracking-number}}}"
+      },
+      "rationale": [
+        "usps is false, which turns off only the USPS patterns."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

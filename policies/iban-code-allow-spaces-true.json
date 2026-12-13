@@ -1,0 +1,13 @@
+{
+  "name": "iban-code-allow-spaces-true",
+  "identifiers": {
+    "ibanCode": {
+      "ibanCodeFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "allowSpaces": true
+    }
+  }
+}

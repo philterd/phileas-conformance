@@ -1,0 +1,15 @@
+{
+  "name": "tracking-number-without-fedex",
+  "identifiers": {
+    "trackingNumber": {
+      "trackingNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "ups": true,
+      "fedex": false,
+      "usps": true
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "tags": [
+    "regex",
+    "options",
+    "iban-code"
+  ],
+  "cases": [
+    {
+      "id": "iban-code/only-valid-rejects-bad-check-digits",
+      "text": "IBAN GB82WEST12345698765433 ok",
+      "policy": "policies/iban-code-only-valid-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "IBAN GB82WEST12345698765433 ok"
+      },
+      "rationale": [
+        "onlyValidIBANCodes is true: the last digit of a valid IBAN (GB82WEST12345698765432) is changed, so the mod-97 check fails and it is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/any-keeps-bad-check-digits",
+      "text": "IBAN GB82WEST12345698765433 ok",
+      "policy": "policies/iban-code-only-valid-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 27,
+            "type": "iban-code",
+            "text": "GB82WEST12345698765433"
+          }
+        ],
+        "filtered_text": "IBAN {{{REDACTED-iban-code}}} ok"
+      },
+      "rationale": [
+        "onlyValidIBANCodes is false: the same value as iban-code/only-valid-rejects-bad-check-digits is detected by its shape alone."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/spaces-allowed",
+      "text": "IBAN GB82 WEST 1234 5698 7654 32 ok",
+      "policy": "policies/iban-code-allow-spaces-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 32,
+            "type": "iban-code",
+            "text": "GB82 WEST 1234 5698 7654 32"
+          }
+        ],
+        "filtered_text": "IBAN {{{REDACTED-iban-code}}} ok"
+      },
+      "rationale": [
+        "allowSpaces is true: an IBAN printed in groups of four is detected whole."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/spaces-not-allowed",
+      "text": "IBAN GB82 WEST 1234 5698 7654 32 ok",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "IBAN GB82 WEST 1234 5698 7654 32 ok"
+      },
+      "rationale": [
+        "allowSpaces is false: only IBANs written without spaces are detected, so the printed form is not."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/unspaced-with-spaces-not-allowed",
+      "text": "IBAN GB82WEST12345698765432 ok",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 27,
+            "type": "iban-code",
+            "text": "GB82WEST12345698765432"
+          }
+        ],
+        "filtered_text": "IBAN {{{REDACTED-iban-code}}} ok"
+      },
+      "rationale": [
+        "allowSpaces is false, and an IBAN written without spaces is still detected."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

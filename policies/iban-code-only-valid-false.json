@@ -1,0 +1,13 @@
+{
+  "name": "iban-code-only-valid-false",
+  "identifiers": {
+    "ibanCode": {
+      "ibanCodeFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "onlyValidIBANCodes": false
+    }
+  }
+}

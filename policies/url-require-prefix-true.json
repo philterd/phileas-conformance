@@ -1,0 +1,13 @@
+{
+  "name": "url-require-prefix-true",
+  "identifiers": {
+    "url": {
+      "urlFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "requireHttpWwwPrefix": true
+    }
+  }
+}

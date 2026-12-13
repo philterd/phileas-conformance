@@ -1,0 +1,13 @@
+{
+  "name": "credit-card-word-boundaries-false",
+  "identifiers": {
+    "creditCard": {
+      "creditCardFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "onlyWordBoundaries": false
+    }
+  }
+}

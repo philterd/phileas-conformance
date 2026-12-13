@@ -1,0 +1,13 @@
+{
+  "name": "email-address-valid-tlds-true",
+  "identifiers": {
+    "emailAddress": {
+      "emailAddressFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "onlyValidTLDs": true
+    }
+  }
+}

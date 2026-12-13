@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "tags": [
+    "regex",
+    "options",
+    "credit-card"
+  ],
+  "cases": [
+    {
+      "id": "credit-card/only-valid-rejects-failed-luhn",
+      "text": "card 4111111111111112 on file",
+      "policy": "policies/credit-card-only-valid-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "card 4111111111111112 on file"
+      },
+      "rationale": [
+        "onlyValidCreditCardNumbers is true: 4111111111111112 fails the Luhn check, so it is not a card number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/any-number-keeps-failed-luhn",
+      "text": "card 4111111111111112 on file",
+      "policy": "policies/credit-card-only-valid-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 21,
+            "type": "credit-card",
+            "text": "4111111111111112"
+          }
+        ],
+        "filtered_text": "card {{{REDACTED-credit-card}}} on file"
+      },
+      "rationale": [
+        "onlyValidCreditCardNumbers is false: a number of card shape is detected even though it fails the Luhn check, the same input as credit-card/only-valid-rejects-failed-luhn."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/timestamp-kept-when-not-ignored",
+      "text": "logged at 1500000000008 ok",
+      "policy": "policies/credit-card-any-number-timestamps-kept.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 23,
+            "type": "credit-card",
+            "text": "1500000000008"
+          }
+        ],
+        "filtered_text": "logged at {{{REDACTED-credit-card}}} ok"
+      },
+      "rationale": [
+        "onlyValidCreditCardNumbers is false and ignoreWhenInUnixTimestamp is false, so a 13-digit number that passes the Luhn check is detected.",
+        "1500000000008 is also a Unix timestamp in milliseconds (July 2017)."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/timestamp-ignored",
+      "text": "logged at 1500000000008 ok",
+      "policy": "policies/credit-card-any-number-timestamps-ignored.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "logged at 1500000000008 ok"
+      },
+      "rationale": [
+        "ignoreWhenInUnixTimestamp is true: the same number as credit-card/timestamp-kept-when-not-ignored has the shape of a Unix timestamp in milliseconds, so it is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/word-boundaries-required",
+      "text": "card x4111111111111111y",
+      "policy": "policies/credit-card-word-boundaries-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "card x4111111111111111y"
+      },
+      "rationale": [
+        "onlyWordBoundaries is true: a card number joined to letters on both sides is part of a longer token, so it is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/word-boundaries-not-required",
+      "text": "card x4111111111111111y",
+      "policy": "policies/credit-card-word-boundaries-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 22,
+            "type": "credit-card",
+            "text": "4111111111111111"
+          }
+        ],
+        "filtered_text": "card x{{{REDACTED-credit-card}}}y"
+      },
+      "rationale": [
+        "onlyWordBoundaries is false: the characters around a 13 to 16 digit number are ignored, so the card number is found inside the longer token."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "tags": [
+    "phone",
+    "options",
+    "phone-number"
+  ],
+  "cases": [
+    {
+      "id": "phone-number/leniency-possible-keeps-unassigned-area-code",
+      "text": "call 123-456-7890 now",
+      "policy": "policies/phone-number-leniency-possible.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 17,
+            "type": "phone-number",
+            "text": "123-456-7890"
+          }
+        ],
+        "filtered_text": "call {{{REDACTED-phone-number}}} now"
+      },
+      "rationale": [
+        "leniency is the libphonenumber matching level: POSSIBLE, VALID, STRICT_GROUPING, or EXACT_GROUPING, each stricter than the last.",
+        "POSSIBLE accepts a number of possible length, so 123-456-7890 is detected although no US area code starts with 1."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/leniency-valid-rejects-unassigned-area-code",
+      "text": "call 123-456-7890 now",
+      "policy": "policies/phone-number-leniency-valid.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "call 123-456-7890 now"
+      },
+      "rationale": [
+        "leniency is the libphonenumber matching level: POSSIBLE, VALID, STRICT_GROUPING, or EXACT_GROUPING, each stricter than the last.",
+        "VALID requires a number that could be assigned, and no US area code starts with 1, so the same value as phone-number/leniency-possible-keeps-unassigned-area-code is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/leniency-valid-keeps-valid-number",
+      "text": "call 412-555-0187 now",
+      "policy": "policies/phone-number-leniency-valid.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 17,
+            "type": "phone-number",
+            "text": "412-555-0187"
+          }
+        ],
+        "filtered_text": "call {{{REDACTED-phone-number}}} now"
+      },
+      "rationale": [
+        "leniency is the libphonenumber matching level: POSSIBLE, VALID, STRICT_GROUPING, or EXACT_GROUPING, each stricter than the last.",
+        "412-555-0187 is a valid US number, so VALID detects it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/leniency-valid-keeps-odd-grouping",
+      "text": "call 412 555-01 87 now",
+      "policy": "policies/phone-number-leniency-valid.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 18,
+            "type": "phone-number",
+            "text": "412 555-01 87"
+          }
+        ],
+        "filtered_text": "call {{{REDACTED-phone-number}}} now"
+      },
+      "rationale": [
+        "leniency is the libphonenumber matching level: POSSIBLE, VALID, STRICT_GROUPING, or EXACT_GROUPING, each stricter than the last.",
+        "VALID does not look at how the digits are grouped, so a valid number written in unusual groups is detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/leniency-strict-grouping-rejects-odd-grouping",
+      "text": "call 412 555-01 87 now",
+      "policy": "policies/phone-number-leniency-strict-grouping.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "call 412 555-01 87 now"
+      },
+      "rationale": [
+        "leniency is the libphonenumber matching level: POSSIBLE, VALID, STRICT_GROUPING, or EXACT_GROUPING, each stricter than the last.",
+        "STRICT_GROUPING requires the digits to be grouped as the number is formatted, and 01 87 splits the line number, so the same value as phone-number/leniency-valid-keeps-odd-grouping is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/leniency-strict-grouping-keeps-joined-groups",
+      "text": "call 412-5550187 now",
+      "policy": "policies/phone-number-leniency-strict-grouping.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 16,
+            "type": "phone-number",
+            "text": "412-5550187"
+          }
+        ],
+        "filtered_text": "call {{{REDACTED-phone-number}}} now"
+      },
+      "rationale": [
+        "leniency is the libphonenumber matching level: POSSIBLE, VALID, STRICT_GROUPING, or EXACT_GROUPING, each stricter than the last.",
+        "STRICT_GROUPING allows groups to be joined, so 412-5550187 is detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/leniency-exact-grouping-rejects-joined-groups",
+      "text": "call 412-5550187 now",
+      "policy": "policies/phone-number-leniency-exact-grouping.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "call 412-5550187 now"
+      },
+      "rationale": [
+        "leniency is the libphonenumber matching level: POSSIBLE, VALID, STRICT_GROUPING, or EXACT_GROUPING, each stricter than the last.",
+        "EXACT_GROUPING requires the groups exactly as the number is formatted, so the joined groups of phone-number/leniency-strict-grouping-keeps-joined-groups are not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/leniency-exact-grouping-keeps-standard-form",
+      "text": "call 412-555-0187 now",
+      "policy": "policies/phone-number-leniency-exact-grouping.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 17,
+            "type": "phone-number",
+            "text": "412-555-0187"
+          }
+        ],
+        "filtered_text": "call {{{REDACTED-phone-number}}} now"
+      },
+      "rationale": [
+        "leniency is the libphonenumber matching level: POSSIBLE, VALID, STRICT_GROUPING, or EXACT_GROUPING, each stricter than the last.",
+        "A number in its standard groups is detected at every level, including EXACT_GROUPING."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

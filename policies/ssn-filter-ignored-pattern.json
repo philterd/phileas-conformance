@@ -1,0 +1,18 @@
+{
+  "name": "ssn-filter-ignored-pattern",
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "ignoredPatterns": [
+        {
+          "name": "test-ssn",
+          "pattern": "123-45-6789"
+        }
+      ]
+    }
+  }
+}

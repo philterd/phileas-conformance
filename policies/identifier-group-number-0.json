@@ -1,0 +1,17 @@
+{
+  "name": "identifier-group-number-0",
+  "identifiers": {
+    "identifiers": [
+      {
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ],
+        "pattern": "ACCT-(\\d{6})",
+        "groupNumber": 0,
+        "classification": "account"
+      }
+    ]
+  }
+}

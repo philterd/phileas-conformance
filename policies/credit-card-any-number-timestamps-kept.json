@@ -1,0 +1,14 @@
+{
+  "name": "credit-card-any-number-timestamps-kept",
+  "identifiers": {
+    "creditCard": {
+      "creditCardFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "onlyValidCreditCardNumbers": false,
+      "ignoreWhenInUnixTimestamp": false
+    }
+  }
+}

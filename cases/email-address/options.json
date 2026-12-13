@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "tags": [
+    "regex",
+    "options",
+    "email-address"
+  ],
+  "cases": [
+    {
+      "id": "email-address/strict-rejects-trailing-dot",
+      "text": "mail pat.@example.com ok",
+      "policy": "policies/email-address-strict-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mail pat.@example.com ok"
+      },
+      "rationale": [
+        "onlyStrictMatches is true: a local part ending in a dot is not a valid unquoted address (RFC 5322), so it is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/relaxed-keeps-trailing-dot",
+      "text": "mail pat.@example.com ok",
+      "policy": "policies/email-address-strict-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 21,
+            "type": "email-address",
+            "text": "pat.@example.com"
+          }
+        ],
+        "filtered_text": "mail {{{REDACTED-email-address}}} ok"
+      },
+      "rationale": [
+        "onlyStrictMatches is false: the relaxed pattern detects the same value as email-address/strict-rejects-trailing-dot, as mail software often accepts it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/valid-tlds-rejects-unknown-tld",
+      "text": "mail pat@example.zzzq ok",
+      "policy": "policies/email-address-valid-tlds-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mail pat@example.zzzq ok"
+      },
+      "rationale": [
+        "onlyValidTLDs is true: zzzq is not a top-level domain in the IANA list, so the address is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/valid-tlds-keeps-known-tld",
+      "text": "mail pat@example.com ok",
+      "policy": "policies/email-address-valid-tlds-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 20,
+            "type": "email-address",
+            "text": "pat@example.com"
+          }
+        ],
+        "filtered_text": "mail {{{REDACTED-email-address}}} ok"
+      },
+      "rationale": [
+        "onlyValidTLDs is true, and com is in the IANA list, so the address is detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/any-tld",
+      "text": "mail pat@example.zzzq ok",
+      "policy": "policies/email-address-valid-tlds-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 21,
+            "type": "email-address",
+            "text": "pat@example.zzzq"
+          }
+        ],
+        "filtered_text": "mail {{{REDACTED-email-address}}} ok"
+      },
+      "rationale": [
+        "onlyValidTLDs is false: the same address as email-address/valid-tlds-rejects-unknown-tld is detected whatever its top-level domain."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

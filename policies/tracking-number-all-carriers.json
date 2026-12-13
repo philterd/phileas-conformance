@@ -1,0 +1,15 @@
+{
+  "name": "tracking-number-all-carriers",
+  "identifiers": {
+    "trackingNumber": {
+      "trackingNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "ups": true,
+      "fedex": true,
+      "usps": true
+    }
+  }
+}

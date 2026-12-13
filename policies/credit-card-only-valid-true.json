@@ -1,0 +1,13 @@
+{
+  "name": "credit-card-only-valid-true",
+  "identifiers": {
+    "creditCard": {
+      "creditCardFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "onlyValidCreditCardNumbers": true
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ein-valid-prefixes-true",
+  "identifiers": {
+    "ein": {
+      "einFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "onlyValidPrefixes": true
+    }
+  }
+}

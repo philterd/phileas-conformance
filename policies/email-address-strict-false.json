@@ -1,0 +1,13 @@
+{
+  "name": "email-address-strict-false",
+  "identifiers": {
+    "emailAddress": {
+      "emailAddressFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "onlyStrictMatches": false
+    }
+  }
+}

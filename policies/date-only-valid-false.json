@@ -1,0 +1,13 @@
+{
+  "name": "date-only-valid-false",
+  "identifiers": {
+    "date": {
+      "dateFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "onlyValidDates": false
+    }
+  }
+}
