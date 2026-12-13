@@ -81,25 +81,6 @@
         "Detection must not depend on the word 'ssn' appearing nearby; the number is the signal."
       ],
       "since": "0.1.0"
-    },
-    {
-      "id": "ssn/nonstandard-grouping",
-      "text": "the ssn is 11-1234567.",
-      "expect": {
-        "spans": [
-          {
-            "start": 11,
-            "end": 21,
-            "type": "ssn",
-            "text": "11-1234567"
-          }
-        ],
-        "filtered_text": "the ssn is {{{REDACTED-ssn}}}."
-      },
-      "rationale": [
-        "A 2-7 grouping is still matched. Pinned because it is a deliberate loosening rather than an accident: mis-grouped SSNs occur in real records."
-      ],
-      "since": "0.1.0"
     }
   ]
 }

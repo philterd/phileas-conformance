@@ -21,7 +21,7 @@
         "filtered_text": "lives in {{{REDACTED-state}}} now"
       },
       "rationale": [
-        "A state name supplied by the policy. Distinct from the state-abbreviation filter, which matches two-letter codes."
+        "A state name supplied by the policy."
       ],
       "since": "0.2.0"
     },

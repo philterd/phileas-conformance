@@ -29,8 +29,8 @@
       },
       "rationale": [
         "Two SSNs written with no separator must both be redacted, leaving no digits behind.",
-        "phileas currently matches only the fragment [4,14) that straddles the pair and emits '123-{{{REDACTED-ssn}}}-45-6789', so real SSN digits survive redaction. See philterd/phileas#343.",
-        "Separating the same two values with a space or comma works, so this is specific to unseparated values."
+        "Each is its own span, because each is its own value. A strategy that derives the replacement from the value (an HMAC token, a consistent or mapped replacement) must give each SSN its own token, so that the two can still be told apart, and matched to the same SSN elsewhere, after redaction. One span over the run would make two people's SSNs a single token.",
+        "Separating the same two values with a space or comma gives the same two spans (see adjacency/separated)."
       ],
       "since": "0.1.0"
     }
