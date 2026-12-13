@@ -1,0 +1,13 @@
+{
+  "name": "ssn-random-replace-document-scope",
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "RANDOM_REPLACE",
+          "replacementScope": "DOCUMENT"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ssn-redaction-format",
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT",
+          "redactionFormat": "[%t]"
+        }
+      ]
+    }
+  }
+}

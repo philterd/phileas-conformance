@@ -1,0 +1,15 @@
+{
+  "name": "ssn-hmac",
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE"
+        }
+      ]
+    }
+  }
+}

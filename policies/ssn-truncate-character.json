@@ -1,0 +1,14 @@
+{
+  "name": "ssn-truncate-character",
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "TRUNCATE",
+          "truncateLeaveCharacters": 3,
+          "truncateCharacter": "#"
+        }
+      ]
+    }
+  }
+}

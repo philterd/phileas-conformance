@@ -1,0 +1,12 @@
+{
+  "name": "ssn-random-replace",
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "RANDOM_REPLACE"
+        }
+      ]
+    }
+  }
+}

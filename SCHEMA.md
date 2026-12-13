@@ -140,10 +140,29 @@ Detection is always asserted. Replacement is asserted only where reproducible,
 via `expect.filtered_text`, which every implementation exposes
 (`getFilteredText()`, `.filtered_text`, `.FilteredText`).
 
-Deterministic, may be asserted: `REDACT`, `MASK`, `STATIC_REPLACE`, `TRUNCATE`,
-`TRUNCATE_TO_YEAR`, `ABBREVIATE`, `LAST_4`, `SHIFT`, `RELATIVE`.
+Deterministic, may be asserted: `REDACT` (with any `redactionFormat`), `MASK`,
+`STATIC_REPLACE`, `TRUNCATE`, `TRUNCATE_TO_YEAR`, `ABBREVIATE`, `LAST_4`,
+`ZERO_LEADING`, `HMAC_SHA256_REPLACE` (with the key in the policy),
+`HASH_SHA256_REPLACE` without `salt`, and `SHIFT` with fixed `shiftDays`,
+`shiftMonths`, and `shiftYears` or with `shiftKey`.
 
-Not asserted as exact text: `RANDOM_REPLACE`, which is not reproducible at all.
+`SAFE_HARBOR` depends on the ZIP code population data an implementation
+bundles, which differs by census. It is asserted exactly only for three-digit
+prefixes that are on the same side of the 20,000 threshold in both the 2000
+and 2020 census, so the case does not depend on which data an implementation
+ships. The same applies to a `population` condition.
+
+Not asserted as exact text, and asserted by property instead:
+
+- `RANDOM_REPLACE`, which is not reproducible, except `FROM_LIST` with a
+  single candidate, which has only one possible output.
+- `HASH_SHA256_REPLACE` with `salt`, which salts each value at random.
+- `SHIFT` with `shiftRandom`, which draws the shift at random.
+- `RELATIVE`, which words a date relative to the current date ("61 years 9
+  months ago"), so its output changes as time passes.
+
+Dates in cases use four-digit years. The date strategies read a two-digit year
+against the current year, so a case with one could change meaning over time.
 
 `MAP_REPLACE` is asserted exactly for the paths that are reproducible: a value
 present in the policy's inline lookup table is replaced by exactly that entry,

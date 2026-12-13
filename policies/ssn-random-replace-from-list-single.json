@@ -1,0 +1,16 @@
+{
+  "name": "ssn-random-replace-from-list-single",
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "RANDOM_REPLACE",
+          "anonymizationMethod": "FROM_LIST",
+          "anonymizationCandidates": [
+            "900-00-0001"
+          ]
+        }
+      ]
+    }
+  }
+}

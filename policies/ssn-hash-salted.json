@@ -1,0 +1,13 @@
+{
+  "name": "ssn-hash-salted",
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "HASH_SHA256_REPLACE",
+          "salt": true
+        }
+      ]
+    }
+  }
+}

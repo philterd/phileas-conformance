@@ -1,0 +1,25 @@
+{
+  "name": "date-shift-key",
+  "identifiers": {
+    "date": {
+      "dateFilterStrategies": [
+        {
+          "strategy": "SHIFT",
+          "shiftKey": {
+            "filter": "ssn",
+            "key": "test-key",
+            "minDays": 1,
+            "maxDays": 365
+          }
+        }
+      ]
+    },
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

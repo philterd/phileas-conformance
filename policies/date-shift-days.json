@@ -1,0 +1,13 @@
+{
+  "name": "date-shift-days",
+  "identifiers": {
+    "date": {
+      "dateFilterStrategies": [
+        {
+          "strategy": "SHIFT",
+          "shiftDays": 10
+        }
+      ]
+    }
+  }
+}

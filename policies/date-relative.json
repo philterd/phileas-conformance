@@ -1,0 +1,12 @@
+{
+  "name": "date-relative",
+  "identifiers": {
+    "date": {
+      "dateFilterStrategies": [
+        {
+          "strategy": "RELATIVE"
+        }
+      ]
+    }
+  }
+}

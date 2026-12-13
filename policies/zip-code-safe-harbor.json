@@ -1,0 +1,12 @@
+{
+  "name": "zip-code-safe-harbor",
+  "identifiers": {
+    "zipCode": {
+      "zipCodeFilterStrategies": [
+        {
+          "strategy": "SAFE_HARBOR"
+        }
+      ]
+    }
+  }
+}

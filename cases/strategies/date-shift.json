@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "tags": [
+    "strategies",
+    "date"
+  ],
+  "cases": [
+    {
+      "id": "strategies/shift-days",
+      "text": "seen on 03/27/1965 and 12/25/1999",
+      "policy": "policies/date-shift-days.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 18,
+            "type": "date",
+            "text": "03/27/1965"
+          },
+          {
+            "start": 23,
+            "end": 33,
+            "type": "date",
+            "text": "12/25/1999"
+          }
+        ],
+        "filtered_text": "seen on 04/06/1965 and 01/04/2000"
+      },
+      "rationale": [
+        "shiftDays 10 moves each date ten days later, across a month and a year boundary.",
+        "A numeric date with a two-digit month and day and a four-digit year keeps that form, zero padded."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/shift-days-months-years",
+      "text": "seen on 03/27/1965 and March 27, 1965",
+      "policy": "policies/date-shift-days-months-years.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 18,
+            "type": "date",
+            "text": "03/27/1965"
+          },
+          {
+            "start": 23,
+            "end": 37,
+            "type": "date",
+            "text": "March 27, 1965"
+          }
+        ],
+        "filtered_text": "seen on 05/30/1964 and May 30, 1964"
+      },
+      "rationale": [
+        "shiftDays 3, shiftMonths 2, and shiftYears -1 move March 27, 1965 to May 30, 1964, each date written in its original form."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/shift-random",
+      "text": "seen on 03/27/1965 and 03/27/1965 and 04/01/1965",
+      "policy": "policies/date-shift-random.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 18,
+            "type": "date",
+            "text": "03/27/1965"
+          },
+          {
+            "start": 23,
+            "end": 33,
+            "type": "date",
+            "text": "03/27/1965"
+          },
+          {
+            "start": 38,
+            "end": 48,
+            "type": "date",
+            "text": "04/01/1965"
+          }
+        ],
+        "properties": [
+          "original-absent",
+          "replacement-differs",
+          "consistent-within-document",
+          "distinct-values-differ"
+        ]
+      },
+      "rationale": [
+        "shiftRandom draws the shift at random, so it is asserted by property.",
+        "One shift is drawn for the document, so equal dates stay equal and different dates stay different."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/shift-key",
+      "text": "SSN 123-45-6789, seen on 03/15/2020.",
+      "policy": "policies/date-shift-key.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 25,
+            "end": 35,
+            "type": "date",
+            "text": "03/15/2020"
+          }
+        ],
+        "filtered_text": "SSN {{{REDACTED-ssn}}}, seen on 02/10/2021."
+      },
+      "rationale": [
+        "shiftKey moves each date by an offset computed from the subject's identifier under a key, so the same subject's dates move by the same amount in every document.",
+        "With the key test-key, minDays 1, and maxDays 365, the SSN 123456789 gives 332 days: the first 8 bytes of HMAC-SHA256(test-key, 123456789) as a big-endian integer n, offset 1 + n mod 365, negated when n div 365 is odd."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/shift-key-without-identifier",
+      "text": "Seen on 03/15/2020, no identifier.",
+      "policy": "policies/date-shift-key.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 18,
+            "type": "date",
+            "text": "03/15/2020"
+          }
+        ],
+        "filtered_text": "Seen on {{{REDACTED-date}}}, no identifier."
+      },
+      "rationale": [
+        "With no identifier found, there is no offset to apply, so the date is redacted rather than shifted by a guess or left unchanged (whenMissing REDACT, the default)."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/relative",
+      "text": "seen on 03/27/1965 ok",
+      "policy": "policies/date-relative.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 18,
+            "type": "date",
+            "text": "03/27/1965"
+          }
+        ],
+        "properties": [
+          "original-absent",
+          "replacement-differs"
+        ]
+      },
+      "rationale": [
+        "RELATIVE words a date relative to the current date, such as \"61 years 9 months ago\", so its output changes as time passes and is asserted by property."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

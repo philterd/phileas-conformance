@@ -1,0 +1,13 @@
+{
+  "name": "zip-code-truncate-leave-2",
+  "identifiers": {
+    "zipCode": {
+      "zipCodeFilterStrategies": [
+        {
+          "strategy": "TRUNCATE",
+          "truncateLeaveCharacters": 2
+        }
+      ]
+    }
+  }
+}

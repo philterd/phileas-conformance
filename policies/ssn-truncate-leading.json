@@ -1,0 +1,13 @@
+{
+  "name": "ssn-truncate-leading",
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "TRUNCATE",
+          "truncateDirection": "LEADING"
+        }
+      ]
+    }
+  }
+}

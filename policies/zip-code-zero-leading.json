@@ -1,0 +1,12 @@
+{
+  "name": "zip-code-zero-leading",
+  "identifiers": {
+    "zipCode": {
+      "zipCodeFilterStrategies": [
+        {
+          "strategy": "ZERO_LEADING"
+        }
+      ]
+    }
+  }
+}

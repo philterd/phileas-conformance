@@ -1,0 +1,13 @@
+{
+  "name": "ssn-random-replace-context-scope",
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "RANDOM_REPLACE",
+          "replacementScope": "CONTEXT"
+        }
+      ]
+    }
+  }
+}

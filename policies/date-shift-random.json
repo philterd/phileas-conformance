@@ -1,0 +1,13 @@
+{
+  "name": "date-shift-random",
+  "identifiers": {
+    "date": {
+      "dateFilterStrategies": [
+        {
+          "strategy": "SHIFT",
+          "shiftRandom": true
+        }
+      ]
+    }
+  }
+}

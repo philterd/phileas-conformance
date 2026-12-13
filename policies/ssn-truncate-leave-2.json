@@ -1,0 +1,13 @@
+{
+  "name": "ssn-truncate-leave-2",
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "TRUNCATE",
+          "truncateLeaveCharacters": 2
+        }
+      ]
+    }
+  }
+}
