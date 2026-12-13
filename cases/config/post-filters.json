@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "tags": [
+    "config",
+    "post-filters"
+  ],
+  "cases": [
+    {
+      "id": "config/trailing-period-removed",
+      "text": "Account ACCT-482913. Closed.",
+      "policy": "policies/post-filter-trailing-period-removed.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 19,
+            "type": "id",
+            "text": "ACCT-482913"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-id}}}. Closed."
+      },
+      "rationale": [
+        "The custom identifier's pattern deliberately allows a trailing character, as a loosely written pattern often does, so the post filter decides whether it is part of the span.",
+        "removeTrailingPeriods is true (the default): the period ending the sentence is dropped from the span, so it stays in the output."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "config/trailing-period-kept",
+      "text": "Account ACCT-482913. Closed.",
+      "policy": "policies/post-filter-trailing-period-kept.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 20,
+            "type": "id",
+            "text": "ACCT-482913."
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-id}}} Closed."
+      },
+      "rationale": [
+        "The custom identifier's pattern deliberately allows a trailing character, as a loosely written pattern often does, so the post filter decides whether it is part of the span.",
+        "removeTrailingPeriods is false: the span keeps the period its pattern matched, so the period is replaced with the rest of the value."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "config/trailing-space-removed",
+      "text": "Account ACCT-482913 closed.",
+      "policy": "policies/post-filter-trailing-space-removed.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 19,
+            "type": "id",
+            "text": "ACCT-482913"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-id}}} closed."
+      },
+      "rationale": [
+        "The custom identifier's pattern deliberately allows a trailing character, as a loosely written pattern often does, so the post filter decides whether it is part of the span.",
+        "removeTrailingSpaces is true (the default): the space after the value is dropped from the span."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "config/trailing-space-kept",
+      "text": "Account ACCT-482913 closed.",
+      "policy": "policies/post-filter-trailing-space-kept.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 20,
+            "type": "id",
+            "text": "ACCT-482913 "
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-id}}}closed."
+      },
+      "rationale": [
+        "The custom identifier's pattern deliberately allows a trailing character, as a loosely written pattern often does, so the post filter decides whether it is part of the span.",
+        "removeTrailingSpaces is false: the span keeps the trailing space, so the replacement runs into the next word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "config/trailing-newline-removed",
+      "text": "Account ACCT-482913\nclosed.",
+      "policy": "policies/post-filter-trailing-newline-removed.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 19,
+            "type": "id",
+            "text": "ACCT-482913"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-id}}}\nclosed."
+      },
+      "rationale": [
+        "The custom identifier's pattern deliberately allows a trailing character, as a loosely written pattern often does, so the post filter decides whether it is part of the span.",
+        "removeTrailingNewLines is true (the default): the line break after the value is dropped from the span, so the line structure is kept."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "config/trailing-newline-kept",
+      "text": "Account ACCT-482913\nclosed.",
+      "policy": "policies/post-filter-trailing-newline-kept.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 20,
+            "type": "id",
+            "text": "ACCT-482913\n"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-id}}}closed."
+      },
+      "rationale": [
+        "The custom identifier's pattern deliberately allows a trailing character, as a loosely written pattern often does, so the post filter decides whether it is part of the span.",
+        "removeTrailingNewLines is false: the span keeps the line break, so the replacement joins the two lines."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

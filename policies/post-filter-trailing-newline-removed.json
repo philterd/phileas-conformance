@@ -1,0 +1,21 @@
+{
+  "name": "post-filter-trailing-newline-removed",
+  "config": {
+    "postFilters": {
+      "removeTrailingNewLines": true
+    }
+  },
+  "identifiers": {
+    "identifiers": [
+      {
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ],
+        "pattern": "ACCT-\\d{6}\\n?",
+        "classification": "account"
+      }
+    ]
+  }
+}

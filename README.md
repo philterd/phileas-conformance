@@ -73,8 +73,10 @@ collection of synthetic PII created to test PII redaction systems.
 | `zip-code` | US ZIP and ZIP+4 codes |
 
 Cases also cover behaviour that is not tied to one type: documents containing
-several types at once, policy conditions and ignore rules, replacement
-strategies, and encrypting strategies asserted by property.
+several types at once, policy conditions and ignore rules, filter options,
+replacement strategies and their options, encrypting and random strategies
+asserted by property, and the post-filter and splitting settings in a policy's
+`config`.
 
 The dictionary-backed types (first name, surname, city, county, state, hospital)
 are covered only where the policy supplies its own `terms`. No case depends on

@@ -1,0 +1,19 @@
+{
+  "name": "splitting-characters",
+  "config": {
+    "splitting": {
+      "enabled": true,
+      "threshold": 40,
+      "method": "characters"
+    }
+  },
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

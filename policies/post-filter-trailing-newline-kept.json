@@ -1,0 +1,21 @@
+{
+  "name": "post-filter-trailing-newline-kept",
+  "config": {
+    "postFilters": {
+      "removeTrailingNewLines": false
+    }
+  },
+  "identifiers": {
+    "identifiers": [
+      {
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ],
+        "pattern": "ACCT-\\d{6}\\n?",
+        "classification": "account"
+      }
+    ]
+  }
+}

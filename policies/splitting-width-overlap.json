@@ -1,0 +1,20 @@
+{
+  "name": "splitting-width-overlap",
+  "config": {
+    "splitting": {
+      "enabled": true,
+      "threshold": 40,
+      "method": "width",
+      "overlap": 20
+    }
+  },
+  "identifiers": {
+    "date": {
+      "dateFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "splitting-width",
+  "config": {
+    "splitting": {
+      "enabled": true,
+      "threshold": 40,
+      "method": "width"
+    }
+  },
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

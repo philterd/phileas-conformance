@@ -1,0 +1,21 @@
+{
+  "name": "post-filter-trailing-period-removed",
+  "config": {
+    "postFilters": {
+      "removeTrailingPeriods": true
+    }
+  },
+  "identifiers": {
+    "identifiers": [
+      {
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ],
+        "pattern": "ACCT-\\d{6}\\.?",
+        "classification": "account"
+      }
+    ]
+  }
+}

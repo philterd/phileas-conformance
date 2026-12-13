@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "tags": [
+    "config",
+    "splitting"
+  ],
+  "cases": [
+    {
+      "id": "config/splitting-newline-offsets",
+      "text": "Line 1: ssn 123-45-6781 on file.\nLine 2: ssn 123-45-6782 on file.\nLine 3: ssn 123-45-6783 on file.\nLine 4: ssn 123-45-6784 on file.\nLine 5: ssn 123-45-6785 on file.",
+      "policy": "policies/splitting-newline.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 23,
+            "type": "ssn",
+            "text": "123-45-6781"
+          },
+          {
+            "start": 45,
+            "end": 56,
+            "type": "ssn",
+            "text": "123-45-6782"
+          },
+          {
+            "start": 78,
+            "end": 89,
+            "type": "ssn",
+            "text": "123-45-6783"
+          },
+          {
+            "start": 111,
+            "end": 122,
+            "type": "ssn",
+            "text": "123-45-6784"
+          },
+          {
+            "start": 144,
+            "end": 155,
+            "type": "ssn",
+            "text": "123-45-6785"
+          }
+        ],
+        "filtered_text": "Line 1: ssn {{{REDACTED-ssn}}} on file.\nLine 2: ssn {{{REDACTED-ssn}}} on file.\nLine 3: ssn {{{REDACTED-ssn}}} on file.\nLine 4: ssn {{{REDACTED-ssn}}} on file.\nLine 5: ssn {{{REDACTED-ssn}}} on file."
+      },
+      "rationale": [
+        "The input is 164 characters and the threshold is 40, so it is split into pieces that are filtered one at a time. The method is newline.",
+        "Splitting does not change the positions reported: each span's offsets index the whole input, not the piece it was found in, and the replacements are applied to the whole input, so its line breaks are kept."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "config/splitting-width-offsets",
+      "text": "Line 1: ssn 123-45-6781 on file.\nLine 2: ssn 123-45-6782 on file.\nLine 3: ssn 123-45-6783 on file.\nLine 4: ssn 123-45-6784 on file.\nLine 5: ssn 123-45-6785 on file.",
+      "policy": "policies/splitting-width.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 23,
+            "type": "ssn",
+            "text": "123-45-6781"
+          },
+          {
+            "start": 45,
+            "end": 56,
+            "type": "ssn",
+            "text": "123-45-6782"
+          },
+          {
+            "start": 78,
+            "end": 89,
+            "type": "ssn",
+            "text": "123-45-6783"
+          },
+          {
+            "start": 111,
+            "end": 122,
+            "type": "ssn",
+            "text": "123-45-6784"
+          },
+          {
+            "start": 144,
+            "end": 155,
+            "type": "ssn",
+            "text": "123-45-6785"
+          }
+        ],
+        "filtered_text": "Line 1: ssn {{{REDACTED-ssn}}} on file.\nLine 2: ssn {{{REDACTED-ssn}}} on file.\nLine 3: ssn {{{REDACTED-ssn}}} on file.\nLine 4: ssn {{{REDACTED-ssn}}} on file.\nLine 5: ssn {{{REDACTED-ssn}}} on file."
+      },
+      "rationale": [
+        "The input is 164 characters and the threshold is 40, so it is split into pieces that are filtered one at a time. The method is width, which wraps on spaces.",
+        "Splitting does not change the positions reported: each span's offsets index the whole input, not the piece it was found in, and the replacements are applied to the whole input, so its line breaks are kept."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "config/splitting-characters-offsets",
+      "text": "Line 1: ssn 123-45-6781 on file.\nLine 2: ssn 123-45-6782 on file.\nLine 3: ssn 123-45-6783 on file.\nLine 4: ssn 123-45-6784 on file.\nLine 5: ssn 123-45-6785 on file.",
+      "policy": "policies/splitting-characters.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 23,
+            "type": "ssn",
+            "text": "123-45-6781"
+          },
+          {
+            "start": 45,
+            "end": 56,
+            "type": "ssn",
+            "text": "123-45-6782"
+          },
+          {
+            "start": 78,
+            "end": 89,
+            "type": "ssn",
+            "text": "123-45-6783"
+          },
+          {
+            "start": 111,
+            "end": 122,
+            "type": "ssn",
+            "text": "123-45-6784"
+          },
+          {
+            "start": 144,
+            "end": 155,
+            "type": "ssn",
+            "text": "123-45-6785"
+          }
+        ],
+        "filtered_text": "Line 1: ssn {{{REDACTED-ssn}}} on file.\nLine 2: ssn {{{REDACTED-ssn}}} on file.\nLine 3: ssn {{{REDACTED-ssn}}} on file.\nLine 4: ssn {{{REDACTED-ssn}}} on file.\nLine 5: ssn {{{REDACTED-ssn}}} on file."
+      },
+      "rationale": [
+        "The input is 164 characters and the threshold is 40, so it is split into pieces that are filtered one at a time. The method is characters, which splits on sentences.",
+        "Splitting does not change the positions reported: each span's offsets index the whole input, not the piece it was found in, and the replacements are applied to the whole input, so its line breaks are kept."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "config/splitting-overlap-value-across-split",
+      "text": "The hearing was held in the court on May 22, 1999 and again later.",
+      "policy": "policies/splitting-width-overlap.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 37,
+            "end": 49,
+            "type": "date",
+            "text": "May 22, 1999"
+          }
+        ],
+        "filtered_text": "The hearing was held in the court on {{{REDACTED-date}}} and again later."
+      },
+      "rationale": [
+        "With width splitting at 40 characters, the first piece ends inside May 22, 1999, so without an overlap neither piece sees the whole date. Phileas Java leaves the date in the output in that case (checked 2026-12-13).",
+        "overlap 20 gives the second piece the last 20 characters of the first, so the date is seen whole, and it is reported once, at its position in the whole input."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}
