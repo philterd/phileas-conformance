@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "policy": "policies/mac-address-redact.json",
+  "tags": [
+    "regex",
+    "contextual-term",
+    "mac-address"
+  ],
+  "cases": [
+    {
+      "id": "mac-address/cisco-with-contextual-term",
+      "text": "the mac is 0014.2204.2537.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 25,
+            "type": "mac-address",
+            "text": "0014.2204.2537"
+          }
+        ],
+        "filtered_text": "the mac is {{{REDACTED-mac-address}}}."
+      },
+      "rationale": [
+        "Cisco writes a MAC address as three groups of four hex digits separated by dots.",
+        "That shape also matches version numbers and other dotted codes, so it counts only with a contextual term such as \"mac\" near it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "mac-address/cisco-without-contextual-term",
+      "text": "the device is 0014.2204.2537.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the device is 0014.2204.2537."
+      },
+      "rationale": [
+        "The same Cisco form as mac-address/cisco-with-contextual-term with no contextual term nearby is not detected, since it cannot be told from a dotted version number or code."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "mac-address/cisco-with-network-term",
+      "text": "network card 0014.2204.2537",
+      "expect": {
+        "spans": [
+          {
+            "start": 13,
+            "end": 27,
+            "type": "mac-address",
+            "text": "0014.2204.2537"
+          }
+        ],
+        "filtered_text": "network card {{{REDACTED-mac-address}}}"
+      },
+      "rationale": [
+        "\"network\" is also a contextual term for MAC addresses."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "mac-address/cisco-contextual-term-after-value",
+      "text": "0014.2204.2537 is the MAC address",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 14,
+            "type": "mac-address",
+            "text": "0014.2204.2537"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-mac-address}}} is the MAC address"
+      },
+      "rationale": [
+        "A contextual term may come after the value as well as before it, and matches without regard to case.",
+        "This differs from a cue word, which must come before the value."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "mac-address/negative-cisco-four-groups",
+      "text": "mac 0014.2204.2537.0000",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mac 0014.2204.2537.0000"
+      },
+      "rationale": [
+        "Four dotted groups is not the Cisco form, even with a contextual term, and no part of the run is taken as a MAC address."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "mac-address/unseparated-with-contextual-term",
+      "text": "the mac is 001422042537.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 23,
+            "type": "mac-address",
+            "text": "001422042537"
+          }
+        ],
+        "filtered_text": "the mac is {{{REDACTED-mac-address}}}."
+      },
+      "rationale": [
+        "Twelve hex digits with no separators is a MAC address as many tools print it.",
+        "The shape also matches hashes, serial numbers, and plain twelve-digit numbers, so it counts only with a contextual term near it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "mac-address/unseparated-without-contextual-term",
+      "text": "the device is 001422042537.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the device is 001422042537."
+      },
+      "rationale": [
+        "The same twelve digits as mac-address/unseparated-with-contextual-term with no contextual term nearby are not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "mac-address/separated-without-contextual-term",
+      "text": "the device is 00:14:22:04:25:37.",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 31,
+            "type": "mac-address",
+            "text": "00:14:22:04:25:37"
+          }
+        ],
+        "filtered_text": "the device is {{{REDACTED-mac-address}}}."
+      },
+      "rationale": [
+        "Six colon-separated pairs are specific enough to be a MAC address without a contextual term, so only the Cisco and unseparated forms need one."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

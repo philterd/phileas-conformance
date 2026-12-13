@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "policy": "policies/passport-number-redact.json",
+  "tags": [
+    "regex",
+    "cue-word",
+    "passport-number"
+  ],
+  "cases": [
+    {
+      "id": "passport-number/prefix-with-cue-word",
+      "text": "the passport number is 01A234567.",
+      "expect": {
+        "spans": [
+          {
+            "start": 23,
+            "end": 32,
+            "type": "passport-number",
+            "text": "01A234567"
+          }
+        ],
+        "filtered_text": "the passport number is {{{REDACTED-passport-number}}}."
+      },
+      "rationale": [
+        "An older US passport number: a two-digit prefix such as 01 followed by letters and digits.",
+        "The shape also matches order and reference codes, so it counts only after a passport cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/prefix-without-cue-word",
+      "text": "the order number is 01A234567.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the order number is 01A234567."
+      },
+      "rationale": [
+        "The same value as passport-number/prefix-with-cue-word after a word that is not a passport cue word is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/prefix-whole-input",
+      "text": "01A234567",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 9,
+            "type": "passport-number",
+            "text": "01A234567"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-passport-number}}}"
+      },
+      "rationale": [
+        "A value that is the whole input, such as a CSV field or a spreadsheet cell, has no text around it to hold a cue word, so it is detected without one."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/prefix-after-passport-no",
+      "text": "Passport No. 30ABCD12",
+      "expect": {
+        "spans": [
+          {
+            "start": 13,
+            "end": 21,
+            "type": "passport-number",
+            "text": "30ABCD12"
+          }
+        ],
+        "filtered_text": "Passport No. {{{REDACTED-passport-number}}}"
+      },
+      "rationale": [
+        "\"Passport No.\" holds the cue word \"passport\"."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/prefix-reference-code",
+      "text": "Reference 30ABCD12 shipped.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Reference 30ABCD12 shipped."
+      },
+      "rationale": [
+        "The same value as passport-number/prefix-after-passport-no without a passport cue word is a reference code, not a passport number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/next-generation-with-cue-word",
+      "text": "passport: A12345678",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 19,
+            "type": "passport-number",
+            "text": "A12345678"
+          }
+        ],
+        "filtered_text": "passport: {{{REDACTED-passport-number}}}"
+      },
+      "rationale": [
+        "A next generation US passport book number (issued since 2021) is a letter followed by eight digits, and is detected after a passport cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/next-generation-without-cue-word",
+      "text": "the order number is A12345678.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the order number is A12345678."
+      },
+      "rationale": [
+        "The same value as passport-number/next-generation-with-cue-word without a passport cue word is not detected.",
+        "A letter and eight digits is also the shape of order, account, and reference codes."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/next-generation-whole-input",
+      "text": "A12345678",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 9,
+            "type": "passport-number",
+            "text": "A12345678"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-passport-number}}}"
+      },
+      "rationale": [
+        "A value that is the whole input is detected without a cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/next-generation-after-key",
+      "text": "passport_number: A12345678",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 26,
+            "type": "passport-number",
+            "text": "A12345678"
+          }
+        ],
+        "filtered_text": "passport_number: {{{REDACTED-passport-number}}}"
+      },
+      "rationale": [
+        "A joined key form such as passport_number, as in JSON, CSV, and logs, is a passport cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/next-generation-cue-word-earlier",
+      "text": "Her passport, issued in 2020, is A12345678.",
+      "expect": {
+        "spans": [
+          {
+            "start": 33,
+            "end": 42,
+            "type": "passport-number",
+            "text": "A12345678"
+          }
+        ],
+        "filtered_text": "Her passport, issued in 2020, is {{{REDACTED-passport-number}}}."
+      },
+      "rationale": [
+        "The cue word is the fifth token before the value, within the default window of five tokens."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

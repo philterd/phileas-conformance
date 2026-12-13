@@ -118,6 +118,22 @@ There is no `ignored` field. A span suppressed by the policy's `ignored` or
 span list the corpus binds to. Cases covering ignore rules assert an empty span
 list plus an unchanged `filtered_text`, which is the observable contract.
 
+### Patterns that need a contextual term or cue word
+
+Some patterns count only when a contextual term or cue word is near them,
+because their bare shape also matches ordinary text: Cisco and unseparated MAC
+addresses, older and next generation passport numbers, some printed tracking
+number forms, and every value of the cue-word filters. For each such pattern,
+add a pair of cases: the value with the term, detected, and the same value in a
+similar sentence without it, not detected. Name them so the pair is obvious, such
+as `mac-address/cisco-with-contextual-term` and
+`mac-address/cisco-without-contextual-term`.
+
+A change that adds or drops the requirement changes what is redacted, and only
+the pair catches it in both directions: the case with the term fails if the
+pattern stops matching, and the case without it fails if the pattern starts
+matching everywhere.
+
 ## Determinism tiers
 
 Detection is always asserted. Replacement is asserted only where reproducible,
