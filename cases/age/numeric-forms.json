@@ -239,22 +239,42 @@
     },
     {
       "id": "age/y-slash-o-three-digit",
-      "text": "patient is 161 y/o and",
+      "text": "patient is 101 y/o and",
       "expect": {
         "spans": [
           {
             "start": 11,
             "end": 18,
             "type": "age",
-            "text": "161 y/o"
+            "text": "101 y/o"
           }
         ],
         "filtered_text": "patient is {{{REDACTED-age}}} and"
       },
       "rationale": [
-        "Three-digit values are in range for the y/o pattern, which allows one to three digits."
+        "Three-digit values up to 125 are in range for the y/o pattern.",
+        "101 is a real, if rare, human age."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "age/y-slash-o-at-ceiling",
+      "text": "patient is 125 y/o and",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 18,
+            "type": "age",
+            "text": "125 y/o"
+          }
+        ],
+        "filtered_text": "patient is {{{REDACTED-age}}} and"
+      },
+      "rationale": [
+        "125 is the highest number read as an age before a unit (years, yrs, yr, yo, y/o). It is just above the oldest verified human age, so no real age is lost."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

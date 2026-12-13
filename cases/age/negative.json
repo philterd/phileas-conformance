@@ -67,6 +67,32 @@
         "Guards against widening the age patterns until they swallow calendar years."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "age/negative-y-slash-o-over-ceiling",
+      "text": "patient is 126 y/o and",
+      "expect": {
+        "spans": [],
+        "filtered_text": "patient is 126 y/o and"
+      },
+      "rationale": [
+        "A number above 125 before a unit is not read as an age: no person is 126, and numbers of that size before 'years old' or 'yr old' are mostly years or the ages of objects ('the bridge is 150 years old', 'a 1990 yr old car').",
+        "An age after an 'age' or 'aged' keyword is not bounded this way; this case covers the unit form only."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "age/negative-y-slash-o-three-digit-implausible",
+      "text": "patient is 161 y/o and",
+      "expect": {
+        "spans": [],
+        "filtered_text": "patient is 161 y/o and"
+      },
+      "rationale": [
+        "A number above 125 before a unit is not read as an age: no person is 161, and numbers of that size before 'years old' or 'yr old' are mostly years or the ages of objects ('the bridge is 150 years old', 'a 1990 yr old car').",
+        "An age after an 'age' or 'aged' keyword is not bounded this way; this case covers the unit form only."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

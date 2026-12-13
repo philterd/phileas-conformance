@@ -62,7 +62,6 @@ collection of synthetic PII created to test PII redaction systems.
 | `section` | Everything between a start and end marker given in the policy |
 | `ssn` | US Social Security numbers, including invalid ranges that must not match |
 | `state` | Full state names, from a term list supplied in the policy |
-| `state-abbreviation` | Two-letter US state abbreviations |
 | `street-address` | US street addresses, with directionals and secondary units |
 | `surname` | Family names, from a term list supplied in the policy, exactly, fuzzily, or requiring a capital |
 | `tracking-number` | UPS, USPS and FedEx shipment tracking numbers |
