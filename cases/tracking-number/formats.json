@@ -158,6 +158,46 @@
         "Pinned as current behaviour, not as an endorsement: tracking detection is shape-only, trading precision for recall, unlike the credit card and routing number filters which validate."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "tracking-number/usps-printed-groups-without-context",
+      "text": "Ship 9400 1000 0000 0000 0000 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 29,
+            "type": "tracking-number",
+            "text": "9400 1000 0000 0000 0000"
+          }
+        ],
+        "filtered_text": "Ship {{{REDACTED-tracking-number}}} today"
+      },
+      "rationale": [
+        "A 20-digit USPS number in printed four-digit groups is detected with no contextual term such as \"tracking\" nearby.",
+        "Its 92 to 95 prefix and exact length make it specific enough on its own, so requiring context would only lose recall. Unlike usps-spaced-groups, this text has no contextual term, so it tells whether an implementation requires one."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/usps-22-digit-printed-groups-without-context",
+      "text": "Ship 9400 1000 0000 0000 0000 00 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 32,
+            "type": "tracking-number",
+            "text": "9400 1000 0000 0000 0000 00"
+          }
+        ],
+        "filtered_text": "Ship {{{REDACTED-tracking-number}}} today"
+      },
+      "rationale": [
+        "A 22-digit USPS number in printed groups of four with a final group of two is detected whole, with no contextual term nearby.",
+        "The final group of two belongs to the number, so a match that ends after the twentieth digit would leave part of it in the output."
+      ],
+      "since": "0.2.0"
     }
   ]
 }
