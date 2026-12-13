@@ -1,0 +1,12 @@
+{
+  "name": "medical-record-number-redact",
+  "identifiers": {
+    "medicalRecordNumber": {
+      "medicalRecordNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

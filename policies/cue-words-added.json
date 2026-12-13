@@ -1,0 +1,35 @@
+{
+  "name": "cue-words-added",
+  "identifiers": {
+    "medicalRecordNumber": {
+      "medicalRecordNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "cueWords": [
+        "patient no."
+      ]
+    },
+    "healthPlanMemberId": {
+      "healthPlanMemberIdFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "cueWords": [
+        "plan ID"
+      ]
+    },
+    "deviceIdentifier": {
+      "deviceIdentifierFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "cueWords": [
+        "unit no."
+      ]
+    }
+  }
+}

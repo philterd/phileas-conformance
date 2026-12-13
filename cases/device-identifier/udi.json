@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "policy": "policies/device-identifier-redact.json",
+  "tags": [
+    "regex",
+    "validator",
+    "device-identifier"
+  ],
+  "cases": [
+    {
+      "id": "device-identifier/gs1-valid-without-cue-word",
+      "text": "UDI (01)00884838038394(17)261231(10)A1234",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 41,
+            "type": "device-identifier",
+            "text": "(01)00884838038394(17)261231(10)A1234"
+          }
+        ],
+        "filtered_text": "UDI {{{REDACTED-device-identifier}}}"
+      },
+      "rationale": [
+        "A GS1 unique device identifier: a GTIN after (01), whose check digit is valid, then an expiry date (17) and a lot (10).",
+        "Its check digit makes it specific enough to find without a cue word, and the whole identifier, not only the GTIN, is one span."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "device-identifier/gs1-valid-after-cue-word",
+      "text": "Serial number (01)00884838038394(17)261231(10)A1234 scanned.",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 51,
+            "type": "device-identifier",
+            "text": "(01)00884838038394(17)261231(10)A1234"
+          }
+        ],
+        "filtered_text": "Serial number {{{REDACTED-device-identifier}}} scanned."
+      },
+      "rationale": [
+        "A serial number pattern matches part of the UDI after a cue word; the whole UDI is kept as one span."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "device-identifier/negative-gs1-invalid-check-digit",
+      "text": "UDI (01)00884838038395(17)261231(10)A1234",
+      "expect": {
+        "spans": [],
+        "filtered_text": "UDI (01)00884838038395(17)261231(10)A1234"
+      },
+      "rationale": [
+        "The same GS1 form with the GTIN's check digit changed from 4 to 5 fails the check, and no cue word comes before it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "device-identifier/hibcc-valid",
+      "text": "Label +H123ABC1234567815 scanned.",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 24,
+            "type": "device-identifier",
+            "text": "+H123ABC1234567815"
+          }
+        ],
+        "filtered_text": "Label {{{REDACTED-device-identifier}}} scanned."
+      },
+      "rationale": [
+        "A HIBCC unique device identifier whose final check character (the sum of the character values modulo 43) is valid, found without a cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "device-identifier/negative-hibcc-invalid-check-character",
+      "text": "Label +H123ABC1234567810 scanned.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Label +H123ABC1234567810 scanned."
+      },
+      "rationale": [
+        "The same HIBCC form with the check character changed from 5 to 0 fails the check."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

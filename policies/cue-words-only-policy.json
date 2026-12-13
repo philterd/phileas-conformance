@@ -1,0 +1,38 @@
+{
+  "name": "cue-words-only-policy",
+  "identifiers": {
+    "medicalRecordNumber": {
+      "medicalRecordNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "cueWords": [
+        "patient no."
+      ],
+      "defaultCueWords": false
+    },
+    "healthPlanMemberId": {
+      "healthPlanMemberIdFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "cueWords": [
+        "plan ID"
+      ],
+      "defaultCueWords": false
+    },
+    "deviceIdentifier": {
+      "deviceIdentifierFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "cueWords": [
+        "unit no."
+      ],
+      "defaultCueWords": false
+    }
+  }
+}

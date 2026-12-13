@@ -1,0 +1,13 @@
+{
+  "name": "medical-record-number-window-2",
+  "identifiers": {
+    "medicalRecordNumber": {
+      "medicalRecordNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "windowSize": 2
+    }
+  }
+}

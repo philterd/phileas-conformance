@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "policy": "policies/medical-record-number-redact.json",
+  "tags": [
+    "regex",
+    "cue-word",
+    "medical-record-number"
+  ],
+  "cases": [
+    {
+      "id": "medical-record-number/after-mrn",
+      "text": "MRN: 00482913 admitted.",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 13,
+            "type": "medical-record-number",
+            "text": "00482913"
+          }
+        ],
+        "filtered_text": "MRN: {{{REDACTED-medical-record-number}}} admitted."
+      },
+      "rationale": [
+        "A medical record number differs in format from one hospital to the next, so the filter finds a value only where a cue word comes before it.",
+        "MRN is the most common label. The colon after the cue word is allowed, and the cue word is not part of the value."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/lowercase-cue-word",
+      "text": "mrn: 00482913",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 13,
+            "type": "medical-record-number",
+            "text": "00482913"
+          }
+        ],
+        "filtered_text": "mrn: {{{REDACTED-medical-record-number}}}"
+      },
+      "rationale": [
+        "Cue words match without regard to case."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/after-medical-record-number",
+      "text": "Medical record number 4829137 on file.",
+      "expect": {
+        "spans": [
+          {
+            "start": 22,
+            "end": 29,
+            "type": "medical-record-number",
+            "text": "4829137"
+          }
+        ],
+        "filtered_text": "Medical record number {{{REDACTED-medical-record-number}}} on file."
+      },
+      "rationale": [
+        "A cue word of several words matches as a phrase."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/after-chart-hash",
+      "text": "Chart #: A-1048372",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 18,
+            "type": "medical-record-number",
+            "text": "A-1048372"
+          }
+        ],
+        "filtered_text": "Chart #: {{{REDACTED-medical-record-number}}}"
+      },
+      "rationale": [
+        "\"chart #\" is a default cue word; a value may hold letters and hyphens as long as it has a digit."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/hash-without-space",
+      "text": "MR#: 4829137",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 12,
+            "type": "medical-record-number",
+            "text": "4829137"
+          }
+        ],
+        "filtered_text": "MR#: {{{REDACTED-medical-record-number}}}"
+      },
+      "rationale": [
+        "A '#' may follow a word with no space, so the cue word \"MR #\" matches \"MR#\"."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/cue-word-in-parentheses",
+      "text": "(MRN) 00482913",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 14,
+            "type": "medical-record-number",
+            "text": "00482913"
+          }
+        ],
+        "filtered_text": "(MRN) {{{REDACTED-medical-record-number}}}"
+      },
+      "rationale": [
+        "Punctuation around the cue word, such as a parenthesis, does not stop it from matching."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/cue-word-earlier-in-sentence",
+      "text": "The patient MRN is listed as 00482913.",
+      "expect": {
+        "spans": [
+          {
+            "start": 29,
+            "end": 37,
+            "type": "medical-record-number",
+            "text": "00482913"
+          }
+        ],
+        "filtered_text": "The patient MRN is listed as {{{REDACTED-medical-record-number}}}."
+      },
+      "rationale": [
+        "The cue word need not be next to the value: three words between them are within the default window of five tokens."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/two-values-after-one-cue-word",
+      "text": "MRN: 00482913 and 00482914",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 13,
+            "type": "medical-record-number",
+            "text": "00482913"
+          },
+          {
+            "start": 18,
+            "end": 26,
+            "type": "medical-record-number",
+            "text": "00482914"
+          }
+        ],
+        "filtered_text": "MRN: {{{REDACTED-medical-record-number}}} and {{{REDACTED-medical-record-number}}}"
+      },
+      "rationale": [
+        "Each value within the window after the cue word is detected, so a second number listed after the first is redacted too."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/longest-value",
+      "text": "MRN: 12345678901",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 16,
+            "type": "medical-record-number",
+            "text": "12345678901"
+          }
+        ],
+        "filtered_text": "MRN: {{{REDACTED-medical-record-number}}}"
+      },
+      "rationale": [
+        "Eleven digits is within the default 6 to 12 characters."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/window-edge",
+      "text": "MRN word word word word 00482913",
+      "expect": {
+        "spans": [
+          {
+            "start": 24,
+            "end": 32,
+            "type": "medical-record-number",
+            "text": "00482913"
+          }
+        ],
+        "filtered_text": "MRN word word word word {{{REDACTED-medical-record-number}}}"
+      },
+      "rationale": [
+        "The cue word is the fifth token before the value, the last position within the default window of five tokens (span.window.size)."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/negative-beyond-window",
+      "text": "MRN word word word word word 00482913",
+      "expect": {
+        "spans": [],
+        "filtered_text": "MRN word word word word word 00482913"
+      },
+      "rationale": [
+        "The cue word is the sixth token before the value, outside the default window of five tokens, so the value is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/negative-no-cue-word",
+      "text": "Account 00482913 on file.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Account 00482913 on file."
+      },
+      "rationale": [
+        "The same eight digits with no cue word before them are not detected.",
+        "Without the cue word the value is indistinguishable from an account, order, or invoice number, which is why the filter requires one."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/negative-cue-word-after-value",
+      "text": "00482913 is the MRN.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "00482913 is the MRN."
+      },
+      "rationale": [
+        "Only a cue word before the value counts."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/negative-cue-word-inside-longer-word",
+      "text": "MRNO 00482913",
+      "expect": {
+        "spans": [],
+        "filtered_text": "MRNO 00482913"
+      },
+      "rationale": [
+        "A cue word matches as a whole word, so \"MRNO\" is not \"MRN\"."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/negative-no-digit",
+      "text": "MRN: ABCDEFG",
+      "expect": {
+        "spans": [],
+        "filtered_text": "MRN: ABCDEFG"
+      },
+      "rationale": [
+        "The default pattern requires at least one digit, so a word after the cue word is not a medical record number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/negative-too-short",
+      "text": "MRN: 12345",
+      "expect": {
+        "spans": [],
+        "filtered_text": "MRN: 12345"
+      },
+      "rationale": [
+        "The default pattern is 6 to 12 characters, so five digits are not detected."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

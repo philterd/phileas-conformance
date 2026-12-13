@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "policy": "policies/health-plan-member-id-redact.json",
+  "tags": [
+    "regex",
+    "cue-word",
+    "health-plan-member-id"
+  ],
+  "cases": [
+    {
+      "id": "health-plan-member-id/after-member-id",
+      "text": "Member ID: XJH4827193 on file.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 21,
+            "type": "health-plan-member-id",
+            "text": "XJH4827193"
+          }
+        ],
+        "filtered_text": "Member ID: {{{REDACTED-health-plan-member-id}}} on file."
+      },
+      "rationale": [
+        "A health plan member ID has no common format, so the filter finds a value only where a cue word comes before it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "health-plan-member-id/lowercase-cue-word",
+      "text": "member id xjh4827193",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 20,
+            "type": "health-plan-member-id",
+            "text": "xjh4827193"
+          }
+        ],
+        "filtered_text": "member id {{{REDACTED-health-plan-member-id}}}"
+      },
+      "rationale": [
+        "Cue words match without regard to case, and a value may be in lower case."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "health-plan-member-id/after-subscriber-hash",
+      "text": "Subscriber #: 884512903",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 23,
+            "type": "health-plan-member-id",
+            "text": "884512903"
+          }
+        ],
+        "filtered_text": "Subscriber #: {{{REDACTED-health-plan-member-id}}}"
+      },
+      "rationale": [
+        "\"subscriber #\" is a default cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "health-plan-member-id/after-medicaid-id",
+      "text": "Medicaid ID 99481276A",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 21,
+            "type": "health-plan-member-id",
+            "text": "99481276A"
+          }
+        ],
+        "filtered_text": "Medicaid ID {{{REDACTED-health-plan-member-id}}}"
+      },
+      "rationale": [
+        "\"Medicaid ID\" is a default cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "health-plan-member-id/after-beneficiary-id",
+      "text": "Beneficiary ID 1EG4TE5MK73",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 26,
+            "type": "health-plan-member-id",
+            "text": "1EG4TE5MK73"
+          }
+        ],
+        "filtered_text": "Beneficiary ID {{{REDACTED-health-plan-member-id}}}"
+      },
+      "rationale": [
+        "\"beneficiary ID\" is a default cue word.",
+        "The policy has no MBI filter, so the value is a member ID; with the MBI filter enabled, an MBI covering the whole value would take its place."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "health-plan-member-id/phone-shaped-value-alone",
+      "text": "Member ID: 412-555-0187",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 23,
+            "type": "health-plan-member-id",
+            "text": "412-555-0187"
+          }
+        ],
+        "filtered_text": "Member ID: {{{REDACTED-health-plan-member-id}}}"
+      },
+      "rationale": [
+        "With no phone number filter in the policy, a value shaped like a phone number after a member ID cue word is a member ID."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "health-plan-member-id/negative-no-cue-word",
+      "text": "Policy XJH4827193 on file.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Policy XJH4827193 on file."
+      },
+      "rationale": [
+        "The same value after a word that is not a cue word is not detected."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "policy": "policies/cue-words-added.json",
+  "tags": [
+    "regex",
+    "cue-word"
+  ],
+  "cases": [
+    {
+      "id": "device-identifier/added-cue-word",
+      "text": "Unit no. 4A7C922831 replaced.",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "type": "device-identifier",
+            "text": "4A7C922831"
+          }
+        ],
+        "filtered_text": "Unit no. {{{REDACTED-device-identifier}}} replaced."
+      },
+      "rationale": [
+        "The policy adds \"unit no.\" to the default cue words."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "device-identifier/default-cue-word-kept",
+      "text": "S/N 4A7C922831",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 14,
+            "type": "device-identifier",
+            "text": "4A7C922831"
+          }
+        ],
+        "filtered_text": "S/N {{{REDACTED-device-identifier}}}"
+      },
+      "rationale": [
+        "Cue words in the policy are added to the defaults."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "device-identifier-redact",
+  "identifiers": {
+    "deviceIdentifier": {
+      "deviceIdentifierFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

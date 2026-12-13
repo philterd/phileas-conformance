@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "policy": "policies/cue-word-overlaps.json",
+  "tags": [
+    "multi-filter",
+    "cue-word"
+  ],
+  "cases": [
+    {
+      "id": "multi-filter/member-id-containing-phone-number",
+      "text": "Member ID: 4125550187-02 on file.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 24,
+            "type": "health-plan-member-id",
+            "text": "4125550187-02"
+          }
+        ],
+        "filtered_text": "Member ID: {{{REDACTED-health-plan-member-id}}} on file."
+      },
+      "rationale": [
+        "The policy enables all three cue-word filters with the phone number and SSN filters.",
+        "A phone number covers only part of the value, so the value is redacted whole as a member ID. Redacting only the phone number would leave \"-02\" in the output, a fragment of an identifier (philterd/phileas#574)."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/serial-number-containing-phone-number",
+      "text": "Serial number 412-555-0187-A replaced.",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 28,
+            "type": "device-identifier",
+            "text": "412-555-0187-A"
+          }
+        ],
+        "filtered_text": "Serial number {{{REDACTED-device-identifier}}} replaced."
+      },
+      "rationale": [
+        "The policy enables all three cue-word filters with the phone number and SSN filters.",
+        "A phone number covers only part of the serial number, so the serial number is redacted whole, leaving no part of it in the output."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/member-id-containing-ssn",
+      "text": "Member ID: 123-45-6789-AB on file.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 25,
+            "type": "health-plan-member-id",
+            "text": "123-45-6789-AB"
+          }
+        ],
+        "filtered_text": "Member ID: {{{REDACTED-health-plan-member-id}}} on file."
+      },
+      "rationale": [
+        "The policy enables all three cue-word filters with the phone number and SSN filters.",
+        "An SSN covers only part of the member ID, so the member ID is redacted whole rather than leaving \"-AB\" in the output."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/phone-number-covering-member-id",
+      "text": "Member ID: 412-555-0187 on file.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 23,
+            "type": "phone-number",
+            "text": "412-555-0187"
+          }
+        ],
+        "filtered_text": "Member ID: {{{REDACTED-phone-number}}} on file."
+      },
+      "rationale": [
+        "The policy enables all three cue-word filters with the phone number and SSN filters.",
+        "A phone number covers the whole value after the cue word. A value found by its format is the better reading than one found only by a cue word, so it takes the phone number type. The whole value is redacted either way."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/ssn-covering-member-id",
+      "text": "Member ID: 123-45-6789 on file.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 22,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "Member ID: {{{REDACTED-ssn}}} on file."
+      },
+      "rationale": [
+        "The policy enables all three cue-word filters with the phone number and SSN filters.",
+        "An SSN covers the whole value after the cue word, so the value takes the SSN type."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/nearest-cue-word-decides-type",
+      "text": "Member ID ABC12345 MRN: 00482913",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 18,
+            "type": "health-plan-member-id",
+            "text": "ABC12345"
+          },
+          {
+            "start": 24,
+            "end": 32,
+            "type": "medical-record-number",
+            "text": "00482913"
+          }
+        ],
+        "filtered_text": "Member ID {{{REDACTED-health-plan-member-id}}} MRN: {{{REDACTED-medical-record-number}}}"
+      },
+      "rationale": [
+        "The policy enables all three cue-word filters with the phone number and SSN filters.",
+        "Each value is within the window of both cue words. A value takes the type of the filter whose cue word is nearest before it, so the first is a member ID and the second a medical record number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/each-value-after-its-own-cue-word",
+      "text": "MRN: 00482913, member ID: XJH4827193.",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 13,
+            "type": "medical-record-number",
+            "text": "00482913"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "type": "health-plan-member-id",
+            "text": "XJH4827193"
+          }
+        ],
+        "filtered_text": "MRN: {{{REDACTED-medical-record-number}}}, member ID: {{{REDACTED-health-plan-member-id}}}."
+      },
+      "rationale": [
+        "The policy enables all three cue-word filters with the phone number and SSN filters.",
+        "Two cue-word values in one sentence, each after its own cue word."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

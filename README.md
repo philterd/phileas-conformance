@@ -47,15 +47,18 @@ collection of synthetic PII created to test PII redaction systems.
 | `currency` | Monetary amounts by symbol or ISO code, including non-US conventions |
 | `custom-dictionary` | Terms supplied inline in the policy, matched exactly or fuzzily |
 | `date` | Dates in numeric, slash, dot, ISO and month-name forms |
+| `device-identifier` | Medical device serial numbers after a cue word, and GS1 and HIBCC unique device identifiers by their check character |
 | `drivers-license-number` | US driver's license numbers |
 | `ein` | US Employer Identification Numbers |
 | `email-address` | Email addresses, including the awkward but valid forms |
 | `first-name` | Given names, from a term list supplied in the policy, matched exactly or fuzzily |
+| `health-plan-member-id` | Health plan member and subscriber IDs after a cue word |
 | `hospital` | Hospital names, including multi-word names, from a term list supplied in the policy |
 | `iban-code` | International Bank Account Numbers, spaced or unspaced |
 | `id` | Identifiers matching a regex supplied in the policy |
 | `ip-address` | IPv4 and IPv6 addresses |
 | `mac-address` | MAC addresses, colon or hyphen separated |
+| `medical-record-number` | Medical record numbers after a cue word |
 | `passport-number` | US passport numbers |
 | `phone-number` | US phone numbers, with or without punctuation and extensions |
 | `phone-number-extension` | Extensions written on their own |
