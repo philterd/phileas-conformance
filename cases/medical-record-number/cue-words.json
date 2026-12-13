@@ -168,20 +168,32 @@
     },
     {
       "id": "medical-record-number/longest-value",
-      "text": "MRN: 12345678901",
+      "text": "MRN: 123456789012",
       "expect": {
         "spans": [
           {
             "start": 5,
-            "end": 16,
+            "end": 17,
             "type": "medical-record-number",
-            "text": "12345678901"
+            "text": "123456789012"
           }
         ],
         "filtered_text": "MRN: {{{REDACTED-medical-record-number}}}"
       },
       "rationale": [
-        "Eleven digits is within the default 6 to 12 characters."
+        "Twelve characters is the longest value the default pattern accepts (6 to 12 characters)."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/negative-too-long",
+      "text": "MRN: 1234567890123",
+      "expect": {
+        "spans": [],
+        "filtered_text": "MRN: 1234567890123"
+      },
+      "rationale": [
+        "Thirteen characters is longer than the default pattern accepts, and no twelve-character part of the run is taken as a value, so nothing of it is detected."
       ],
       "since": "0.2.0"
     },
