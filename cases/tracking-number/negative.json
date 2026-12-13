@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "policy": "policies/tracking-number-redact.json",
+  "tags": [
+    "regex",
+    "tracking-number",
+    "negative"
+  ],
+  "cases": [
+    {
+      "id": "tracking-number/negative-fedex-printed-groups-without-context",
+      "text": "call 1234 5678 9012 now",
+      "expect": {
+        "spans": [],
+        "filtered_text": "call 1234 5678 9012 now"
+      },
+      "rationale": [
+        "Twelve digits in groups of four has the shape of a printed FedEx number, but with no contextual term such as \"tracking\" nearby it must not match.",
+        "Groups of four digits are common in other text, such as phone and account numbers, and the FedEx form has no prefix or check digit to tell them apart."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}
