@@ -1,0 +1,17 @@
+{
+  "name": "ssn-condition-context-not-equal",
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "STATIC_REPLACE",
+          "staticReplacement": "MATCHED",
+          "condition": "context != \"context\""
+        },
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

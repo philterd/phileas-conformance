@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "tags": [
+    "conditions",
+    "age"
+  ],
+  "cases": [
+    {
+      "id": "conditions/age-greater-than-satisfied",
+      "text": "The patient is 90 years old.",
+      "policy": "policies/age-condition-greater-than-89.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 27,
+            "type": "age",
+            "text": "90 years old"
+          }
+        ],
+        "filtered_text": "The patient is MATCHED."
+      },
+      "rationale": [
+        "The policy puts a conditional STATIC_REPLACE (MATCHED) before an unconditional REDACT, so a satisfied condition gives MATCHED and an unsatisfied one falls through to the redaction.",
+        "Only the age filter compares token with an unquoted number, which is the age in years the identified text gives.",
+        "90 > 89. The HIPAA Safe Harbor method treats ages over 89 specially, which is why the boundary matters."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/age-greater-than-at-boundary",
+      "text": "The patient is 89 years old.",
+      "policy": "policies/age-condition-greater-than-89.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 27,
+            "type": "age",
+            "text": "89 years old"
+          }
+        ],
+        "filtered_text": "The patient is {{{REDACTED-age}}}."
+      },
+      "rationale": [
+        "The policy puts a conditional STATIC_REPLACE (MATCHED) before an unconditional REDACT, so a satisfied condition gives MATCHED and an unsatisfied one falls through to the redaction.",
+        "Only the age filter compares token with an unquoted number, which is the age in years the identified text gives.",
+        "89 is not greater than 89, so the condition is not satisfied."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/age-at-most-satisfied",
+      "text": "The patient is 89 years old.",
+      "policy": "policies/age-condition-at-most-89.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 27,
+            "type": "age",
+            "text": "89 years old"
+          }
+        ],
+        "filtered_text": "The patient is MATCHED."
+      },
+      "rationale": [
+        "The policy puts a conditional STATIC_REPLACE (MATCHED) before an unconditional REDACT, so a satisfied condition gives MATCHED and an unsatisfied one falls through to the redaction.",
+        "Only the age filter compares token with an unquoted number, which is the age in years the identified text gives.",
+        "89 <= 89."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/age-at-most-not-satisfied",
+      "text": "The patient is 90 years old.",
+      "policy": "policies/age-condition-at-most-89.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 27,
+            "type": "age",
+            "text": "90 years old"
+          }
+        ],
+        "filtered_text": "The patient is {{{REDACTED-age}}}."
+      },
+      "rationale": [
+        "The policy puts a conditional STATIC_REPLACE (MATCHED) before an unconditional REDACT, so a satisfied condition gives MATCHED and an unsatisfied one falls through to the redaction.",
+        "Only the age filter compares token with an unquoted number, which is the age in years the identified text gives.",
+        "90 is not at most 89."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/age-equals-satisfied",
+      "text": "The patient is 90 years old.",
+      "policy": "policies/age-condition-equals-90.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 27,
+            "type": "age",
+            "text": "90 years old"
+          }
+        ],
+        "filtered_text": "The patient is MATCHED."
+      },
+      "rationale": [
+        "The policy puts a conditional STATIC_REPLACE (MATCHED) before an unconditional REDACT, so a satisfied condition gives MATCHED and an unsatisfied one falls through to the redaction.",
+        "Only the age filter compares token with an unquoted number, which is the age in years the identified text gives.",
+        "The age 90 equals the number 90, though the identified text is \"90 years old\"."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/age-not-equal-satisfied",
+      "text": "The patient is 89 years old.",
+      "policy": "policies/age-condition-not-equal-90.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 27,
+            "type": "age",
+            "text": "89 years old"
+          }
+        ],
+        "filtered_text": "The patient is MATCHED."
+      },
+      "rationale": [
+        "The policy puts a conditional STATIC_REPLACE (MATCHED) before an unconditional REDACT, so a satisfied condition gives MATCHED and an unsatisfied one falls through to the redaction.",
+        "Only the age filter compares token with an unquoted number, which is the age in years the identified text gives.",
+        "89 is not 90."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

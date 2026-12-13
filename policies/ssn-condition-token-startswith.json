@@ -1,0 +1,17 @@
+{
+  "name": "ssn-condition-token-startswith",
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "STATIC_REPLACE",
+          "staticReplacement": "MATCHED",
+          "condition": "token startswith \"123\""
+        },
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

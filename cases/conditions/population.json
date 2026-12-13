@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "tags": [
+    "conditions",
+    "zip-code"
+  ],
+  "cases": [
+    {
+      "id": "conditions/population-greater",
+      "text": "zip 10025 and 03601",
+      "policy": "policies/zip-code-condition-population-greater.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 9,
+            "type": "zip-code",
+            "text": "10025"
+          },
+          {
+            "start": 14,
+            "end": 19,
+            "type": "zip-code",
+            "text": "03601"
+          }
+        ],
+        "filtered_text": "zip MATCHED and {{{REDACTED-zip-code}}}"
+      },
+      "rationale": [
+        "The policy puts a conditional STATIC_REPLACE (MATCHED) before an unconditional REDACT, so a satisfied condition gives MATCHED and an unsatisfied one falls through to the redaction.",
+        "The population of a ZIP code comes from census data an implementation bundles, which the corpus otherwise keeps out of scope.",
+        "10025 (Manhattan) has far more than 20,000 people and 03601 (Acworth, New Hampshire) far fewer in recent census data, so the result does not depend on which data an implementation ships.",
+        "population > 20000 is satisfied by 10025 only."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/population-less",
+      "text": "zip 10025 and 03601",
+      "policy": "policies/zip-code-condition-population-less.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 9,
+            "type": "zip-code",
+            "text": "10025"
+          },
+          {
+            "start": 14,
+            "end": 19,
+            "type": "zip-code",
+            "text": "03601"
+          }
+        ],
+        "filtered_text": "zip {{{REDACTED-zip-code}}} and MATCHED"
+      },
+      "rationale": [
+        "The policy puts a conditional STATIC_REPLACE (MATCHED) before an unconditional REDACT, so a satisfied condition gives MATCHED and an unsatisfied one falls through to the redaction.",
+        "The population of a ZIP code comes from census data an implementation bundles, which the corpus otherwise keeps out of scope.",
+        "10025 (Manhattan) has far more than 20,000 people and 03601 (Acworth, New Hampshire) far fewer in recent census data, so the result does not depend on which data an implementation ships.",
+        "population < 20000 is satisfied by 03601 only."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

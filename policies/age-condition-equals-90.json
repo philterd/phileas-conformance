@@ -1,0 +1,17 @@
+{
+  "name": "age-condition-equals-90",
+  "identifiers": {
+    "age": {
+      "ageFilterStrategies": [
+        {
+          "strategy": "STATIC_REPLACE",
+          "staticReplacement": "MATCHED",
+          "condition": "token == 90"
+        },
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

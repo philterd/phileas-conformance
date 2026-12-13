@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "tags": [
+    "conditions",
+    "policy"
+  ],
+  "cases": [
+    {
+      "id": "conditions/token-startswith",
+      "text": "ssn 123-45-6789 and 555-55-1234",
+      "policy": "policies/ssn-condition-token-startswith.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 20,
+            "end": 31,
+            "type": "ssn",
+            "text": "555-55-1234"
+          }
+        ],
+        "filtered_text": "ssn MATCHED and {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "The policy puts a conditional STATIC_REPLACE (MATCHED) before an unconditional REDACT, so a satisfied condition gives MATCHED and an unsatisfied one falls through to the redaction.",
+        "token startswith \"123\" is satisfied by 123-45-6789 and not by 555-55-1234."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/token-not-equal",
+      "text": "ssn 123-45-6789 and 555-55-1234",
+      "policy": "policies/ssn-condition-token-not-equal.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 20,
+            "end": 31,
+            "type": "ssn",
+            "text": "555-55-1234"
+          }
+        ],
+        "filtered_text": "ssn {{{REDACTED-ssn}}} and MATCHED"
+      },
+      "rationale": [
+        "The policy puts a conditional STATIC_REPLACE (MATCHED) before an unconditional REDACT, so a satisfied condition gives MATCHED and an unsatisfied one falls through to the redaction.",
+        "token != \"123-45-6789\" is not satisfied by the value it names and is satisfied by the other SSN, the reverse of conditions/token-startswith."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/context-not-equal-not-satisfied",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-condition-context-not-equal.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "The policy puts a conditional STATIC_REPLACE (MATCHED) before an unconditional REDACT, so a satisfied condition gives MATCHED and an unsatisfied one falls through to the redaction.",
+        "Loaders filter every case with the context \"context\" (CONSUMING.md), so context != \"context\" is not satisfied."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/context-not-equal-satisfied",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-condition-context-not-equal-other.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn MATCHED"
+      },
+      "rationale": [
+        "The policy puts a conditional STATIC_REPLACE (MATCHED) before an unconditional REDACT, so a satisfied condition gives MATCHED and an unsatisfied one falls through to the redaction.",
+        "The context is \"context\", not \"other\", so context != \"other\" is satisfied."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}
