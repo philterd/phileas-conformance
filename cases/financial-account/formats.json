@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "policy": "policies/financial-account-redact.json",
+  "tags": [
+    "regex",
+    "cue-word",
+    "financial-account"
+  ],
+  "cases": [
+    {
+      "id": "financial-account/hyphenated",
+      "text": "Account 8841-22107 is open.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 18,
+            "type": "financial-account",
+            "text": "8841-22107"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-financial-account}}} is open."
+      },
+      "rationale": [
+        "A number may have single hyphens between its digits, and is redacted whole."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/spaced",
+      "text": "Account 8841 22107 is open.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 18,
+            "type": "financial-account",
+            "text": "8841 22107"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-financial-account}}} is open."
+      },
+      "rationale": [
+        "A number may have single spaces between its digits, and is redacted whole."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/six-digits",
+      "text": "Account 123456",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 14,
+            "type": "financial-account",
+            "text": "123456"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "Six digits is the shortest account number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/five-digits",
+      "text": "Account 12345",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Account 12345"
+      },
+      "rationale": [
+        "Five digits is too short."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/seventeen-digits",
+      "text": "Account 12345678901234567",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 25,
+            "type": "financial-account",
+            "text": "12345678901234567"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "Seventeen digits is the longest account number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/eighteen-digits-unbroken",
+      "text": "Account 123456789012345678",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Account 123456789012345678"
+      },
+      "rationale": [
+        "An unbroken run of more than 17 digits is not an account number, and is not matched in part."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/letters-before",
+      "text": "Account AB884122107",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Account AB884122107"
+      },
+      "rationale": [
+        "A value with letters in it is not matched by the default pattern, in whole or in part. A policy can match one with its own patterns."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/letters-after",
+      "text": "Account 884122107AB",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Account 884122107AB"
+      },
+      "rationale": [
+        "A value with letters in it is not matched by the default pattern, in whole or in part."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/dollar-amount",
+      "text": "Account balance $1234567",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Account balance $1234567"
+      },
+      "rationale": [
+        "An amount of money after a cue word is not an account number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/amount-with-separators",
+      "text": "Account balance 1,234,567.89",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Account balance 1,234,567.89"
+      },
+      "rationale": [
+        "An amount of money after a cue word is not an account number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/date-and-time",
+      "text": "Account opened 01/02/2024 at 10:30",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Account opened 01/02/2024 at 10:30"
+      },
+      "rationale": [
+        "The digits of a date or a time after a cue word are not an account number."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

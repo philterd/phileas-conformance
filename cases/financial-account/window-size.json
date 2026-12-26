@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "policy": "policies/financial-account-window-2.json",
+  "tags": [
+    "regex",
+    "cue-word",
+    "financial-account"
+  ],
+  "cases": [
+    {
+      "id": "financial-account/inside-policy-window",
+      "text": "Account number 884122107",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 24,
+            "type": "financial-account",
+            "text": "884122107"
+          }
+        ],
+        "filtered_text": "Account number {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "The policy sets windowSize to 2, and the cue word is two tokens before the number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/outside-policy-window",
+      "text": "Account one two 884122107",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Account one two 884122107"
+      },
+      "rationale": [
+        "The policy sets windowSize to 2, and the cue word is three tokens before the number."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

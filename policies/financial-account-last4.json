@@ -1,0 +1,12 @@
+{
+  "name": "financial-account-last4",
+  "identifiers": {
+    "financialAccount": {
+      "financialAccountFilterStrategies": [
+        {
+          "strategy": "LAST_4"
+        }
+      ]
+    }
+  }
+}
