@@ -146,6 +146,7 @@
             "drivers-license-number",
             "ein",
             "email-address",
+            "financial-account",
             "first-name",
             "health-plan-member-id",
             "hospital",

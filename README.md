@@ -51,6 +51,7 @@ collection of synthetic PII created to test PII redaction systems.
 | `drivers-license-number` | US driver's license numbers |
 | `ein` | US Employer Identification Numbers |
 | `email-address` | Email addresses, including the awkward but valid forms |
+| `financial-account` | Bank, brokerage, and loan account numbers after a cue word |
 | `first-name` | Given names, from a term list supplied in the policy, matched exactly or fuzzily |
 | `health-plan-member-id` | Health plan member and subscriber IDs after a cue word |
 | `hospital` | Hospital names, including multi-word names, from a term list supplied in the policy |

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "policy": "policies/financial-account-cue-words.json",
+  "tags": [
+    "regex",
+    "cue-word",
+    "financial-account"
+  ],
+  "cases": [
+    {
+      "id": "financial-account/added-cue-word",
+      "text": "Escrow 884122107 is open.",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 16,
+            "type": "financial-account",
+            "text": "884122107"
+          }
+        ],
+        "filtered_text": "Escrow {{{REDACTED-financial-account}}} is open."
+      },
+      "rationale": [
+        "The policy adds \"escrow\" to the default cue words."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/default-cue-word-kept",
+      "text": "Account 884122107 is open.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "financial-account",
+            "text": "884122107"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-financial-account}}} is open."
+      },
+      "rationale": [
+        "Cue words in the policy are added to the defaults, which stay in use unless defaultCueWords is false."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}
