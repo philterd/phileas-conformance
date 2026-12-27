@@ -1,0 +1,16 @@
+{
+  "name": "email-address-hmac",
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "emailAddress": {
+      "emailAddressFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ]
+    }
+  }
+}

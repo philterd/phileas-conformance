@@ -1,0 +1,23 @@
+{
+  "name": "custom-dictionary-hmac",
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "dictionaries": [
+      {
+        "classification": "terms",
+        "terms": [
+          "Acme Corp"
+        ],
+        "fuzzy": false,
+        "customFilterStrategies": [
+          {
+            "strategy": "HMAC_SHA256_REPLACE",
+            "hmacLength": 16
+          }
+        ]
+      }
+    ]
+  }
+}

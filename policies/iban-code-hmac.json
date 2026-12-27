@@ -1,0 +1,16 @@
+{
+  "name": "iban-code-hmac",
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "ibanCode": {
+      "ibanCodeFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ]
+    }
+  }
+}

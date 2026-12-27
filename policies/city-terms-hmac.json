@@ -1,0 +1,20 @@
+{
+  "name": "city-terms-hmac",
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "city": {
+      "terms": [
+        "Morvaton Falls"
+      ],
+      "fuzzy": false,
+      "cityFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ]
+    }
+  }
+}
