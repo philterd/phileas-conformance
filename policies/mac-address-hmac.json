@@ -1,0 +1,16 @@
+{
+  "name": "mac-address-hmac",
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "macAddress": {
+      "macAddressFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ]
+    }
+  }
+}

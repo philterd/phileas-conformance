@@ -1,0 +1,20 @@
+{
+  "name": "surname-terms-hmac",
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "surname": {
+      "terms": [
+        "Thrackmoor"
+      ],
+      "fuzzy": false,
+      "surnameFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ]
+    }
+  }
+}

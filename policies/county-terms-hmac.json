@@ -1,0 +1,20 @@
+{
+  "name": "county-terms-hmac",
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "county": {
+      "terms": [
+        "Quillmarsh Vale"
+      ],
+      "fuzzy": false,
+      "countyFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ]
+    }
+  }
+}

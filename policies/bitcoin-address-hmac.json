@@ -1,0 +1,16 @@
+{
+  "name": "bitcoin-address-hmac",
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "bitcoinAddress": {
+      "bitcoinFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "hospital-terms-hmac",
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "hospital": {
+      "terms": [
+        "Ashfen General"
+      ],
+      "fuzzy": false,
+      "hospitalFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ]
+    }
+  }
+}

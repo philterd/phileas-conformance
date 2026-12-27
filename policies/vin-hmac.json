@@ -1,0 +1,16 @@
+{
+  "name": "vin-hmac",
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "vin": {
+      "vinFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ]
+    }
+  }
+}

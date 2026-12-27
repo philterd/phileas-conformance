@@ -1,0 +1,21 @@
+{
+  "name": "surname-final-sigma-hmac",
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "surname": {
+      "terms": [
+        "νικος",
+        "νικοσ"
+      ],
+      "fuzzy": false,
+      "surnameFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ]
+    }
+  }
+}

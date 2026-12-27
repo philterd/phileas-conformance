@@ -1,0 +1,17 @@
+{
+  "name": "zip-code-hmac",
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "zipCode": {
+      "zipCodeFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ],
+      "requireDelimiter": false
+    }
+  }
+}
