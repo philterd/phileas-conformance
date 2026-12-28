@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "policy": "policies/currency-redact.json",
+  "tags": [
+    "regex",
+    "currency"
+  ],
+  "cases": [
+    {
+      "id": "currency/name-swedish-crowns-and-euros",
+      "text": "He paid 235,000 Swedish crowns and 5,000 euros.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 30,
+            "type": "currency",
+            "text": "235,000 Swedish crowns"
+          },
+          {
+            "start": 35,
+            "end": 46,
+            "type": "currency",
+            "text": "5,000 euros"
+          }
+        ],
+        "filtered_text": "He paid {{{REDACTED-currency}}} and {{{REDACTED-currency}}}."
+      },
+      "rationale": [
+        "Two amounts written with currency names. 'crowns' counts because a nationality is in front of it, and the nationality is part of the amount."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/name-dollars",
+      "text": "The fee is 100 dollars.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 22,
+            "type": "currency",
+            "text": "100 dollars"
+          }
+        ],
+        "filtered_text": "The fee is {{{REDACTED-currency}}}."
+      },
+      "rationale": [
+        "'dollars' names a currency on its own, so no symbol, code or nationality is needed."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/name-british-pounds",
+      "text": "He owed 20 British pounds.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 25,
+            "type": "currency",
+            "text": "20 British pounds"
+          }
+        ],
+        "filtered_text": "He owed {{{REDACTED-currency}}}."
+      },
+      "rationale": [
+        "'pounds' alone can be a weight; 'British' makes it the currency."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/name-pounds-sterling",
+      "text": "He owed 20 pounds sterling.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 26,
+            "type": "currency",
+            "text": "20 pounds sterling"
+          }
+        ],
+        "filtered_text": "He owed {{{REDACTED-currency}}}."
+      },
+      "rationale": [
+        "'sterling' makes 'pounds' the currency with no nationality in front, and is part of the span."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/name-austrian-schillings",
+      "text": "Fined 50,000 Austrian schillings.",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 32,
+            "type": "currency",
+            "text": "50,000 Austrian schillings"
+          }
+        ],
+        "filtered_text": "Fined {{{REDACTED-currency}}}."
+      },
+      "rationale": [
+        "A currency replaced by the euro still states an amount of money, as in older court records."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/name-polish-zlotys-with-diacritic",
+      "text": "Settled for 20,000 Polish złotys.",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 32,
+            "type": "currency",
+            "text": "20,000 Polish złotys"
+          }
+        ],
+        "filtered_text": "Settled for {{{REDACTED-currency}}}."
+      },
+      "rationale": [
+        "'złotys' is written with its Polish letter, which must match as well as the plain 'zlotys'."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/name-deutsche-marks",
+      "text": "Paid 10,000 Deutsche marks.",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 26,
+            "type": "currency",
+            "text": "10,000 Deutsche marks"
+          }
+        ],
+        "filtered_text": "Paid {{{REDACTED-currency}}}."
+      },
+      "rationale": [
+        "'marks' alone can be a score; 'Deutsche' makes it the currency."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/name-after-symbol-amount",
+      "text": "Paid $100 dollars today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 17,
+            "type": "currency",
+            "text": "$100 dollars"
+          }
+        ],
+        "filtered_text": "Paid {{{REDACTED-currency}}} today."
+      },
+      "rationale": [
+        "The symbol and the name both belong to one amount, so the span covers both and leaves neither behind."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/name-after-leading-decimal",
+      "text": "Paid .50 dollars today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 16,
+            "type": "currency",
+            "text": ".50 dollars"
+          }
+        ],
+        "filtered_text": "Paid {{{REDACTED-currency}}} today."
+      },
+      "rationale": [
+        "An amount under one dollar with no leading zero; the decimal point is part of the amount."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

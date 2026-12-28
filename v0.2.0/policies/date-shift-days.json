@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "date": {
+      "dateFilterStrategies": [
+        {
+          "strategy": "SHIFT",
+          "shiftDays": 10
+        }
+      ]
+    }
+  }
+}

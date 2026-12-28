@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "policy": "policies/date-redact.json",
+  "tags": [
+    "regex",
+    "date"
+  ],
+  "cases": [
+    {
+      "id": "date/day-month-name-two-digit-year-hyphens",
+      "text": "on 15-Jan-90 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 12,
+            "type": "date",
+            "text": "15-Jan-90"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "People write a month and day in this form, and it is a date whatever its separators or the length of its year.",
+        "The span leaves out the space after the date."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/day-month-name-two-digit-year-spaces",
+      "text": "on 15 Jan 90 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 12,
+            "type": "date",
+            "text": "15 Jan 90"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "People write a month and day in this form, and it is a date whatever its separators or the length of its year."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/month-name-day-year-hyphens",
+      "text": "on Jan-15-1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 14,
+            "type": "date",
+            "text": "Jan-15-1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "People write a month and day in this form, and it is a date whatever its separators or the length of its year."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/month-name-day-year-slashes",
+      "text": "on Jan/15/1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 14,
+            "type": "date",
+            "text": "Jan/15/1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "People write a month and day in this form, and it is a date whatever its separators or the length of its year."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/month-day-year-no-space",
+      "text": "on January 15,1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 18,
+            "type": "date",
+            "text": "January 15,1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "People write a month and day in this form, and it is a date whatever its separators or the length of its year."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/month-day-no-year",
+      "text": "on January 15 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 13,
+            "type": "date",
+            "text": "January 15"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "People write a month and day in this form, and it is a date whatever its separators or the length of its year.",
+        "The span leaves out the space after the date, which stays in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/month-ordinal-day-no-year",
+      "text": "on March 3rd ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 12,
+            "type": "date",
+            "text": "March 3rd"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "People write a month and day in this form, and it is a date whatever its separators or the length of its year.",
+        "The span leaves out the space after the date, which stays in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/two-digit-month-and-year",
+      "text": "on 01/1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 10,
+            "type": "date",
+            "text": "01/1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "People write a month and day in this form, and it is a date whatever its separators or the length of its year."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/nineteenth-century-year",
+      "text": "on 01/15/1890 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 13,
+            "type": "date",
+            "text": "01/15/1890"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "People write a month and day in this form, and it is a date whatever its separators or the length of its year.",
+        "Historical and genealogical records have years before 1900."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/negative-score-three-of-ten",
+      "text": "pain score 3/10 ok",
+      "expect": {
+        "spans": [],
+        "filtered_text": "pain score 3/10 ok"
+      },
+      "rationale": [
+        "A score out of ten is not a date."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/negative-score-seven-of-ten",
+      "text": "pain score 7/10 ok",
+      "expect": {
+        "spans": [],
+        "filtered_text": "pain score 7/10 ok"
+      },
+      "rationale": [
+        "A score out of ten is not a date."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/day-first-slashes",
+      "text": "on 15/01/1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 13,
+            "type": "date",
+            "text": "15/01/1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "Most of the world writes the day first."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/day-first-dots",
+      "text": "on 15.01.1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 13,
+            "type": "date",
+            "text": "15.01.1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "Dots are the usual separator in much of Europe."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/iso-8601-timestamp",
+      "text": "on 2024-06-01T09:30:00Z ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 13,
+            "type": "date",
+            "text": "2024-06-01"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}}T09:30:00Z ok"
+      },
+      "rationale": [
+        "The date is the identifying part of a timestamp. The span covers the date and leaves the time."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/day-month-name-year-hyphens",
+      "text": "on 15-Jan-1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 14,
+            "type": "date",
+            "text": "15-Jan-1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "People write a month and day in this form, and it is a date whatever its separators or the length of its year."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

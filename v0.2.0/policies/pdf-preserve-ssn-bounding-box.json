@@ -1,0 +1,27 @@
+{
+  "config": {
+    "pdf": {
+      "preserveUnredactedPages": true
+    }
+  },
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  },
+  "graphical": {
+    "boundingBoxes": [
+      {
+        "page": 3,
+        "x": 60,
+        "y": 690,
+        "w": 300,
+        "h": 30
+      }
+    ]
+  }
+}

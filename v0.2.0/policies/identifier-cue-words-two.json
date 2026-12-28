@@ -1,0 +1,34 @@
+{
+  "identifiers": {
+    "identifiers": [
+      {
+        "classification": "control",
+        "pattern": "\\b[0-9]{6}\\b",
+        "cueWords": [
+          "Control"
+        ],
+        "windowSize": 5,
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT",
+            "redactionFormat": "{{{REDACTED-%l}}}"
+          }
+        ]
+      },
+      {
+        "classification": "order",
+        "pattern": "\\b[0-9]{6}\\b",
+        "cueWords": [
+          "Order"
+        ],
+        "windowSize": 5,
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT",
+            "redactionFormat": "{{{REDACTED-%l}}}"
+          }
+        ]
+      }
+    ]
+  }
+}

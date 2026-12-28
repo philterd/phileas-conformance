@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "policy": "policies/ssn-redact.json",
+  "tags": [
+    "regex",
+    "ssn",
+    "negative"
+  ],
+  "cases": [
+    {
+      "id": "ssn/negative-wrong-group-widths",
+      "text": "the ssn is 123 454 6789.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the ssn is 123 454 6789."
+      },
+      "rationale": [
+        "A 3-3-4 grouping is not an SSN shape and must not match."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "ssn/negative-letter-in-group",
+      "text": "the ssn is 123 4f 6789.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the ssn is 123 4f 6789."
+      },
+      "rationale": [
+        "A letter inside the number rules it out."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "ssn/negative-too-short",
+      "text": "SSN 123-45-678",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 123-45-678"
+      },
+      "rationale": [
+        "Eight digits is not an SSN. Guards the digit counts in the pattern."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "ssn/negative-invalid-area-000",
+      "text": "SSN 000-12-3456",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 000-12-3456"
+      },
+      "rationale": [
+        "Area 000 is never issued by the SSA, so it is rejected despite having the right shape."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "ssn/negative-invalid-area-666",
+      "text": "SSN 666-12-3456",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 666-12-3456"
+      },
+      "rationale": [
+        "Area 666 is never issued."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "ssn/negative-invalid-area-900",
+      "text": "SSN 900-12-3456",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 900-12-3456"
+      },
+      "rationale": [
+        "Areas 900 and above are never issued."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "ssn/negative-zero-group",
+      "text": "SSN 123-00-6789",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 123-00-6789"
+      },
+      "rationale": [
+        "A zero group number is never issued."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "ssn/negative-zero-serial",
+      "text": "SSN 123-45-0000",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 123-45-0000"
+      },
+      "rationale": [
+        "A zero serial number is never issued."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "ssn/negative-ein-grouping",
+      "text": "the ssn is 11-1234567.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the ssn is 11-1234567."
+      },
+      "rationale": [
+        "NN-NNNNNNN is the EIN format. The only U.S. taxpayer number written that way is an EIN: ITINs and ATINs are SSN-shaped (NNN-NN-NNNN) and PTINs are P followed by eight digits.",
+        "An SSN filter that reports it labels EINs as Social Security numbers, redacts them under the SSN strategy, and shows them to a reviewer as SSNs, which the policy author never asked for. A policy that should redact this value enables the EIN filter (see ein/hyphenated).",
+        "The word 'ssn' before the value does not change that: the SSN filter decides by the value's shape."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-side-by-side-ten-digits",
+      "text": "scores 5 1 2 4 8 7 3 2 9 1",
+      "expect": {
+        "spans": [],
+        "filtered_text": "scores 5 1 2 4 8 7 3 2 9 1"
+      },
+      "rationale": [
+        "A run that does not divide into whole valid values is more likely to be something else, such as scores in a table, so nothing in it is reported."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-side-by-side-twenty-digits",
+      "text": "scores 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3 1 2",
+      "expect": {
+        "spans": [],
+        "filtered_text": "scores 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3 1 2"
+      },
+      "rationale": [
+        "A run that does not divide into whole valid values is more likely to be something else, such as scores in a table, so nothing in it is reported."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-side-by-side-invalid-value",
+      "text": "scores 5 1 2 4 8 7 3 2 9 0 0 0 4 5 6 8 0 3",
+      "expect": {
+        "spans": [],
+        "filtered_text": "scores 5 1 2 4 8 7 3 2 9 0 0 0 4 5 6 8 0 3"
+      },
+      "rationale": [
+        "A run that does not divide into whole valid values is more likely to be something else, such as scores in a table, so nothing in it is reported.",
+        "The second nine digits have the area number 000, which is never issued."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-side-by-side-five",
+      "text": "scores 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3 4 0 3 6 1 7 7 7 2 1 2 3 4 5 6 7 8 9 5 1 2 4 8 7 3 2 9",
+      "expect": {
+        "spans": [],
+        "filtered_text": "scores 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3 4 0 3 6 1 7 7 7 2 1 2 3 4 5 6 7 8 9 5 1 2 4 8 7 3 2 9"
+      },
+      "rationale": [
+        "A run of more than four values is not reported. The limit is a choice the implementations share, not a property of the numbers."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-boxes-gaps-differ",
+      "text": "number 5 1 2 – 4 8 - 7 3 2 9 on file",
+      "expect": {
+        "spans": [],
+        "filtered_text": "number 5 1 2 – 4 8 - 7 3 2 9 on file"
+      },
+      "rationale": [
+        "Both gaps on a form are printed alike, so two different gaps are not one number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-uneven-by-default",
+      "text": "SSN 51248732 9 on file",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 51248732 9 on file"
+      },
+      "rationale": [
+        "Text that did not come from OCR does not have uneven gaps inside a number, so these digits are separate numbers.",
+        "This is the default."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-digital-uneven",
+      "text": "SSN 51248732 9 on file",
+      "policy": "policies/ssn-digital-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 51248732 9 on file"
+      },
+      "rationale": [
+        "Text that did not come from OCR does not have uneven gaps inside a number, so these digits are separate numbers."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-no-label",
+      "text": "from Schedule 8812 19 236",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "from Schedule 8812 19 236"
+      },
+      "rationale": [
+        "Unrelated numbers side by side, such as a form number, a line number, and an amount, take the same shape, so the number needs a label."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-no-label-single-digits",
+      "text": "Form(s) 4972 3 0 16 0",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Form(s) 4972 3 0 16 0"
+      },
+      "rationale": [
+        "Unrelated numbers side by side, such as a form number, a line number, and an amount, take the same shape, so the number needs a label."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-benefits",
+      "text": "Social security benefits 51248 7329",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Social security benefits 51248 7329"
+      },
+      "rationale": [
+        "'Social security' alone is not a label for a number, since benefits and wages are named the same way."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-label-on-line-above",
+      "text": "SSN\n51248732 9",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN\n51248732 9"
+      },
+      "rationale": [
+        "Plain text has no positions, so nothing shows that a label on the line above is over the number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-ten-digits",
+      "text": "SSN 51248732 91",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 51248732 91"
+      },
+      "rationale": [
+        "Ten digits are not an SSN."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-separate-tenth-digit",
+      "text": "SSN 5124873 2 9 1",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 5124873 2 9 1"
+      },
+      "rationale": [
+        "A tenth digit after a space may belong to the number, so the nine before it are not known to be an SSN."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-amount",
+      "text": "SSN $51248732 9",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN $51248732 9"
+      },
+      "rationale": [
+        "A currency symbol makes it an amount."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-decimal",
+      "text": "SSN 51248732 9.50",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 51248732 9.50"
+      },
+      "rationale": [
+        "Decimal places make it an amount."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-zero-group",
+      "text": "SSN 51200732 9",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 51200732 9"
+      },
+      "rationale": [
+        "The group number 00 is never issued, so the digits are not a valid SSN."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

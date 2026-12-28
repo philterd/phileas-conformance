@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "tags": [
+    "strategies",
+    "zip-code"
+  ],
+  "cases": [
+    {
+      "id": "strategies/zero-leading",
+      "text": "zip 90210 and 90210-0110",
+      "policy": "policies/zip-code-zero-leading.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 9,
+            "type": "zip-code",
+            "text": "90210"
+          },
+          {
+            "start": 14,
+            "end": 24,
+            "type": "zip-code",
+            "text": "90210-0110"
+          }
+        ],
+        "filtered_text": "zip 00010 and 00010"
+      },
+      "rationale": [
+        "ZERO_LEADING replaces the first three digits with zeros, and a ZIP+4 is written as its five-digit form."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/safe-harbor-populous-prefix",
+      "text": "zip 90210 and 90210-0110",
+      "policy": "policies/zip-code-safe-harbor.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 9,
+            "type": "zip-code",
+            "text": "90210"
+          },
+          {
+            "start": 14,
+            "end": 24,
+            "type": "zip-code",
+            "text": "90210-0110"
+          }
+        ],
+        "filtered_text": "zip 902 and 902"
+      },
+      "rationale": [
+        "SAFE_HARBOR applies the HIPAA Safe Harbor ZIP code rule (45 CFR 164.514(b)(2)(i)(B)): keep the first three digits when the ZIP codes sharing them have more than 20,000 people.",
+        "902 is far above the threshold in every census, so the result does not depend on which census data an implementation bundles."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/safe-harbor-sparse-prefix",
+      "text": "zip 03601 and 69201",
+      "policy": "policies/zip-code-safe-harbor.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 9,
+            "type": "zip-code",
+            "text": "03601"
+          },
+          {
+            "start": 14,
+            "end": 19,
+            "type": "zip-code",
+            "text": "69201"
+          }
+        ],
+        "filtered_text": "zip 000 and 000"
+      },
+      "rationale": [
+        "The three-digit prefixes 036 and 692 have 20,000 people or fewer, so they are replaced with 000.",
+        "Both are on HHS's list of such prefixes from the 2000 census and stay below the threshold in 2020 census data, so the result does not depend on which census an implementation bundles."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

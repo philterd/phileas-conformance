@@ -1,0 +1,24 @@
+{
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "dictionaries": [
+      {
+        "classification": "terms",
+        "terms": [
+          "John Smith",
+          "Smith, John",
+          "New York"
+        ],
+        "fuzzy": false,
+        "customFilterStrategies": [
+          {
+            "strategy": "HMAC_SHA256_REPLACE",
+            "hmacLength": 16
+          }
+        ]
+      }
+    ]
+  }
+}

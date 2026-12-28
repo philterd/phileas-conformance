@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "tags": [
+    "strategies",
+    "random-replace"
+  ],
+  "cases": [
+    {
+      "id": "strategies/random-replace-default",
+      "text": "ssn 123-45-6789 and 123-45-6789 and 555-55-1234",
+      "policy": "policies/ssn-random-replace.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 20,
+            "end": 31,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 36,
+            "end": 47,
+            "type": "ssn",
+            "text": "555-55-1234"
+          }
+        ],
+        "properties": [
+          "original-absent",
+          "replacement-differs",
+          "consistent-within-document",
+          "distinct-values-differ"
+        ]
+      },
+      "rationale": [
+        "RANDOM_REPLACE has no reproducible output, so it is asserted by property.",
+        "The default replacementScope is DOCUMENT, so the two occurrences of 123-45-6789 get the same replacement, and the different SSN a different one."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/random-replace-document-scope",
+      "text": "ssn 123-45-6789 and 123-45-6789 and 555-55-1234",
+      "policy": "policies/ssn-random-replace-document-scope.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 20,
+            "end": 31,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 36,
+            "end": 47,
+            "type": "ssn",
+            "text": "555-55-1234"
+          }
+        ],
+        "properties": [
+          "original-absent",
+          "replacement-differs",
+          "consistent-within-document",
+          "distinct-values-differ"
+        ]
+      },
+      "rationale": [
+        "replacementScope DOCUMENT, set explicitly: equal values in one document get equal replacements (philterd/phileas#557 was a bug here)."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/random-replace-context-scope",
+      "text": "ssn 123-45-6789 and 123-45-6789 and 555-55-1234",
+      "policy": "policies/ssn-random-replace-context-scope.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 20,
+            "end": 31,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 36,
+            "end": 47,
+            "type": "ssn",
+            "text": "555-55-1234"
+          }
+        ],
+        "properties": [
+          "original-absent",
+          "replacement-differs",
+          "consistent-within-document",
+          "distinct-values-differ"
+        ]
+      },
+      "rationale": [
+        "replacementScope CONTEXT keeps replacements across documents filtered with the same context service, and so also within one document.",
+        "Only the within-document part is asserted: each case is filtered on its own, so the corpus cannot observe a second document."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/random-replace-from-list",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-random-replace-from-list.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "properties": [
+          "original-absent",
+          "replacement-differs"
+        ]
+      },
+      "rationale": [
+        "FROM_LIST draws the replacement at random from anonymizationCandidates, so which of the two candidates is used is not asserted."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/random-replace-from-single-candidate",
+      "text": "ssn 123-45-6789 and 555-55-1234",
+      "policy": "policies/ssn-random-replace-from-list-single.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 20,
+            "end": 31,
+            "type": "ssn",
+            "text": "555-55-1234"
+          }
+        ],
+        "filtered_text": "ssn 900-00-0001 and 900-00-0001"
+      },
+      "rationale": [
+        "FROM_LIST with a single candidate has only one possible replacement, so the output is reproducible and asserted exactly.",
+        "Both SSNs get the one candidate, so this case shows the list is used rather than a generated value."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

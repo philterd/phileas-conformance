@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "policy": "policies/policy-ignored-dictionary-term.json",
+  "tags": [
+    "ignored",
+    "policy",
+    "dictionary"
+  ],
+  "cases": [
+    {
+      "id": "ignored/policy-term-hides-own-filter",
+      "text": "From New York City to New York.",
+      "expect": {
+        "spans": [
+          {
+            "start": 22,
+            "end": 30,
+            "type": "custom-dictionary",
+            "text": "New York"
+          }
+        ],
+        "filtered_text": "From New York City to {{{REDACTED-custom-dictionary}}}."
+      },
+      "rationale": [
+        "An ignored value still hides a shorter match of its own filter. The policy says 'New York City' is not sensitive, so the 'New York' inside it is not either, while 'New York' on its own is."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "config": {
+    "postFilters": {
+      "removeTrailingPeriods": false
+    }
+  },
+  "identifiers": {
+    "identifiers": [
+      {
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ],
+        "pattern": "ACCT-\\d{6}\\.?",
+        "classification": "account"
+      }
+    ]
+  }
+}

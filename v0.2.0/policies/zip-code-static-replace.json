@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "zipCode": {
+      "zipCodeFilterStrategies": [
+        {
+          "strategy": "STATIC_REPLACE",
+          "staticReplacement": "ZIPCODE"
+        }
+      ]
+    }
+  }
+}

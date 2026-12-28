@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "policy": "policies/zip-code-redact.json",
+  "tags": [
+    "regex",
+    "zip-code"
+  ],
+  "cases": [
+    {
+      "id": "zip-code/plus-four-ascii-hyphen",
+      "text": "lives at 02116-1234 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "type": "zip-code",
+            "text": "02116-1234"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-zip-code}}} now"
+      },
+      "rationale": [
+        "The last four digits narrow a ZIP code to a block or a building. Word processors and PDFs change the hyphen before them to another character that looks the same, so the span covers both parts."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/plus-four-hyphen-u2010",
+      "text": "lives at 02116‐1234 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "type": "zip-code",
+            "text": "02116‐1234"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-zip-code}}} now"
+      },
+      "rationale": [
+        "The last four digits narrow a ZIP code to a block or a building. Word processors and PDFs change the hyphen before them to another character that looks the same, so the span covers both parts."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/plus-four-non-breaking-hyphen",
+      "text": "lives at 02116‑1234 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "type": "zip-code",
+            "text": "02116‑1234"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-zip-code}}} now"
+      },
+      "rationale": [
+        "The last four digits narrow a ZIP code to a block or a building. Word processors and PDFs change the hyphen before them to another character that looks the same, so the span covers both parts."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/plus-four-figure-dash",
+      "text": "lives at 02116‒1234 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "type": "zip-code",
+            "text": "02116‒1234"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-zip-code}}} now"
+      },
+      "rationale": [
+        "The last four digits narrow a ZIP code to a block or a building. Word processors and PDFs change the hyphen before them to another character that looks the same, so the span covers both parts."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/plus-four-minus-sign",
+      "text": "lives at 02116−1234 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "type": "zip-code",
+            "text": "02116−1234"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-zip-code}}} now"
+      },
+      "rationale": [
+        "The last four digits narrow a ZIP code to a block or a building. Word processors and PDFs change the hyphen before them to another character that looks the same, so the span covers both parts."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/plus-four-soft-hyphen",
+      "text": "lives at 02116­1234 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "type": "zip-code",
+            "text": "02116­1234"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-zip-code}}} now"
+      },
+      "rationale": [
+        "The last four digits narrow a ZIP code to a block or a building. Word processors and PDFs change the hyphen before them to another character that looks the same, so the span covers both parts."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/plus-four-small-hyphen-minus",
+      "text": "lives at 02116﹣1234 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "type": "zip-code",
+            "text": "02116﹣1234"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-zip-code}}} now"
+      },
+      "rationale": [
+        "The last four digits narrow a ZIP code to a block or a building. Word processors and PDFs change the hyphen before them to another character that looks the same, so the span covers both parts."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/plus-four-fullwidth-hyphen-minus",
+      "text": "lives at 02116－1234 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "type": "zip-code",
+            "text": "02116－1234"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-zip-code}}} now"
+      },
+      "rationale": [
+        "The last four digits narrow a ZIP code to a block or a building. Word processors and PDFs change the hyphen before them to another character that looks the same, so the span covers both parts."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/range-of-two",
+      "text": "lives at 02116-02118 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 14,
+            "type": "zip-code",
+            "text": "02116"
+          },
+          {
+            "start": 15,
+            "end": 20,
+            "type": "zip-code",
+            "text": "02118"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-zip-code}}}-{{{REDACTED-zip-code}}} now"
+      },
+      "rationale": [
+        "Five digits after the hyphen are another ZIP code, not an extension, so a range is two values."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

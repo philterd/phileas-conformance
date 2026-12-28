@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "policy": "policies/device-identifier-redact.json",
+  "tags": [
+    "regex",
+    "cue-word",
+    "device-identifier"
+  ],
+  "cases": [
+    {
+      "id": "device-identifier/after-serial-number",
+      "text": "Serial number: 4A7C9-22831 replaced.",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 26,
+            "type": "device-identifier",
+            "text": "4A7C9-22831"
+          }
+        ],
+        "filtered_text": "Serial number: {{{REDACTED-device-identifier}}} replaced."
+      },
+      "rationale": [
+        "A serial number has no common format, so the filter finds one only where a cue word comes before it. A GS1 or HIBCC unique device identifier carries a check character and is found without one."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "device-identifier/after-s-slash-n",
+      "text": "S/N 4A7C922831",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 14,
+            "type": "device-identifier",
+            "text": "4A7C922831"
+          }
+        ],
+        "filtered_text": "S/N {{{REDACTED-device-identifier}}}"
+      },
+      "rationale": [
+        "\"S/N\" is a default cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "device-identifier/after-sn-short-value",
+      "text": "SN: 77812",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 9,
+            "type": "device-identifier",
+            "text": "77812"
+          }
+        ],
+        "filtered_text": "SN: {{{REDACTED-device-identifier}}}"
+      },
+      "rationale": [
+        "\"SN\" is a default cue word, and a serial number may be as short as four characters."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "device-identifier/after-device-id",
+      "text": "Device ID AB-7731",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 17,
+            "type": "device-identifier",
+            "text": "AB-7731"
+          }
+        ],
+        "filtered_text": "Device ID {{{REDACTED-device-identifier}}}"
+      },
+      "rationale": [
+        "\"device ID\" is a default cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "device-identifier/negative-no-cue-word",
+      "text": "Lot 4A7C922831",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Lot 4A7C922831"
+      },
+      "rationale": [
+        "The same value after a word that is not a cue word is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "device-identifier/negative-cue-word-inside-longer-word",
+      "text": "SNOW 4A7C922831",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SNOW 4A7C922831"
+      },
+      "rationale": [
+        "A cue word matches as a whole word, so \"SNOW\" is not \"SN\"."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

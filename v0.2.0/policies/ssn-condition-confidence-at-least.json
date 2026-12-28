@@ -1,0 +1,16 @@
+{
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "STATIC_REPLACE",
+          "staticReplacement": "MATCHED",
+          "condition": "confidence >= 0.5"
+        },
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

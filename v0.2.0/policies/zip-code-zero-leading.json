@@ -1,0 +1,11 @@
+{
+  "identifiers": {
+    "zipCode": {
+      "zipCodeFilterStrategies": [
+        {
+          "strategy": "ZERO_LEADING"
+        }
+      ]
+    }
+  }
+}

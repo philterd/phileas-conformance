@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "zipCode": {
+      "zipCodeFilterStrategies": [
+        {
+          "strategy": "TRUNCATE",
+          "truncateLeaveCharacters": 2
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "config": {
+    "pdf": {
+      "preserveUnredactedPages": true
+    }
+  },
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

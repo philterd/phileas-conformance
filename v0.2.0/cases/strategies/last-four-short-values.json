@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "policy": "policies/last-four-short-values.json",
+  "tags": [
+    "strategies",
+    "last-4"
+  ],
+  "cases": [
+    {
+      "id": "strategies/last-four-age",
+      "text": "Seen at age 39 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 14,
+            "type": "age",
+            "text": "age 39"
+          }
+        ],
+        "filtered_text": "Seen at {{{REDACTED-age}}} today"
+      },
+      "rationale": [
+        "When a value has any digits, only the digits are counted, and with four or fewer the last four could be all of it. It is redacted as with REDACT.",
+        "Letters are not counted because they can be a word the filter matched with the value, as here."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/last-four-age-range",
+      "text": "Seen at ages 39-41 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 18,
+            "type": "age",
+            "text": "ages 39-41"
+          }
+        ],
+        "filtered_text": "Seen at {{{REDACTED-age}}} today"
+      },
+      "rationale": [
+        "When a value has any digits, only the digits are counted, and with four or fewer the last four could be all of it. It is redacted as with REDACT.",
+        "A range of two ages has four digits, so it would be kept whole."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/last-four-amount-of-three-digits",
+      "text": "Paid $5.00 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 10,
+            "type": "currency",
+            "text": "$5.00"
+          }
+        ],
+        "filtered_text": "Paid {{{REDACTED-currency}}} today"
+      },
+      "rationale": [
+        "When a value has any digits, only the digits are counted, and with four or fewer the last four could be all of it. It is redacted as with REDACT."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/last-four-amount-of-six-digits",
+      "text": "Paid $1,234.56 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 14,
+            "type": "currency",
+            "text": "$1,234.56"
+          }
+        ],
+        "filtered_text": "Paid 3456 today"
+      },
+      "rationale": [
+        "The value has more than four digits, so LAST_4 keeps the last four letters or digits and leaves out the characters between them."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/last-four-extension-of-four-digits",
+      "text": "dial x1234 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 10,
+            "type": "phone-number-extension",
+            "text": "x1234"
+          }
+        ],
+        "filtered_text": "dial {{{REDACTED-phone-number-extension}}} now"
+      },
+      "rationale": [
+        "When a value has any digits, only the digits are counted, and with four or fewer the last four could be all of it. It is redacted as with REDACT."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/last-four-extension-of-five-digits",
+      "text": "dial x12345 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 11,
+            "type": "phone-number-extension",
+            "text": "x12345"
+          }
+        ],
+        "filtered_text": "dial 2345 now"
+      },
+      "rationale": [
+        "The value has more than four digits, so LAST_4 keeps the last four letters or digits and leaves out the characters between them."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/last-four-identifier-of-two-digits",
+      "text": "Ref ABCDEF12 is open",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 12,
+            "type": "id",
+            "text": "ABCDEF12"
+          }
+        ],
+        "filtered_text": "Ref {{{REDACTED-id}}} is open"
+      },
+      "rationale": [
+        "When a value has any digits, only the digits are counted, and with four or fewer the last four could be all of it. It is redacted as with REDACT.",
+        "Eight characters are enough to look long, but only two are digits."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/last-four-identifier-of-five-digits",
+      "text": "Ref AB-123-C-45 is open",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "id",
+            "text": "AB-123-C-45"
+          }
+        ],
+        "filtered_text": "Ref 3C45 is open"
+      },
+      "rationale": [
+        "The value has more than four digits, so LAST_4 keeps the last four letters or digits and leaves out the characters between them. A letter among them is kept."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/last-four-no-digits",
+      "text": "Write to jane.doe@example.com now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 29,
+            "type": "email-address",
+            "text": "jane.doe@example.com"
+          }
+        ],
+        "filtered_text": "Write to ecom now"
+      },
+      "rationale": [
+        "A value with no digits has its letters counted instead. It has more than four, so the last four are kept."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/last-four-no-digits-short",
+      "text": "Write to a@b.co now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 15,
+            "type": "email-address",
+            "text": "a@b.co"
+          }
+        ],
+        "filtered_text": "Write to {{{REDACTED-email-address}}} now"
+      },
+      "rationale": [
+        "With no digits and four or fewer letters, the last four could be the whole value, so it is redacted as with REDACT."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/last-four-grouped",
+      "text": "IBAN DE89 3704 0044 0532 0130 00",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 32,
+            "type": "iban-code",
+            "text": "DE89 3704 0044 0532 0130 00"
+          }
+        ],
+        "filtered_text": "IBAN 3000"
+      },
+      "rationale": [
+        "The last four are the same however the value is grouped."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/last-four-ungrouped",
+      "text": "IBAN DE89370400440532013000",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 27,
+            "type": "iban-code",
+            "text": "DE89370400440532013000"
+          }
+        ],
+        "filtered_text": "IBAN 3000"
+      },
+      "rationale": [
+        "The last four are the same however the value is grouped."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

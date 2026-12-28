@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "tags": [
+    "regex",
+    "options",
+    "zip-code"
+  ],
+  "cases": [
+    {
+      "id": "zip-code/undelimited-allowed",
+      "text": "ZIP 021161234",
+      "policy": "policies/zip-code-require-delimiter-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 13,
+            "type": "zip-code",
+            "text": "021161234"
+          }
+        ],
+        "filtered_text": "ZIP {{{REDACTED-zip-code}}}"
+      },
+      "rationale": [
+        "With requireDelimiter off, nine digits in a row are read as a ZIP+4 code."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/negative-undelimited-not-allowed",
+      "text": "ZIP 021161234",
+      "policy": "policies/zip-code-require-delimiter-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "ZIP 021161234"
+      },
+      "rationale": [
+        "With requireDelimiter on, nine digits in a row are not a ZIP+4 code. They can be many other numbers."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/delimited-with-delimiter-required",
+      "text": "ZIP 02116-1234 ok",
+      "policy": "policies/zip-code-require-delimiter-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 14,
+            "type": "zip-code",
+            "text": "02116-1234"
+          }
+        ],
+        "filtered_text": "ZIP {{{REDACTED-zip-code}}} ok"
+      },
+      "rationale": [
+        "requireDelimiter keeps a ZIP+4 code that has its hyphen."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

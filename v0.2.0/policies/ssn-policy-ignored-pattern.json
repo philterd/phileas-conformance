@@ -1,0 +1,17 @@
+{
+  "ignoredPatterns": [
+    {
+      "name": "five-hundred-block",
+      "pattern": "5[0-9]{2}-[0-9]{2}-[0-9]{4}"
+    }
+  ],
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

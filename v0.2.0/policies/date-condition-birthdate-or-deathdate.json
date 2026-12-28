@@ -1,0 +1,15 @@
+{
+  "identifiers": {
+    "date": {
+      "dateFilterStrategies": [
+        {
+          "strategy": "TRUNCATE_TO_YEAR",
+          "condition": "token is \"birthdate or deathdate\""
+        },
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

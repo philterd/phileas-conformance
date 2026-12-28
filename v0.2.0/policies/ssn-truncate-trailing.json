@@ -1,0 +1,13 @@
+{
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "TRUNCATE",
+          "truncateLeaveCharacters": 4,
+          "truncateDirection": "TRAILING"
+        }
+      ]
+    }
+  }
+}

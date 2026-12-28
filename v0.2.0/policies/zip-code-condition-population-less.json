@@ -1,0 +1,16 @@
+{
+  "identifiers": {
+    "zipCode": {
+      "zipCodeFilterStrategies": [
+        {
+          "strategy": "STATIC_REPLACE",
+          "staticReplacement": "MATCHED",
+          "condition": "population < 20000"
+        },
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

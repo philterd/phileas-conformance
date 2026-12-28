@@ -1,0 +1,31 @@
+{
+  "identifiers": {
+    "streetAddress": {
+      "classCues": {
+        "organizational": {
+          "defaultCueWords": false,
+          "cueWords": [
+            "chambers"
+          ]
+        }
+      },
+      "streetAddressFilterStrategies": [
+        {
+          "strategy": "STATIC_REPLACE",
+          "staticReplacement": "HOME",
+          "condition": "token is \"residential\""
+        },
+        {
+          "strategy": "STATIC_REPLACE",
+          "staticReplacement": "OFFICE",
+          "condition": "token is \"organizational\""
+        },
+        {
+          "strategy": "STATIC_REPLACE",
+          "staticReplacement": "UNKNOWN",
+          "condition": "token is \"role-unknown\""
+        }
+      ]
+    }
+  }
+}

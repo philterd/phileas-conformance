@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "policy": "policies/financial-account-patterns.json",
+  "tags": [
+    "regex",
+    "cue-word",
+    "financial-account"
+  ],
+  "cases": [
+    {
+      "id": "financial-account/policy-pattern",
+      "text": "Account AB12345678 is open.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 18,
+            "type": "financial-account",
+            "text": "AB12345678"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-financial-account}}} is open."
+      },
+      "rationale": [
+        "A policy's own pattern can match an account number with letters in it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/policy-pattern-replaces-the-default",
+      "text": "Account 12345678 is open.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Account 12345678 is open."
+      },
+      "rationale": [
+        "A policy's own patterns replace the default pattern, and none of them matches this number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/policy-pattern-match-not-divided",
+      "text": "Account 111000025 8841221 is open.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 25,
+            "type": "financial-account",
+            "text": "111000025 8841221"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-financial-account}}} is open."
+      },
+      "rationale": [
+        "The bank routing number filter is also on, and 111000025 is a routing number.",
+        "A match of a policy's own pattern is not divided. The policy says what its account numbers look like."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

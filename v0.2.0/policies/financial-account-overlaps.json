@@ -1,0 +1,74 @@
+{
+  "identifiers": {
+    "financialAccount": {
+      "financialAccountFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    },
+    "bankRoutingNumber": {
+      "bankRoutingNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    },
+    "creditCard": {
+      "creditCardFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    },
+    "ibanCode": {
+      "ibanCodeFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    },
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    },
+    "ein": {
+      "einFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    },
+    "phoneNumber": {
+      "phoneNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    },
+    "date": {
+      "dateFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    },
+    "zipCode": {
+      "zipCodeFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    },
+    "medicalRecordNumber": {
+      "medicalRecordNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

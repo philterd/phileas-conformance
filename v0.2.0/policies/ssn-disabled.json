@@ -1,0 +1,5 @@
+{
+  "identifiers": {
+    "ssn": { "enabled": false, "ssnFilterStrategies": [ { "strategy": "REDACT" } ] }
+  }
+}

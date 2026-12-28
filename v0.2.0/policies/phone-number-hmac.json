@@ -1,0 +1,15 @@
+{
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "phoneNumber": {
+      "phoneNumberFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ]
+    }
+  }
+}

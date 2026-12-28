@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "policy": "policies/drivers-license-number-redact.json",
+  "tags": [
+    "regex",
+    "drivers-license-number"
+  ],
+  "cases": [
+    {
+      "id": "drivers-license-number/letter-11-digits",
+      "text": "driver's license A12345678901 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 29,
+            "type": "drivers-license-number",
+            "text": "A12345678901"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "A US state issues license numbers in this form."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/letter-12-digits",
+      "text": "driver's license A123456789012 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 30,
+            "type": "drivers-license-number",
+            "text": "A123456789012"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "A US state issues license numbers in this form."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/letter-13-digits",
+      "text": "driver's license A1234567890123 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 31,
+            "type": "drivers-license-number",
+            "text": "A1234567890123"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "A US state issues license numbers in this form."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/washington-since-2018",
+      "text": "driver's license WDLABCD123EF on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 29,
+            "type": "drivers-license-number",
+            "text": "WDLABCD123EF"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "A US state issues license numbers in this form."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/two-letters-six-digits-letter",
+      "text": "driver's license AB123456C on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 26,
+            "type": "drivers-license-number",
+            "text": "AB123456C"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "A US state issues license numbers in this form."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/digits-letters-digits",
+      "text": "driver's license 12ABC34567 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 27,
+            "type": "drivers-license-number",
+            "text": "12ABC34567"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "A US state issues license numbers in this form."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/negative-diagnosis-code",
+      "text": "Diagnosis E11650 recorded.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Diagnosis E11650 recorded."
+      },
+      "rationale": [
+        "A letter and digits can be a diagnosis code, and nothing here says license."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/negative-part-number",
+      "text": "Part P12345 shipped.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Part P12345 shipped."
+      },
+      "rationale": [
+        "A letter and digits can be a part number, and nothing here says license."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

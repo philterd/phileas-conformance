@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "policy": "policies/identifier-cue-words.json",
+  "tags": [
+    "identifier",
+    "cue-word"
+  ],
+  "cases": [
+    {
+      "id": "identifier/cue-word",
+      "text": "Order 654321, control number 123456",
+      "expect": {
+        "spans": [
+          {
+            "start": 29,
+            "end": 35,
+            "type": "id",
+            "text": "123456"
+          }
+        ],
+        "filtered_text": "Order 654321, control number {{{REDACTED-id}}}"
+      },
+      "rationale": [
+        "Some values have no format of their own, and only the label before them says what they are.",
+        "The order number has the same shape but no cue word before it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "identifier/no-cue-words",
+      "text": "Order 654321, control number 123456",
+      "policy": "policies/identifier-no-cue-words.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 12,
+            "type": "id",
+            "text": "654321"
+          },
+          {
+            "start": 29,
+            "end": 35,
+            "type": "id",
+            "text": "123456"
+          }
+        ],
+        "filtered_text": "Order {{{REDACTED-id}}}, control number {{{REDACTED-id}}}"
+      },
+      "rationale": [
+        "Without cueWords, every match of the pattern is reported."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "identifier/cue-word-punctuation",
+      "text": "CONTROL NUMBER: 123456",
+      "expect": {
+        "spans": [
+          {
+            "start": 16,
+            "end": 22,
+            "type": "id",
+            "text": "123456"
+          }
+        ],
+        "filtered_text": "CONTROL NUMBER: {{{REDACTED-id}}}"
+      },
+      "rationale": [
+        "A label is often in capitals and followed by a colon, and it is the same label."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "identifier/cue-word-line-break",
+      "text": "Control number\n123456",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 21,
+            "type": "id",
+            "text": "123456"
+          }
+        ],
+        "filtered_text": "Control number\n{{{REDACTED-id}}}"
+      },
+      "rationale": [
+        "A label can be on the line before its value."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "identifier/cue-word-window-edge",
+      "text": "Control number a b c 123456",
+      "expect": {
+        "spans": [
+          {
+            "start": 21,
+            "end": 27,
+            "type": "id",
+            "text": "123456"
+          }
+        ],
+        "filtered_text": "Control number a b c {{{REDACTED-id}}}"
+      },
+      "rationale": [
+        "The window counts the tokens before the value.",
+        "The phrase is five tokens before the value at its nearest, which is still inside a window of 5."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "identifier/cue-word-group",
+      "text": "Control number Ref 123456",
+      "policy": "policies/identifier-cue-words-group.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 19,
+            "end": 25,
+            "type": "id",
+            "text": "123456"
+          }
+        ],
+        "filtered_text": "Control number Ref {{{REDACTED-id}}}"
+      },
+      "rationale": [
+        "With groupNumber set, the window counts the tokens before the group, and only the group is redacted."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "identifier/cue-word-list-shapes",
+      "text": "Codes 4417, 12-3456",
+      "policy": "policies/identifier-cue-words-codes.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 10,
+            "type": "id",
+            "text": "4417"
+          },
+          {
+            "start": 12,
+            "end": 19,
+            "type": "id",
+            "text": "12-3456"
+          }
+        ],
+        "filtered_text": "Codes {{{REDACTED-id}}}, {{{REDACTED-id}}}"
+      },
+      "rationale": [
+        "The built-in cue-word filters skip a value in a list when its shape differs from the one before it. A custom identifier does not, because the policy sets its pattern."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "identifier/negative-cue-word-outside-window",
+      "text": "Control number a b c d 123456",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Control number a b c d 123456"
+      },
+      "rationale": [
+        "The window counts the tokens before the value. Here the phrase is outside a window of 5."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "identifier/negative-cue-word-after",
+      "text": "123456 control number",
+      "expect": {
+        "spans": [],
+        "filtered_text": "123456 control number"
+      },
+      "rationale": [
+        "A label comes before its value, so a cue word after it does not count."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "identifier/negative-cue-word-partial",
+      "text": "Control numbers 123456",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Control numbers 123456"
+      },
+      "rationale": [
+        "A cue word is matched as a whole word, and one of several words as a phrase. 'numbers' is a different word from 'number'."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "identifier/negative-cue-word-not-phrase",
+      "text": "Control the number 123456",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Control the number 123456"
+      },
+      "rationale": [
+        "A cue word is matched as a whole word, and one of several words as a phrase. Another word between its words breaks the phrase."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

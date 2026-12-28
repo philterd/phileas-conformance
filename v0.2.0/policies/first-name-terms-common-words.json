@@ -1,0 +1,16 @@
+{
+  "identifiers": {
+    "firstName": {
+      "terms": [
+        "Will",
+        "Grant"
+      ],
+      "fuzzy": false,
+      "firstNameFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

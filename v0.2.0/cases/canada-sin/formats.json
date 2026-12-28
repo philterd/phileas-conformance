@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "policy": "policies/canada-sin-redact.json",
+  "tags": [
+    "regex",
+    "canada-sin"
+  ],
+  "cases": [
+    {
+      "id": "canada-sin/unformatted",
+      "text": "the sin is 046454286.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 20,
+            "type": "canada-sin",
+            "text": "046454286"
+          }
+        ],
+        "filtered_text": "the sin is {{{REDACTED-canada-sin}}}."
+      },
+      "rationale": [
+        "A Canadian SIN is nine digits, in three groups of three, that pass the Luhn check. 046 454 286 is a published sample, not issued to anyone."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "canada-sin/space-separated",
+      "text": "the sin is 046 454 286.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 22,
+            "type": "canada-sin",
+            "text": "046 454 286"
+          }
+        ],
+        "filtered_text": "the sin is {{{REDACTED-canada-sin}}}."
+      },
+      "rationale": [
+        "A Canadian SIN is nine digits, in three groups of three, that pass the Luhn check. 046 454 286 is a published sample, not issued to anyone."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "canada-sin/hyphenated",
+      "text": "the sin is 046-454-286.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 22,
+            "type": "canada-sin",
+            "text": "046-454-286"
+          }
+        ],
+        "filtered_text": "the sin is {{{REDACTED-canada-sin}}}."
+      },
+      "rationale": [
+        "A Canadian SIN is nine digits, in three groups of three, that pass the Luhn check. 046 454 286 is a published sample, not issued to anyone."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "canada-sin/temporary-resident",
+      "text": "the sin is 912-345-675.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 22,
+            "type": "canada-sin",
+            "text": "912-345-675"
+          }
+        ],
+        "filtered_text": "the sin is {{{REDACTED-canada-sin}}}."
+      },
+      "rationale": [
+        "A SIN that begins with 9 belongs to a temporary resident. The value is invented and passes the Luhn check."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "canada-sin/line-wrap",
+      "text": "the sin is 046-454-\n286.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 23,
+            "type": "canada-sin",
+            "text": "046-454-\n286"
+          }
+        ],
+        "filtered_text": "the sin is {{{REDACTED-canada-sin}}}."
+      },
+      "rationale": [
+        "A number that wraps after its hyphen is still one number, so the span covers all of it, line break included."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

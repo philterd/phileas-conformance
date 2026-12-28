@@ -1,0 +1,17 @@
+{
+  "ignoredPatterns": [
+    {
+      "name": "years-old-literal",
+      "pattern": "[0-9]+(years old)"
+    }
+  ],
+  "identifiers": {
+    "age": {
+      "ageFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

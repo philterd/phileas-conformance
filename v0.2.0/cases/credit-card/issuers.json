@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "policy": "policies/credit-card-redact.json",
+  "tags": [
+    "regex",
+    "credit-card"
+  ],
+  "cases": [
+    {
+      "id": "credit-card/discover-644",
+      "text": "Paid with 6440000000000005 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 26,
+            "type": "credit-card",
+            "text": "6440000000000005"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "The number begins with digits assigned to this network and passes the Luhn check, so it is a card number with the default settings."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/mir",
+      "text": "Paid with 2200000000000004 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 26,
+            "type": "credit-card",
+            "text": "2200000000000004"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "The number begins with digits assigned to this network and passes the Luhn check, so it is a card number with the default settings."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/maestro-12-digit",
+      "text": "Paid with 675900000000 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 22,
+            "type": "credit-card",
+            "text": "675900000000"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "The number begins with digits assigned to this network and passes the Luhn check, so it is a card number with the default settings.",
+        "Maestro issues numbers from 12 digits."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/rupay",
+      "text": "Paid with 6080000000000000 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 26,
+            "type": "credit-card",
+            "text": "6080000000000000"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "The number begins with digits assigned to this network and passes the Luhn check, so it is a card number with the default settings."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/diners-club-39",
+      "text": "Paid with 39000000000005 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 24,
+            "type": "credit-card",
+            "text": "39000000000005"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "The number begins with digits assigned to this network and passes the Luhn check, so it is a card number with the default settings."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/unionpay",
+      "text": "Paid with 6200000000000005 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 26,
+            "type": "credit-card",
+            "text": "6200000000000005"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "The number begins with digits assigned to this network and passes the Luhn check, so it is a card number with the default settings."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-discover-644-luhn-fails",
+      "text": "Paid with 6440000000000001 today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid with 6440000000000001 today."
+      },
+      "rationale": [
+        "The first digits belong to Discover, but the Luhn check fails, so it is not a card number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/visa-beside-new-issuers",
+      "text": "Paid with 4111111111111111 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 26,
+            "type": "credit-card",
+            "text": "4111111111111111"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "The number begins with digits assigned to this network and passes the Luhn check, so it is a card number with the default settings."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-mir-luhn-fails",
+      "text": "Card number 2200000000000005 on file.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Card number 2200000000000005 on file."
+      },
+      "rationale": [
+        "The first digits belong to an issuer, but the Luhn check fails, so it is not a card number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-maestro-luhn-fails",
+      "text": "Card number 675900000001 on file.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Card number 675900000001 on file."
+      },
+      "rationale": [
+        "The first digits belong to an issuer, but the Luhn check fails, so it is not a card number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-rupay-luhn-fails",
+      "text": "Card number 6080000000000001 on file.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Card number 6080000000000001 on file."
+      },
+      "rationale": [
+        "The first digits belong to an issuer, but the Luhn check fails, so it is not a card number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-diners-club-39-luhn-fails",
+      "text": "Card number 39000000000006 on file.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Card number 39000000000006 on file."
+      },
+      "rationale": [
+        "The first digits belong to an issuer, but the Luhn check fails, so it is not a card number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/maestro-5018",
+      "text": "Paid with 501800000009 today.",
+      "policy": "policies/credit-card-only-valid-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 22,
+            "type": "credit-card",
+            "text": "501800000009"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "5018 is a Maestro prefix, Maestro issues numbers from 12 digits, and the number passes the Luhn check."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/rupay-508",
+      "text": "Paid with 5080000000000002 today.",
+      "policy": "policies/credit-card-only-valid-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 26,
+            "type": "credit-card",
+            "text": "5080000000000002"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "508 is a RuPay prefix and the 16-digit number passes the Luhn check."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-discover-644-last-digit-off-by-one",
+      "text": "Paid with 6440000000000006 today.",
+      "policy": "policies/credit-card-only-valid-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid with 6440000000000006 today."
+      },
+      "rationale": [
+        "One more in the last digit than the valid Discover number in credit-card/discover-644, so the Luhn check fails and it is not a card number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-2205-outside-mir",
+      "text": "Paid with 2205000000000009 today.",
+      "policy": "policies/credit-card-only-valid-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid with 2205000000000009 today."
+      },
+      "rationale": [
+        "The number passes the Luhn check, but Mir's range is 2200 to 2204 and no other network covers 2205, so it is not a card number."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "tags": [
+    "pdf"
+  ],
+  "cases": [
+    {
+      "id": "pdf/preserve-unredacted-pages-off",
+      "document": "documents/pdf/ssn-then-two-clean-pages.pdf",
+      "policy": "policies/pdf-preserve-off-ssn.json",
+      "expect": {
+        "pages": [
+          {
+            "rasterized": true
+          },
+          {
+            "rasterized": true
+          },
+          {
+            "rasterized": true
+          }
+        ]
+      },
+      "rationale": [
+        "With the option off, every page is rasterized, including one with nothing to redact, so no text survives in the output's text layer."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "pdf/preserve-unredacted-pages-clean-pages-copied",
+      "document": "documents/pdf/ssn-then-two-clean-pages.pdf",
+      "policy": "policies/pdf-preserve-ssn.json",
+      "expect": {
+        "pages": [
+          {
+            "rasterized": true
+          },
+          {
+            "text": "Nothing sensitive here."
+          },
+          {
+            "text": "Nothing sensitive on this page either."
+          }
+        ]
+      },
+      "rationale": [
+        "Page 1 holds an SSN, so it is rasterized. Pages 2 and 3 have nothing to redact, so they are copied and keep their text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "pdf/preserve-unredacted-pages-bounding-box",
+      "document": "documents/pdf/ssn-clean-page-codename.pdf",
+      "policy": "policies/pdf-preserve-ssn-bounding-box.json",
+      "expect": {
+        "pages": [
+          {
+            "rasterized": true
+          },
+          {
+            "text": "Nothing sensitive here."
+          },
+          {
+            "rasterized": true
+          }
+        ]
+      },
+      "rationale": [
+        "Page 1 holds an SSN, page 2 has nothing to redact, and a bounding box covers the text on page 3.",
+        "A page under a bounding box must be rasterized: copying it leaves the text under the box extractable."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "pdf/preserve-unredacted-pages-nothing-to-redact",
+      "document": "documents/pdf/two-clean-pages.pdf",
+      "policy": "policies/pdf-preserve-ssn.json",
+      "expect": {
+        "pages": [
+          {
+            "text": "Nothing sensitive here."
+          },
+          {
+            "text": "Nothing sensitive on this page either."
+          }
+        ]
+      },
+      "rationale": [
+        "No page has anything to redact, so every page is copied."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "pdf/preserve-unredacted-pages-ssn-in-annotation",
+      "document": "documents/pdf/ssn-in-annotation.pdf",
+      "policy": "policies/pdf-preserve-ssn.json",
+      "expect": {
+        "pages": [
+          {
+            "text": "Nothing sensitive here."
+          },
+          {
+            "rasterized": true
+          }
+        ]
+      },
+      "rationale": [
+        "The only SSN is in a FreeText annotation on page 2. A reader sees an annotation's text on the page, so it is sensitive text on that page like any other.",
+        "Copying the page keeps the annotation, and the SSN with it."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "ignored": [
+    {
+      "name": "accounts",
+      "terms": [
+        "ACCT 123-45-6789"
+      ]
+    }
+  ],
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    },
+    "identifiers": [
+      {
+        "classification": "account",
+        "pattern": "ACCT \\d{3}-\\d{2}-\\d{4}",
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ]
+      }
+    ]
+  }
+}

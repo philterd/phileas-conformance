@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "policy": "policies/ssn-redact.json",
+  "tags": [
+    "regex",
+    "ssn"
+  ],
+  "cases": [
+    {
+      "id": "ssn/hyphenated",
+      "text": "the ssn is 123-45-6789.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 22,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "the ssn is {{{REDACTED-ssn}}}."
+      },
+      "rationale": [
+        "The canonical hyphenated form."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "ssn/unpunctuated",
+      "text": "the ssn is 123456789.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 20,
+            "type": "ssn",
+            "text": "123456789"
+          }
+        ],
+        "filtered_text": "the ssn is {{{REDACTED-ssn}}}."
+      },
+      "rationale": [
+        "Nine consecutive digits with no separators, as written in flat exports."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "ssn/space-separated",
+      "text": "the ssn is 123 45 6789.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 22,
+            "type": "ssn",
+            "text": "123 45 6789"
+          }
+        ],
+        "filtered_text": "the ssn is {{{REDACTED-ssn}}}."
+      },
+      "rationale": [
+        "Spaces are an accepted separator, which matters for text extracted from PDFs where hyphens are lost."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "ssn/no-surrounding-keyword",
+      "text": "call 123-45-6789 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 16,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "call {{{REDACTED-ssn}}} now"
+      },
+      "rationale": [
+        "Detection must not depend on the word 'ssn' appearing nearby; the number is the signal."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "ssn/side-by-side-two",
+      "text": "dependents 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 28,
+            "type": "ssn",
+            "text": "5 1 2 4 8 7 3 2 9"
+          },
+          {
+            "start": 29,
+            "end": 46,
+            "type": "ssn",
+            "text": "2 1 7 4 5 6 8 0 3"
+          }
+        ],
+        "filtered_text": "dependents {{{REDACTED-ssn}}} {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "A form that prints fields side by side gives one run of digits when its text is extracted. When every nine digits are a valid value, each nine is a value and gets its own span."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/side-by-side-three",
+      "text": "dependents 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3 4 0 3 6 1 7 7 7 2",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 28,
+            "type": "ssn",
+            "text": "5 1 2 4 8 7 3 2 9"
+          },
+          {
+            "start": 29,
+            "end": 46,
+            "type": "ssn",
+            "text": "2 1 7 4 5 6 8 0 3"
+          },
+          {
+            "start": 47,
+            "end": 64,
+            "type": "ssn",
+            "text": "4 0 3 6 1 7 7 7 2"
+          }
+        ],
+        "filtered_text": "dependents {{{REDACTED-ssn}}} {{{REDACTED-ssn}}} {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "A form that prints fields side by side gives one run of digits when its text is extracted. When every nine digits are a valid value, each nine is a value and gets its own span."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/side-by-side-four",
+      "text": "dependents 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3 4 0 3 6 1 7 7 7 2 1 2 3 4 5 6 7 8 9",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 28,
+            "type": "ssn",
+            "text": "5 1 2 4 8 7 3 2 9"
+          },
+          {
+            "start": 29,
+            "end": 46,
+            "type": "ssn",
+            "text": "2 1 7 4 5 6 8 0 3"
+          },
+          {
+            "start": 47,
+            "end": 64,
+            "type": "ssn",
+            "text": "4 0 3 6 1 7 7 7 2"
+          },
+          {
+            "start": 65,
+            "end": 82,
+            "type": "ssn",
+            "text": "1 2 3 4 5 6 7 8 9"
+          }
+        ],
+        "filtered_text": "dependents {{{REDACTED-ssn}}} {{{REDACTED-ssn}}} {{{REDACTED-ssn}}} {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "A form that prints fields side by side gives one run of digits when its text is extracted. When every nine digits are a valid value, each nine is a value and gets its own span."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/boxes-en-dash",
+      "text": "number 5 1 2 – 4 8 – 7 3 2 9 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 28,
+            "type": "ssn",
+            "text": "5 1 2 – 4 8 – 7 3 2 9"
+          }
+        ],
+        "filtered_text": "number {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "A dash printed between boxes separates the groups as a hyphen does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/boxes-en-dash-unspaced",
+      "text": "number 5 1 2–4 8–7 3 2 9 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 24,
+            "type": "ssn",
+            "text": "5 1 2–4 8–7 3 2 9"
+          }
+        ],
+        "filtered_text": "number {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "A dash printed between boxes separates the groups as a hyphen does.",
+        "There may be no space beside the dash."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/boxes-non-breaking-hyphen",
+      "text": "number 5 1 2 ‑ 4 8 ‑ 7 3 2 9 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 28,
+            "type": "ssn",
+            "text": "5 1 2 ‑ 4 8 ‑ 7 3 2 9"
+          }
+        ],
+        "filtered_text": "number {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "U+2011, a hyphen that does not break a line, separates the groups as an ordinary hyphen does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/ocr-one-space",
+      "text": "SSN 51248732 9 on file",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 14,
+            "type": "ssn",
+            "text": "51248732 9"
+          }
+        ],
+        "filtered_text": "SSN {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "OCR often reads every digit of a number written one digit to a box but puts spaces in only some of the gaps. The policy says the text came from OCR, and the number has a label."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/ocr-two-spaces",
+      "text": "SSN 5124873 2 9 on file",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "5124873 2 9"
+          }
+        ],
+        "filtered_text": "SSN {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "OCR often reads every digit of a number written one digit to a box but puts spaces in only some of the gaps. The policy says the text came from OCR, and the number has a label."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/ocr-space-after-first-digit",
+      "text": "SSN 5 12487329 on file",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 14,
+            "type": "ssn",
+            "text": "5 12487329"
+          }
+        ],
+        "filtered_text": "SSN {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "OCR often reads every digit of a number written one digit to a box but puts spaces in only some of the gaps. The policy says the text came from OCR, and the number has a label."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/ocr-label-in-full",
+      "text": "Your social security number 512487 32 9",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 28,
+            "end": 39,
+            "type": "ssn",
+            "text": "512487 32 9"
+          }
+        ],
+        "filtered_text": "Your social security number {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "OCR often reads every digit of a number written one digit to a box but puts spaces in only some of the gaps. The policy says the text came from OCR, and the number has a label.",
+        "The label can be written in full."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/ocr-label-abbreviated",
+      "text": "Soc. Sec. No. 51248732 9",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 24,
+            "type": "ssn",
+            "text": "51248732 9"
+          }
+        ],
+        "filtered_text": "Soc. Sec. No. {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "OCR often reads every digit of a number written one digit to a box but puts spaces in only some of the gaps. The policy says the text came from OCR, and the number has a label.",
+        "The label can be abbreviated."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/ocr-hyphenated-unchanged",
+      "text": "SSN 512-48-7329 on file",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "512-48-7329"
+          }
+        ],
+        "filtered_text": "SSN {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "The setting adds a form. A number written the usual way is still found."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

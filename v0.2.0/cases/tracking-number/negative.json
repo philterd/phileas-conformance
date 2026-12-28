@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "policy": "policies/tracking-number-redact.json",
+  "tags": [
+    "regex",
+    "tracking-number",
+    "negative"
+  ],
+  "cases": [
+    {
+      "id": "tracking-number/negative-fedex-printed-groups-without-context",
+      "text": "call 1234 5678 9012 now",
+      "expect": {
+        "spans": [],
+        "filtered_text": "call 1234 5678 9012 now"
+      },
+      "rationale": [
+        "Twelve digits in groups of four has the shape of a printed FedEx number, but with no contextual term such as \"tracking\" nearby it must not match.",
+        "Groups of four digits are common in other text, such as phone and account numbers, and the FedEx form has no prefix or check digit to tell them apart."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/negative-13-digits",
+      "text": "Ship 1234567890123 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Ship 1234567890123 today"
+      },
+      "rationale": [
+        "No carrier format has this length, and part of a longer number is not a tracking number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/negative-14-digits",
+      "text": "Ship 12345678901234 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Ship 12345678901234 today"
+      },
+      "rationale": [
+        "No carrier format has this length, and part of a longer number is not a tracking number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/negative-21-digits",
+      "text": "Ship 123456789012345678901 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Ship 123456789012345678901 today"
+      },
+      "rationale": [
+        "No carrier format has this length, and part of a longer number is not a tracking number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/negative-17-digits",
+      "text": "Ship 12345678901234567 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Ship 12345678901234567 today"
+      },
+      "rationale": [
+        "No carrier format has this length, and part of a longer number is not a tracking number.",
+        "It must not be matched on its first 12 or 15 digits."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/negative-16-digits-without-usps-prefix",
+      "text": "Ship 1234567890123456 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Ship 1234567890123456 today"
+      },
+      "rationale": [
+        "Sixteen digits are a USPS number only after 70, 14, 23, or 03. Matching the first 15 digits as a FedEx number would leave the last one in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/negative-ups-too-long",
+      "text": "Ship 1Z999AA101234567845 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Ship 1Z999AA101234567845 today"
+      },
+      "rationale": [
+        "1Z is followed by sixteen characters. This has seventeen, and its first eighteen characters are not a tracking number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/negative-digits-then-letters",
+      "text": "Ship 798429808620abc today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Ship 798429808620abc today"
+      },
+      "rationale": [
+        "The letters are part of the same token, so its digits are not a value of their own."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/negative-words-beginning-with-t",
+      "text": "The temperature was transported to the treatment room.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "The temperature was transported to the treatment room."
+      },
+      "rationale": [
+        "The UPS form is T and ten digits, not T and letters."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/negative-nine-digits",
+      "text": "Order 123456789 shipped today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Order 123456789 shipped today."
+      },
+      "rationale": [
+        "Nine bare digits are too common in order and account numbers to be a tracking number."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

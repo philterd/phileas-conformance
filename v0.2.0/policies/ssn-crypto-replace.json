@@ -1,0 +1,14 @@
+{
+  "crypto": {
+    "key": "0123456789ABCDEF0123456789ABCDEF"
+  },
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "CRYPTO_REPLACE"
+        }
+      ]
+    }
+  }
+}

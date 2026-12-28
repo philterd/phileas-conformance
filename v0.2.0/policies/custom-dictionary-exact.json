@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "dictionaries": [
+      {
+        "classification": "project-codename",
+        "terms": ["Bluebird", "Redwood", "Harrier"],
+        "fuzzy": false,
+        "customFilterStrategies": [ { "strategy": "REDACT" } ]
+      }
+    ]
+  }
+}

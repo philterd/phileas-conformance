@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "policy": "policies/cue-words-only-policy.json",
+  "tags": [
+    "regex",
+    "cue-word"
+  ],
+  "cases": [
+    {
+      "id": "medical-record-number/only-policy-cue-word",
+      "text": "Patient No. 00482913 admitted.",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 20,
+            "type": "medical-record-number",
+            "text": "00482913"
+          }
+        ],
+        "filtered_text": "Patient No. {{{REDACTED-medical-record-number}}} admitted."
+      },
+      "rationale": [
+        "defaultCueWords is false, and the policy's own cue word still finds the value."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/default-cue-word-off",
+      "text": "MRN: 00482913 admitted.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "MRN: 00482913 admitted."
+      },
+      "rationale": [
+        "defaultCueWords is false, so MRN is no longer a cue word and the value is not detected."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "identifiers": {
+    "creditCard": {
+      "creditCardFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "onlyValidCreditCardNumbers": false,
+      "ignoreWhenInUnixTimestamp": true
+    }
+  }
+}

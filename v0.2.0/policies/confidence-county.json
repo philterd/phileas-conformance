@@ -1,0 +1,14 @@
+{
+  "identifiers": {
+    "county": {
+      "terms": [
+        "Thornwell"
+      ],
+      "countyFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

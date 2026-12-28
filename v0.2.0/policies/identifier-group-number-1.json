@@ -1,0 +1,16 @@
+{
+  "identifiers": {
+    "identifiers": [
+      {
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ],
+        "pattern": "ACCT-(\\d{6})",
+        "groupNumber": 1,
+        "classification": "account"
+      }
+    ]
+  }
+}

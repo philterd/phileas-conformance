@@ -1,0 +1,789 @@
+{
+  "schema": 1,
+  "policy": "policies/iban-code-redact.json",
+  "tags": [
+    "regex",
+    "iban-code"
+  ],
+  "cases": [
+    {
+      "id": "iban-code/germany-compact",
+      "text": "pay to DE27100200300012345678 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 29,
+            "type": "iban-code",
+            "text": "DE27100200300012345678"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/germany-grouped",
+      "text": "pay to DE27 1002 0030 0012 3456 78 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 34,
+            "type": "iban-code",
+            "text": "DE27 1002 0030 0012 3456 78"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/germany-compact-spaces-not-allowed",
+      "text": "pay to DE27100200300012345678 today",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 29,
+            "type": "iban-code",
+            "text": "DE27100200300012345678"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with.",
+        "allowSpaces off leaves out grouped IBANs and keeps compact ones."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/united-kingdom-compact",
+      "text": "pay to GB42TEST40051531926819 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 29,
+            "type": "iban-code",
+            "text": "GB42TEST40051531926819"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/united-kingdom-grouped",
+      "text": "pay to GB42 TEST 4005 1531 9268 19 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 34,
+            "type": "iban-code",
+            "text": "GB42 TEST 4005 1531 9268 19"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/united-kingdom-compact-spaces-not-allowed",
+      "text": "pay to GB42TEST40051531926819 today",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 29,
+            "type": "iban-code",
+            "text": "GB42TEST40051531926819"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with.",
+        "allowSpaces off leaves out grouped IBANs and keeps compact ones."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/switzerland-compact",
+      "text": "pay to CH0300700110000123456 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 28,
+            "type": "iban-code",
+            "text": "CH0300700110000123456"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/switzerland-grouped",
+      "text": "pay to CH03 0070 0110 0001 2345 6 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 33,
+            "type": "iban-code",
+            "text": "CH03 0070 0110 0001 2345 6"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/switzerland-compact-spaces-not-allowed",
+      "text": "pay to CH0300700110000123456 today",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 28,
+            "type": "iban-code",
+            "text": "CH0300700110000123456"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with.",
+        "allowSpaces off leaves out grouped IBANs and keeps compact ones."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/france-compact",
+      "text": "pay to FR953000600001000123456X789 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 34,
+            "type": "iban-code",
+            "text": "FR953000600001000123456X789"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/france-grouped",
+      "text": "pay to FR95 3000 6000 0100 0123 456X 789 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 40,
+            "type": "iban-code",
+            "text": "FR95 3000 6000 0100 0123 456X 789"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/france-compact-spaces-not-allowed",
+      "text": "pay to FR953000600001000123456X789 today",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 34,
+            "type": "iban-code",
+            "text": "FR953000600001000123456X789"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with.",
+        "allowSpaces off leaves out grouped IBANs and keeps compact ones."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/italy-compact",
+      "text": "pay to IT07X0542811101000000654321 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 34,
+            "type": "iban-code",
+            "text": "IT07X0542811101000000654321"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/italy-grouped",
+      "text": "pay to IT07 X054 2811 1010 0000 0654 321 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 40,
+            "type": "iban-code",
+            "text": "IT07 X054 2811 1010 0000 0654 321"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/italy-compact-spaces-not-allowed",
+      "text": "pay to IT07X0542811101000000654321 today",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 34,
+            "type": "iban-code",
+            "text": "IT07X0542811101000000654321"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with.",
+        "allowSpaces off leaves out grouped IBANs and keeps compact ones."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/spain-compact",
+      "text": "pay to ES6000491500051234567892 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 31,
+            "type": "iban-code",
+            "text": "ES6000491500051234567892"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/spain-grouped",
+      "text": "pay to ES60 0049 1500 0512 3456 7892 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 36,
+            "type": "iban-code",
+            "text": "ES60 0049 1500 0512 3456 7892"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/spain-compact-spaces-not-allowed",
+      "text": "pay to ES6000491500051234567892 today",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 31,
+            "type": "iban-code",
+            "text": "ES6000491500051234567892"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with.",
+        "allowSpaces off leaves out grouped IBANs and keeps compact ones."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/poland-compact",
+      "text": "pay to PL34109010140000071219812875 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 35,
+            "type": "iban-code",
+            "text": "PL34109010140000071219812875"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/poland-grouped",
+      "text": "pay to PL34 1090 1014 0000 0712 1981 2875 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 41,
+            "type": "iban-code",
+            "text": "PL34 1090 1014 0000 0712 1981 2875"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/poland-compact-spaces-not-allowed",
+      "text": "pay to PL34109010140000071219812875 today",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 35,
+            "type": "iban-code",
+            "text": "PL34109010140000071219812875"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with.",
+        "allowSpaces off leaves out grouped IBANs and keeps compact ones."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/netherlands-compact",
+      "text": "pay to NL13TEST0123456789 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 25,
+            "type": "iban-code",
+            "text": "NL13TEST0123456789"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/netherlands-grouped",
+      "text": "pay to NL13 TEST 0123 4567 89 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 29,
+            "type": "iban-code",
+            "text": "NL13 TEST 0123 4567 89"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/netherlands-compact-spaces-not-allowed",
+      "text": "pay to NL13TEST0123456789 today",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 25,
+            "type": "iban-code",
+            "text": "NL13TEST0123456789"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with.",
+        "allowSpaces off leaves out grouped IBANs and keeps compact ones."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/belgium-compact",
+      "text": "pay to BE53123456789012 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 23,
+            "type": "iban-code",
+            "text": "BE53123456789012"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/belgium-grouped",
+      "text": "pay to BE53 1234 5678 9012 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 26,
+            "type": "iban-code",
+            "text": "BE53 1234 5678 9012"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/belgium-compact-spaces-not-allowed",
+      "text": "pay to BE53123456789012 today",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 23,
+            "type": "iban-code",
+            "text": "BE53123456789012"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with.",
+        "allowSpaces off leaves out grouped IBANs and keeps compact ones."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/norway-compact",
+      "text": "pay to NO2812345678901 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 22,
+            "type": "iban-code",
+            "text": "NO2812345678901"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/norway-grouped",
+      "text": "pay to NO28 1234 5678 901 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 25,
+            "type": "iban-code",
+            "text": "NO28 1234 5678 901"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/norway-compact-spaces-not-allowed",
+      "text": "pay to NO2812345678901 today",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 22,
+            "type": "iban-code",
+            "text": "NO2812345678901"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with.",
+        "allowSpaces off leaves out grouped IBANs and keeps compact ones."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/romania-compact",
+      "text": "pay to RO40TEST1B31007593840000 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 31,
+            "type": "iban-code",
+            "text": "RO40TEST1B31007593840000"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/romania-grouped",
+      "text": "pay to RO40 TEST 1B31 0075 9384 0000 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 36,
+            "type": "iban-code",
+            "text": "RO40 TEST 1B31 0075 9384 0000"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/romania-compact-spaces-not-allowed",
+      "text": "pay to RO40TEST1B31007593840000 today",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 31,
+            "type": "iban-code",
+            "text": "RO40TEST1B31007593840000"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with.",
+        "allowSpaces off leaves out grouped IBANs and keeps compact ones."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/saint-lucia-compact",
+      "text": "pay to LC72TEST000100010012001200023015 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 39,
+            "type": "iban-code",
+            "text": "LC72TEST000100010012001200023015"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/saint-lucia-grouped",
+      "text": "pay to LC72 TEST 0001 0001 0012 0012 0002 3015 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 46,
+            "type": "iban-code",
+            "text": "LC72 TEST 0001 0001 0012 0012 0002 3015"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/saint-lucia-compact-spaces-not-allowed",
+      "text": "pay to LC72TEST000100010012001200023015 today",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 39,
+            "type": "iban-code",
+            "text": "LC72TEST000100010012001200023015"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with.",
+        "allowSpaces off leaves out grouped IBANs and keeps compact ones."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/russia-compact",
+      "text": "pay to RU3004452522540817810538091310418 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 40,
+            "type": "iban-code",
+            "text": "RU3004452522540817810538091310418"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/russia-grouped",
+      "text": "pay to RU30 0445 2522 5408 1781 0538 0913 1041 8 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 48,
+            "type": "iban-code",
+            "text": "RU30 0445 2522 5408 1781 0538 0913 1041 8"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/russia-compact-spaces-not-allowed",
+      "text": "pay to RU3004452522540817810538091310418 today",
+      "policy": "policies/iban-code-allow-spaces-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 40,
+            "type": "iban-code",
+            "text": "RU3004452522540817810538091310418"
+          }
+        ],
+        "filtered_text": "pay to {{{REDACTED-iban-code}}} today"
+      },
+      "rationale": [
+        "An IBAN has a length and structure set by its country, from 15 to 34 characters. This one is invented, matches them, and has the right check digits, so it is found with or without the spaces it is printed with.",
+        "allowSpaces off leaves out grouped IBANs and keeps compact ones."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "iban-code/negative-germany-check-digits",
+      "text": "pay to DE28100200300012345678 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "pay to DE28100200300012345678 today"
+      },
+      "rationale": [
+        "The check digits are wrong, so this is not an IBAN."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

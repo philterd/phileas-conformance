@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "policy": "policies/itin-ssn-redact.json",
+  "tags": [
+    "multi-filter",
+    "itin",
+    "ssn"
+  ],
+  "cases": [
+    {
+      "id": "multi-filter/itin-and-ssn",
+      "text": "itin 912-70-1234 and ssn 123-45-6789",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 16,
+            "type": "itin",
+            "text": "912-70-1234"
+          },
+          {
+            "start": 25,
+            "end": 36,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "itin {{{REDACTED-itin}}} and ssn {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "The two have the same shape, and the first digit says which one a value is: an ITIN begins with 9 and an SSN never does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/leading-nine-is-never-ssn",
+      "text": "912-70-1234, 912 70 1234, 912701234",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 11,
+            "type": "itin",
+            "text": "912-70-1234"
+          },
+          {
+            "start": 13,
+            "end": 24,
+            "type": "itin",
+            "text": "912 70 1234"
+          },
+          {
+            "start": 26,
+            "end": 35,
+            "type": "itin",
+            "text": "912701234"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}"
+      },
+      "rationale": [
+        "An SSN never begins with 9, so with both filters on, a value that does is an ITIN in every form."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/side-by-side-ssn-and-itin",
+      "text": "dependents 5 1 2 4 8 7 3 2 9 9 1 2 7 0 1 2 3 4 2 1 7 4 5 6 8 0 3",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 28,
+            "type": "ssn",
+            "text": "5 1 2 4 8 7 3 2 9"
+          },
+          {
+            "start": 29,
+            "end": 46,
+            "type": "itin",
+            "text": "9 1 2 7 0 1 2 3 4"
+          },
+          {
+            "start": 47,
+            "end": 64,
+            "type": "ssn",
+            "text": "2 1 7 4 5 6 8 0 3"
+          }
+        ],
+        "filtered_text": "dependents {{{REDACTED-ssn}}} {{{REDACTED-itin}}} {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "A form that prints fields side by side gives one run of digits when its text is extracted. When every nine digits are a valid value, each nine is a value and gets its own span.",
+        "In a run that mixes the two, the first digit decides the type: an ITIN begins with 9, and an SSN never does."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

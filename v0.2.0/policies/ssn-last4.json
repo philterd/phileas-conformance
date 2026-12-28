@@ -1,0 +1,5 @@
+{
+  "identifiers": {
+    "ssn": { "ssnFilterStrategies": [ { "strategy": "LAST_4" } ] }
+  }
+}

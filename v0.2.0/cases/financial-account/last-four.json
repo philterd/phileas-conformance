@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "policy": "policies/financial-account-last4.json",
+  "tags": [
+    "regex",
+    "cue-word",
+    "financial-account",
+    "strategy"
+  ],
+  "cases": [
+    {
+      "id": "financial-account/last-four",
+      "text": "Account 8841-22107 is open.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 18,
+            "type": "financial-account",
+            "text": "8841-22107"
+          }
+        ],
+        "filtered_text": "Account 2107 is open."
+      },
+      "rationale": [
+        "LAST_4 keeps the last four letters or digits, as rules that limit an account number to its last four digits require."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/last-four-of-each-number",
+      "text": "account 884122107 5551234567",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "financial-account",
+            "text": "884122107"
+          },
+          {
+            "start": 18,
+            "end": 28,
+            "type": "financial-account",
+            "text": "5551234567"
+          }
+        ],
+        "filtered_text": "account 2107 4567"
+      },
+      "rationale": [
+        "Two numbers after one cue word are two values, so each keeps its own last four digits."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

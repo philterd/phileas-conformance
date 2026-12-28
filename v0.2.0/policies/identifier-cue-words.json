@@ -1,0 +1,19 @@
+{
+  "identifiers": {
+    "identifiers": [
+      {
+        "classification": "control",
+        "pattern": "\\b[0-9]{6}\\b",
+        "cueWords": [
+          "Control number"
+        ],
+        "windowSize": 5,
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ]
+      }
+    ]
+  }
+}

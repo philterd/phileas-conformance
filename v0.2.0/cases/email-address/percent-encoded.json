@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "policy": "policies/email-address-redact.json",
+  "tags": [
+    "regex",
+    "email-address"
+  ],
+  "cases": [
+    {
+      "id": "email-address/percent-encoded-in-url",
+      "text": "GET https://shop.example.com/?email=john%40example.com",
+      "expect": {
+        "spans": [
+          {
+            "start": 36,
+            "end": 54,
+            "type": "email-address",
+            "text": "john%40example.com"
+          }
+        ],
+        "filtered_text": "GET https://shop.example.com/?email={{{REDACTED-email-address}}}"
+      },
+      "rationale": [
+        "URLs, form bodies, and web server logs write the @ of an address as %40. The span covers the text as written."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/percent-encoded-plus-in-url",
+      "text": "GET https://shop.example.com/?email=john%2Bnews%40example.com",
+      "expect": {
+        "spans": [
+          {
+            "start": 36,
+            "end": 61,
+            "type": "email-address",
+            "text": "john%2Bnews%40example.com"
+          }
+        ],
+        "filtered_text": "GET https://shop.example.com/?email={{{REDACTED-email-address}}}"
+      },
+      "rationale": [
+        "URLs, form bodies, and web server logs write the @ of an address as %40. The span covers the text as written."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/percent-encoded",
+      "text": "Sent to john%40example.com today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 26,
+            "type": "email-address",
+            "text": "john%40example.com"
+          }
+        ],
+        "filtered_text": "Sent to {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "URLs, form bodies, and web server logs write the @ of an address as %40. The span covers the text as written."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/percent-encoded-plus",
+      "text": "Sent to john%2Bnews%40example.com today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 33,
+            "type": "email-address",
+            "text": "john%2Bnews%40example.com"
+          }
+        ],
+        "filtered_text": "Sent to {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "URLs, form bodies, and web server logs write the @ of an address as %40. The span covers the text as written."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/negative-percent-encoded-no-domain",
+      "text": "The ratio was 50%40 today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "The ratio was 50%40 today."
+      },
+      "rationale": [
+        "%40 with no domain after it is not an address."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

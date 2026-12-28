@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "policy": "policies/drivers-license-number-redact.json",
+  "tags": [
+    "regex",
+    "drivers-license-number"
+  ],
+  "cases": [
+    {
+      "id": "drivers-license-number/printed-michigan",
+      "text": "driver's license A 123 456 789 012 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 34,
+            "type": "drivers-license-number",
+            "text": "A 123 456 789 012"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "This is how the state prints the number. It is one value, so it gets one span. Reporting its groups one by one would leave its separators, and some of its digits, in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/printed-new-york",
+      "text": "driver's license 123 456 789 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 28,
+            "type": "drivers-license-number",
+            "text": "123 456 789"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "This is how the state prints the number. It is one value, so it gets one span. Reporting its groups one by one would leave its separators, and some of its digits, in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/printed-illinois",
+      "text": "driver's license A123-4567-8901 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 31,
+            "type": "drivers-license-number",
+            "text": "A123-4567-8901"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "This is how the state prints the number. It is one value, so it gets one span. Reporting its groups one by one would leave its separators, and some of its digits, in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/printed-wisconsin",
+      "text": "driver's license A123-4567-8901-23 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 34,
+            "type": "drivers-license-number",
+            "text": "A123-4567-8901-23"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "This is how the state prints the number. It is one value, so it gets one span. Reporting its groups one by one would leave its separators, and some of its digits, in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/printed-new-jersey-spaces",
+      "text": "driver's license A1234 56789 01234 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 34,
+            "type": "drivers-license-number",
+            "text": "A1234 56789 01234"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "This is how the state prints the number. It is one value, so it gets one span. Reporting its groups one by one would leave its separators, and some of its digits, in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/new-jersey-compact",
+      "text": "driver's license A12345678901234 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 32,
+            "type": "drivers-license-number",
+            "text": "A12345678901234"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "This is how the state prints the number. It is one value, so it gets one span. Reporting its groups one by one would leave its separators, and some of its digits, in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/washington-before-2018",
+      "text": "driver's license DOE**JA123AB on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 29,
+            "type": "drivers-license-number",
+            "text": "DOE**JA123AB"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "This is how the state prints the number. It is one value, so it gets one span. Reporting its groups one by one would leave its separators, and some of its digits, in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/printed-new-jersey-hyphens",
+      "text": "driver's license A1234-56789-01234 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 34,
+            "type": "drivers-license-number",
+            "text": "A1234-56789-01234"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "This is how the state prints the number. It is one value, so it gets one span. Reporting its groups one by one would leave its separators, and some of its digits, in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/printed-florida",
+      "text": "driver's license A123-456-78-901 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 32,
+            "type": "drivers-license-number",
+            "text": "A123-456-78-901"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "This is how the state prints the number. It is one value, so it gets one span. Reporting its groups one by one would leave its separators, and some of its digits, in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/printed-maryland",
+      "text": "driver's license A-123-456-789-012 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 34,
+            "type": "drivers-license-number",
+            "text": "A-123-456-789-012"
+          }
+        ],
+        "filtered_text": "driver's license {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "This is how the state prints the number. It is one value, so it gets one span. Reporting its groups one by one would leave its separators, and some of its digits, in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/negative-three-groups-without-term",
+      "text": "Item 123 456 789 arrived.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Item 123 456 789 arrived."
+      },
+      "rationale": [
+        "Groups of digits are common in other numbers, so this form needs a contextual term."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/negative-letter-and-groups-without-term",
+      "text": "Item A 123 456 789 012 arrived.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Item A 123 456 789 012 arrived."
+      },
+      "rationale": [
+        "A letter followed by groups of digits is common in other text, so this form needs a contextual term."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

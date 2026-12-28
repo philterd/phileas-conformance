@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "policy": "policies/npi-phone-redact.json",
+  "tags": [
+    "multi-filter",
+    "npi",
+    "phone-number"
+  ],
+  "cases": [
+    {
+      "id": "multi-filter/npi-and-phone-number",
+      "text": "the number is 1234567893.",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 24,
+            "type": "npi",
+            "text": "1234567893"
+          }
+        ],
+        "filtered_text": "the number is {{{REDACTED-npi}}}."
+      },
+      "rationale": [
+        "Ten bare digits can also be read as a phone number.",
+        "A valid NPI check digit is stronger evidence than ten digits, so the value is an NPI (philterd/phileas#456)."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/npi-beside-phone-number",
+      "text": "npi 1234567893, phone 202-555-0143",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 14,
+            "type": "npi",
+            "text": "1234567893"
+          },
+          {
+            "start": 22,
+            "end": 34,
+            "type": "phone-number",
+            "text": "202-555-0143"
+          }
+        ],
+        "filtered_text": "npi {{{REDACTED-npi}}}, phone {{{REDACTED-phone-number}}}"
+      },
+      "rationale": [
+        "Each value is reported as its own type."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "zipCode": {
+      "requireDelimiter": true,
+      "zipCodeFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

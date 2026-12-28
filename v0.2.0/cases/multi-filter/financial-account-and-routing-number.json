@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "policy": "policies/financial-account-routing.json",
+  "tags": [
+    "multi-filter",
+    "cue-word",
+    "financial-account"
+  ],
+  "cases": [
+    {
+      "id": "multi-filter/routing-number-after-account-cue",
+      "text": "Account 111000025",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "bank-routing-number",
+            "text": "111000025"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-bank-routing-number}}}"
+      },
+      "rationale": [
+        "The policy enables the financial account and bank routing number filters.",
+        "The whole number has a valid routing number checksum. A type with a check digit is the better reading than one found only by a cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/failed-checksum-after-account-cue",
+      "text": "Account 884122107",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "financial-account",
+            "text": "884122107"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "The policy enables the financial account and bank routing number filters.",
+        "Nine digits that fail the routing number checksum after a cue word are an account number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/routing-then-account-16-digits",
+      "text": "Account 111000025 8841221",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "bank-routing-number",
+            "text": "111000025"
+          },
+          {
+            "start": 18,
+            "end": 25,
+            "type": "financial-account",
+            "text": "8841221"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-bank-routing-number}}} {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "The policy enables the financial account and bank routing number filters.",
+        "A routing number and an account number are often printed side by side. The routing number keeps its type, and the digits after it are the account number, with the same cue word.",
+        "The two have 16 digits in all, which would fit in one account number, but the routing number is set apart first."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/routing-then-account-18-digits",
+      "text": "Account 111000025 884122107",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "bank-routing-number",
+            "text": "111000025"
+          },
+          {
+            "start": 18,
+            "end": 27,
+            "type": "financial-account",
+            "text": "884122107"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-bank-routing-number}}} {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "The policy enables the financial account and bank routing number filters.",
+        "The routing number keeps its type, and the digits after it are the account number, with the same cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/account-then-routing",
+      "text": "Account 884122107 111000025",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "financial-account",
+            "text": "884122107"
+          },
+          {
+            "start": 18,
+            "end": 27,
+            "type": "bank-routing-number",
+            "text": "111000025"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-financial-account}}} {{{REDACTED-bank-routing-number}}}"
+      },
+      "rationale": [
+        "The policy enables the financial account and bank routing number filters.",
+        "The order the two numbers are printed in does not matter."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/routing-hyphen-account",
+      "text": "Account 111000025-8841221",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "bank-routing-number",
+            "text": "111000025"
+          },
+          {
+            "start": 18,
+            "end": 25,
+            "type": "financial-account",
+            "text": "8841221"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-bank-routing-number}}}-{{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "The policy enables the financial account and bank routing number filters.",
+        "A hyphen between the two numbers divides them as a space does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/routing-number-with-short-suffix",
+      "text": "account 111000025-01 is open.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 20,
+            "type": "financial-account",
+            "text": "111000025-01"
+          }
+        ],
+        "filtered_text": "account {{{REDACTED-financial-account}}} is open."
+      },
+      "rationale": [
+        "The policy enables the financial account and bank routing number filters.",
+        "Only two digits are left after the routing number, too few to be an account number. The run is one account number, so \"-01\" does not stay in the output."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

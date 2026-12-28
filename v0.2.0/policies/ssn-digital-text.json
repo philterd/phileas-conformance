@@ -1,0 +1,16 @@
+{
+  "config": {
+    "ocr": {
+      "textSource": "digital"
+    }
+  },
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "identifiers": {
+    "county": {
+      "terms": ["Vexbridge", "Harrowmere"],
+      "fuzzy": false,
+      "countyFilterStrategies": [ { "strategy": "REDACT" } ]
+    }
+  }
+}
