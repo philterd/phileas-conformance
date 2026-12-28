@@ -1,0 +1,17 @@
+{
+  "name": "ssn-ocr-text",
+  "config": {
+    "ocr": {
+      "textSource": "ocr"
+    }
+  },
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

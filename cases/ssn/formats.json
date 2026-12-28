@@ -232,6 +232,128 @@
         "U+2011, a hyphen that does not break a line, separates the groups as an ordinary hyphen does."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "ssn/ocr-one-space",
+      "text": "SSN 51248732 9 on file",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 14,
+            "type": "ssn",
+            "text": "51248732 9"
+          }
+        ],
+        "filtered_text": "SSN {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "OCR often reads every digit of a number written one digit to a box but puts spaces in only some of the gaps. The policy says the text came from OCR, and the number has a label."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/ocr-two-spaces",
+      "text": "SSN 5124873 2 9 on file",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "5124873 2 9"
+          }
+        ],
+        "filtered_text": "SSN {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "OCR often reads every digit of a number written one digit to a box but puts spaces in only some of the gaps. The policy says the text came from OCR, and the number has a label."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/ocr-space-after-first-digit",
+      "text": "SSN 5 12487329 on file",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 14,
+            "type": "ssn",
+            "text": "5 12487329"
+          }
+        ],
+        "filtered_text": "SSN {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "OCR often reads every digit of a number written one digit to a box but puts spaces in only some of the gaps. The policy says the text came from OCR, and the number has a label."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/ocr-label-in-full",
+      "text": "Your social security number 512487 32 9",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 28,
+            "end": 39,
+            "type": "ssn",
+            "text": "512487 32 9"
+          }
+        ],
+        "filtered_text": "Your social security number {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "OCR often reads every digit of a number written one digit to a box but puts spaces in only some of the gaps. The policy says the text came from OCR, and the number has a label.",
+        "The label can be written in full."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/ocr-label-abbreviated",
+      "text": "Soc. Sec. No. 51248732 9",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 24,
+            "type": "ssn",
+            "text": "51248732 9"
+          }
+        ],
+        "filtered_text": "Soc. Sec. No. {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "OCR often reads every digit of a number written one digit to a box but puts spaces in only some of the gaps. The policy says the text came from OCR, and the number has a label.",
+        "The label can be abbreviated."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/ocr-hyphenated-unchanged",
+      "text": "SSN 512-48-7329 on file",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "512-48-7329"
+          }
+        ],
+        "filtered_text": "SSN {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "The setting adds a form. A number written the usual way is still found."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

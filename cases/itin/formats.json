@@ -127,6 +127,47 @@
         "A form that prints fields side by side gives one run of digits when its text is extracted. When every nine digits are a valid value, each nine is a value and gets its own span."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "itin/ocr-one-space",
+      "text": "ITIN 912701 234 on file",
+      "policy": "policies/itin-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 15,
+            "type": "itin",
+            "text": "912701 234"
+          }
+        ],
+        "filtered_text": "ITIN {{{REDACTED-itin}}} on file"
+      },
+      "rationale": [
+        "OCR often reads every digit of a number written one digit to a box but puts spaces in only some of the gaps. The policy says the text came from OCR, and the number has a label."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/ocr-social-security-label",
+      "text": "Your social security number 9127012 3 4",
+      "policy": "policies/itin-ocr-text.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 28,
+            "end": 39,
+            "type": "itin",
+            "text": "9127012 3 4"
+          }
+        ],
+        "filtered_text": "Your social security number {{{REDACTED-itin}}}"
+      },
+      "rationale": [
+        "OCR often reads every digit of a number written one digit to a box but puts spaces in only some of the gaps. The policy says the text came from OCR, and the number has a label.",
+        "An ITIN goes in the same form fields as an SSN, so either label counts for either type."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

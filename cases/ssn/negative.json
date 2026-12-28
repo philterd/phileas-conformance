@@ -177,6 +177,149 @@
         "Both gaps on a form are printed alike, so two different gaps are not one number."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-uneven-by-default",
+      "text": "SSN 51248732 9 on file",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 51248732 9 on file"
+      },
+      "rationale": [
+        "Text that did not come from OCR does not have uneven gaps inside a number, so these digits are separate numbers.",
+        "This is the default."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-digital-uneven",
+      "text": "SSN 51248732 9 on file",
+      "policy": "policies/ssn-digital-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 51248732 9 on file"
+      },
+      "rationale": [
+        "Text that did not come from OCR does not have uneven gaps inside a number, so these digits are separate numbers."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-no-label",
+      "text": "from Schedule 8812 19 236",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "from Schedule 8812 19 236"
+      },
+      "rationale": [
+        "Unrelated numbers side by side, such as a form number, a line number, and an amount, take the same shape, so the number needs a label."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-no-label-single-digits",
+      "text": "Form(s) 4972 3 0 16 0",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Form(s) 4972 3 0 16 0"
+      },
+      "rationale": [
+        "Unrelated numbers side by side, such as a form number, a line number, and an amount, take the same shape, so the number needs a label."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-benefits",
+      "text": "Social security benefits 51248 7329",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Social security benefits 51248 7329"
+      },
+      "rationale": [
+        "'Social security' alone is not a label for a number, since benefits and wages are named the same way."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-label-on-line-above",
+      "text": "SSN\n51248732 9",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN\n51248732 9"
+      },
+      "rationale": [
+        "Plain text has no positions, so nothing shows that a label on the line above is over the number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-ten-digits",
+      "text": "SSN 51248732 91",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 51248732 91"
+      },
+      "rationale": [
+        "Ten digits are not an SSN."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-separate-tenth-digit",
+      "text": "SSN 5124873 2 9 1",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 5124873 2 9 1"
+      },
+      "rationale": [
+        "A tenth digit after a space may belong to the number, so the nine before it are not known to be an SSN."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-amount",
+      "text": "SSN $51248732 9",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN $51248732 9"
+      },
+      "rationale": [
+        "A currency symbol makes it an amount."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-decimal",
+      "text": "SSN 51248732 9.50",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 51248732 9.50"
+      },
+      "rationale": [
+        "Decimal places make it an amount."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-ocr-zero-group",
+      "text": "SSN 51200732 9",
+      "policy": "policies/ssn-ocr-text.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "SSN 51200732 9"
+      },
+      "rationale": [
+        "The group number 00 is never issued, so the digits are not a valid SSN."
+      ],
+      "since": "0.2.0"
     }
   ]
 }
