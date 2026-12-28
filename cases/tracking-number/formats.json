@@ -198,6 +198,158 @@
         "The final group of two belongs to the number, so a match that ends after the twentieth digit would leave part of it in the output."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/ups-t-number",
+      "text": "Ship T1234567890 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 16,
+            "type": "tracking-number",
+            "text": "T1234567890"
+          }
+        ],
+        "filtered_text": "Ship {{{REDACTED-tracking-number}}} today"
+      },
+      "rationale": [
+        "UPS: T and ten digits."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/ups-lowercase",
+      "text": "Ship 1z999aa10123456784 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 23,
+            "type": "tracking-number",
+            "text": "1z999aa10123456784"
+          }
+        ],
+        "filtered_text": "Ship {{{REDACTED-tracking-number}}} today"
+      },
+      "rationale": [
+        "UPS: 1Z and sixteen characters. Letters match in either case."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/fedex-12-digit",
+      "text": "Ship 123456789012 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 17,
+            "type": "tracking-number",
+            "text": "123456789012"
+          }
+        ],
+        "filtered_text": "Ship {{{REDACTED-tracking-number}}} today"
+      },
+      "rationale": [
+        "FedEx: twelve digits, the usual form for Express."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/fedex-15-digit",
+      "text": "Ship 449044304137821 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 20,
+            "type": "tracking-number",
+            "text": "449044304137821"
+          }
+        ],
+        "filtered_text": "Ship {{{REDACTED-tracking-number}}} today"
+      },
+      "rationale": [
+        "FedEx: fifteen digits, used for Ground."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/fedex-20-digit",
+      "text": "Ship 12345678901234567890 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 25,
+            "type": "tracking-number",
+            "text": "12345678901234567890"
+          }
+        ],
+        "filtered_text": "Ship {{{REDACTED-tracking-number}}} today"
+      },
+      "rationale": [
+        "FedEx: twenty digits."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/usps-24-digit",
+      "text": "Ship 940010000000000000000000 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 29,
+            "type": "tracking-number",
+            "text": "940010000000000000000000"
+          }
+        ],
+        "filtered_text": "Ship {{{REDACTED-tracking-number}}} today"
+      },
+      "rationale": [
+        "USPS: twenty-four digits beginning with 92 to 95."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/usps-16-digit",
+      "text": "Ship 7012345678901234 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 21,
+            "type": "tracking-number",
+            "text": "7012345678901234"
+          }
+        ],
+        "filtered_text": "Ship {{{REDACTED-tracking-number}}} today"
+      },
+      "rationale": [
+        "USPS: sixteen digits beginning with 70, 14, 23, or 03."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "tracking-number/usps-international",
+      "text": "Ship EA123456789US today",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 18,
+            "type": "tracking-number",
+            "text": "EA123456789US"
+          }
+        ],
+        "filtered_text": "Ship {{{REDACTED-tracking-number}}} today"
+      },
+      "rationale": [
+        "USPS: the international form, two letters, nine digits, and US."
+      ],
+      "since": "0.2.0"
     }
   ]
 }
