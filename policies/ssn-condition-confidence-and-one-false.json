@@ -1,0 +1,17 @@
+{
+  "name": "ssn-condition-confidence-and-one-false",
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "STATIC_REPLACE",
+          "staticReplacement": "MATCHED",
+          "condition": "confidence > 0.5 and confidence < 0.1"
+        },
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}
