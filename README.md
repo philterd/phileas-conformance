@@ -21,6 +21,25 @@ because it has to touch that implementation's API.
 Each implementation keeps its own unit tests. Those cover internals the corpus
 cannot reach from the service boundary.
 
+## Where each implementation stands
+
+Measured on 2026-12-28 on this corpus (version 0.2.0, before its release), with
+each implementation at the commit shown. The 5 PDF cases are not included.
+
+| Implementation | Commit | Cases passed | Loader | Pinned corpus | Cases in its baseline |
+|---|---|---|---|---|---|
+| [phileas](https://github.com/philterd/phileas) (Java) | `93059efc` | 1158 of 1273 | Yes, run in CI | `2d63265`, 734 of 734 pass | 0 |
+| [phileas-dotnet](https://github.com/philterd/phileas-dotnet) | `bc40970` | 963 of 1273 | Not yet (philterd/phileas-dotnet#162) | None | None |
+| [phileas-python](https://github.com/philterd/phileas-python) | `fb14679` | 633 of 1273 | Not yet (philterd/phileas-python#103) | None | None |
+
+The corpus also holds cases for formats no implementation detects yet, so a new
+case can lower a number without anything having changed in the implementation.
+The .NET and Python numbers come from a one-off script that compares spans,
+filtered text, and confidence, not from a loader in those repositories. .NET ran
+without its policy schema validation, whose schema is older than some of the
+policies here. In Python, some cases fail only because a span has another type
+name.
+
 ## When to use this repository
 
 Use it to validate any PII redaction tool, not only Phileas. If you are
@@ -121,6 +140,7 @@ own repository, not here.
 ## Reference
 
 - [SCHEMA.md](SCHEMA.md): scope, case format, determinism tiers, baselines
+- [CONFIDENCE.md](CONFIDENCE.md): the confidence each filter assigns
 - [CONSUMING.md](CONSUMING.md): what an implementation must do to run the corpus
 
 ## License

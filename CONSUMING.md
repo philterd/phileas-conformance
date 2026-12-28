@@ -69,9 +69,17 @@ filters improve, and the gap it describes stops being true.
 
 | implementation | corpus location | baseline |
 |---|---|---|
-| `philterd/phileas` | `-Dconformance.dir=<root>` | `src/test/resources/conformance-baseline.json` |
+| `philterd/phileas` | `-Dconformance.dir=<root>` | `phileas-core/src/test/resources/conformance-baseline.json` |
 | `philterd/phileas-python` | `PHILEAS_CONFORMANCE_DIR=<root>` | `tests/conformance-baseline.json` |
 | `philterd/phileas-dotnet` | `PHILEAS_CONFORMANCE_DIR=<root>` | `tests/Phileas.Tests/Resources/conformance-baseline.json` |
+
+Only `philterd/phileas` has its loader. The other two rows are the plan for
+philterd/phileas-python#103 and philterd/phileas-dotnet#162.
+
+Every policy here is valid against the policy schema (1.5.0), except where a case
+expects it to be refused, so a loader can validate the policies it loads. An implementation that bundles an older schema
+refuses the policies that use newer settings, which is a true result: baseline
+those cases against the issue for the new schema.
 
 `<root>` is the corpus root, not `cases/`: case files reference their policy
 relative to the root.
@@ -100,9 +108,7 @@ Point at a checkout to run a case against a filter you are changing, without
 tagging or publishing anything:
 
 ```sh
-mvn verify -Pconformance -Dconformance.dir=../phileas-conformance
-PHILEAS_CONFORMANCE_DIR=../phileas-conformance pytest
-PHILEAS_CONFORMANCE_DIR=../phileas-conformance dotnet test
+mvn test -Pconformance -pl phileas-core -am -Dconformance.dir=../phileas-conformance
 ```
 
 The path is the corpus root, not `cases/`, because cases reference their policy
@@ -115,7 +121,7 @@ relative to the root.
   run: mvn --batch-mode package
 
 - name: Conformance
-  run: mvn --batch-mode verify -Pconformance
+  run: mvn --batch-mode test -Pconformance -pl phileas-core -am
 ```
 
 No checkout step: the corpus is fetched from GitHub at the ref pinned in the
@@ -134,7 +140,7 @@ repository.
    has yet; it stays a baseline entry, against an issue, until one does.
 2. Run `python scripts/validate.py`.
 3. Iterate against a local checkout, which overrides the fetched copy:
-   `mvn verify -Pconformance -Dconformance.dir=../phileas-conformance`.
+   `mvn test -Pconformance -pl phileas-core -am -Dconformance.dir=../phileas-conformance`.
 4. Merge here and tag.
 5. In each implementation, bump the pin and either fix the filter or add a
    baseline entry with an issue link.
