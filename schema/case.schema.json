@@ -161,6 +161,11 @@
           "required": [
             "text"
           ],
+          "not": {
+            "required": [
+              "document"
+            ]
+          },
           "properties": {
             "expect": {
               "not": {
@@ -175,6 +180,11 @@
           "required": [
             "document"
           ],
+          "not": {
+            "required": [
+              "text"
+            ]
+          },
           "properties": {
             "expect": {
               "required": [
