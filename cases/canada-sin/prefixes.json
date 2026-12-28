@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "tags": [
+    "regex",
+    "options",
+    "canada-sin"
+  ],
+  "cases": [
+    {
+      "id": "canada-sin/leading-zero",
+      "text": "the number is 046-454-286.",
+      "policy": "policies/canada-sin-redact.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 25,
+            "type": "canada-sin",
+            "text": "046-454-286"
+          }
+        ],
+        "filtered_text": "the number is {{{REDACTED-canada-sin}}}."
+      },
+      "rationale": [
+        "No SIN has been issued beginning with 0.",
+        "Without onlyValidPrefixes a value that passes the check is reported, because leaving out a real SIN is worse than reporting another number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "canada-sin/leading-eight",
+      "text": "the number is 812-345-676.",
+      "policy": "policies/canada-sin-redact.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 25,
+            "type": "canada-sin",
+            "text": "812-345-676"
+          }
+        ],
+        "filtered_text": "the number is {{{REDACTED-canada-sin}}}."
+      },
+      "rationale": [
+        "Numbers beginning with 8 are business numbers, which pass the same check.",
+        "Without onlyValidPrefixes a value that passes the check is reported, because leaving out a real SIN is worse than reporting another number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "canada-sin/negative-leading-zero-only-valid-prefixes",
+      "text": "the number is 046-454-286.",
+      "policy": "policies/canada-sin-valid-prefixes.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the number is 046-454-286."
+      },
+      "rationale": [
+        "No SIN has been issued beginning with 0.",
+        "onlyValidPrefixes drops it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "canada-sin/negative-leading-eight-only-valid-prefixes",
+      "text": "the number is 812-345-676.",
+      "policy": "policies/canada-sin-valid-prefixes.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the number is 812-345-676."
+      },
+      "rationale": [
+        "Numbers beginning with 8 are business numbers, which pass the same check.",
+        "onlyValidPrefixes drops it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "canada-sin/leading-nine-only-valid-prefixes",
+      "text": "the number is 912-345-675.",
+      "policy": "policies/canada-sin-valid-prefixes.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 25,
+            "type": "canada-sin",
+            "text": "912-345-675"
+          }
+        ],
+        "filtered_text": "the number is {{{REDACTED-canada-sin}}}."
+      },
+      "rationale": [
+        "9 is a valid first digit, for temporary residents, so onlyValidPrefixes keeps it."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

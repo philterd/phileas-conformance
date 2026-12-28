@@ -1,0 +1,13 @@
+{
+  "name": "canada-sin-redact",
+  "identifiers": {
+    "canadaSin": {
+      "canadaSinFilterStrategies": [
+        {
+          "strategy": "REDACT",
+          "redactionFormat": "{{{REDACTED-%t}}}"
+        }
+      ]
+    }
+  }
+}

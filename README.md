@@ -41,6 +41,7 @@ collection of synthetic PII created to test PII redaction systems.
 | `age` | Ages in numeric, abbreviated and spelled-out forms, and as a labelled field |
 | `bank-routing-number` | US ABA routing numbers, checksum validated |
 | `bitcoin-address` | Base58 Bitcoin addresses |
+| `canada-sin` | Canadian Social Insurance Numbers, Luhn validated |
 | `city` | Cities, from a term list supplied in the policy |
 | `county` | Counties, from a term list supplied in the policy |
 | `credit-card` | Card numbers for the major issuers, Luhn validated |
