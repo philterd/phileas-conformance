@@ -105,6 +105,46 @@
         "onlyWordBoundaries is false: the characters around a 13 to 16 digit number are ignored, so the card number is found inside the longer token."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/any-number-12-digits",
+      "text": "the payment method is 123456789012.",
+      "policy": "policies/credit-card-only-valid-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 22,
+            "end": 34,
+            "type": "credit-card",
+            "text": "123456789012"
+          }
+        ],
+        "filtered_text": "the payment method is {{{REDACTED-credit-card}}}."
+      },
+      "rationale": [
+        "onlyValidCreditCardNumbers is false: 12 digits is the shortest card length, so the number is detected with no network or Luhn check."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/any-number-19-digits",
+      "text": "the payment method is 1234567890123456789.",
+      "policy": "policies/credit-card-only-valid-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 22,
+            "end": 41,
+            "type": "credit-card",
+            "text": "1234567890123456789"
+          }
+        ],
+        "filtered_text": "the payment method is {{{REDACTED-credit-card}}}."
+      },
+      "rationale": [
+        "onlyValidCreditCardNumbers is false: 19 digits is the longest card length, so the whole number is one span with no network or Luhn check."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

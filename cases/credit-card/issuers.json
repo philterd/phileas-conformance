@@ -199,6 +199,72 @@
         "The first digits belong to an issuer, but the Luhn check fails, so it is not a card number."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/maestro-5018",
+      "text": "Paid with 501800000009 today.",
+      "policy": "policies/credit-card-only-valid-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 22,
+            "type": "credit-card",
+            "text": "501800000009"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "5018 is a Maestro prefix, Maestro issues numbers from 12 digits, and the number passes the Luhn check."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/rupay-508",
+      "text": "Paid with 5080000000000002 today.",
+      "policy": "policies/credit-card-only-valid-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 26,
+            "type": "credit-card",
+            "text": "5080000000000002"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "508 is a RuPay prefix and the 16-digit number passes the Luhn check."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-discover-644-last-digit-off-by-one",
+      "text": "Paid with 6440000000000006 today.",
+      "policy": "policies/credit-card-only-valid-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid with 6440000000000006 today."
+      },
+      "rationale": [
+        "One more in the last digit than the valid Discover number in credit-card/discover-644, so the Luhn check fails and it is not a card number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-2205-outside-mir",
+      "text": "Paid with 2205000000000009 today.",
+      "policy": "policies/credit-card-only-valid-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid with 2205000000000009 today."
+      },
+      "rationale": [
+        "The number passes the Luhn check, but Mir's range is 2200 to 2204 and no other network covers 2205, so it is not a card number."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

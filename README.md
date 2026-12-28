@@ -65,7 +65,7 @@ collection of synthetic PII created to test PII redaction systems.
 | `city` | Cities, from a term list supplied in the policy |
 | `county` | Counties, from a term list supplied in the policy |
 | `credit-card` | Card numbers for the major issuers, Luhn validated |
-| `currency` | Monetary amounts by symbol or ISO code, including non-US conventions |
+| `currency` | Monetary amounts by symbol, ISO code or currency name, including non-US conventions |
 | `custom-dictionary` | Terms supplied inline in the policy, matched exactly or fuzzily |
 | `date` | Dates in numeric, slash, dot, ISO and month-name forms |
 | `dea-number` | US Drug Enforcement Administration registration numbers, check digit validated |

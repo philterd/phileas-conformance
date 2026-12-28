@@ -74,6 +74,72 @@
         "Older Visa numbers have 13 digits."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/visa-19-digit-hyphenated",
+      "text": "Paid with 4111-1111-1111-1111-110 today.",
+      "policy": "policies/credit-card-only-valid-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 33,
+            "type": "credit-card",
+            "text": "4111-1111-1111-1111-110"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "A 19-digit Visa number grouped with hyphens. The span covers the last group, so no digits of the card are left behind."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/expiration-date-after-card",
+      "text": "Paid with 4111 1111 1111 1111 12/27 today.",
+      "policy": "policies/credit-card-only-valid-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 29,
+            "type": "credit-card",
+            "text": "4111 1111 1111 1111"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} 12/27 today."
+      },
+      "rationale": [
+        "12/27 is the card's expiration date, not more digits of a longer number, so the span ends with the 16-digit card."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-visa-17-digits",
+      "text": "Paid with 41111111111111113 today.",
+      "policy": "policies/credit-card-only-valid-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid with 41111111111111113 today."
+      },
+      "rationale": [
+        "The number begins like a Visa card and passes the Luhn check, but Visa numbers have 13, 16 or 19 digits, so 17 digits is not a card number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-two-phone-numbers",
+      "text": "Call 404-555-0105 404-555-0199 today.",
+      "policy": "policies/credit-card-only-valid-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Call 404-555-0105 404-555-0199 today."
+      },
+      "rationale": [
+        "These are two phone numbers. Their first 16 digits together pass the checks for Visa, but they end inside the second phone number, so they are not a card number."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

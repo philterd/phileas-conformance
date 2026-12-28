@@ -253,6 +253,196 @@
         "Both a symbol and an ISO code on the same amount; the span covers the whole thing."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "currency/iso-code-sek-trailing",
+      "text": "Awarded 3,000 SEK.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "currency",
+            "text": "3,000 SEK"
+          }
+        ],
+        "filtered_text": "Awarded {{{REDACTED-currency}}}."
+      },
+      "rationale": [
+        "SEK is the ISO 4217 code for the Swedish krona."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/iso-code-sek-leading",
+      "text": "Awarded SEK 3,000.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "currency",
+            "text": "SEK 3,000"
+          }
+        ],
+        "filtered_text": "Awarded {{{REDACTED-currency}}}."
+      },
+      "rationale": [
+        "The Swedish krona code before the amount. The sentence's period stays outside the span."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/iso-code-chf-leading",
+      "text": "Paid CHF 3,000 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 14,
+            "type": "currency",
+            "text": "CHF 3,000"
+          }
+        ],
+        "filtered_text": "Paid {{{REDACTED-currency}}} today."
+      },
+      "rationale": [
+        "CHF is the Swiss franc and also congestive heart failure. The comma grouping in the number makes it an amount."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/iso-code-chf-trailing",
+      "text": "Paid 250.50 CHF today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 15,
+            "type": "currency",
+            "text": "250.50 CHF"
+          }
+        ],
+        "filtered_text": "Paid {{{REDACTED-currency}}} today."
+      },
+      "rationale": [
+        "CHF after the amount. The two decimal places in the number make it an amount rather than congestive heart failure."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/iso-code-dkk-trailing",
+      "text": "Paid 500 DKK today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 12,
+            "type": "currency",
+            "text": "500 DKK"
+          }
+        ],
+        "filtered_text": "Paid {{{REDACTED-currency}}} today."
+      },
+      "rationale": [
+        "DKK is the ISO 4217 code for the Danish krone. After a number it is an amount, even with no comma or period in the number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/iso-code-pln-leading",
+      "text": "Paid PLN 3,000 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 14,
+            "type": "currency",
+            "text": "PLN 3,000"
+          }
+        ],
+        "filtered_text": "Paid {{{REDACTED-currency}}} today."
+      },
+      "rationale": [
+        "PLN is the Polish zloty and also short for 'plan'. The comma grouping in the number makes it an amount."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/iso-code-chf-millions-suffix",
+      "text": "Paid CHF 1.5M today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 13,
+            "type": "currency",
+            "text": "CHF 1.5M"
+          }
+        ],
+        "filtered_text": "Paid {{{REDACTED-currency}}} today."
+      },
+      "rationale": [
+        "A number with an M suffix after CHF is an amount in millions, and the suffix is part of it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/symbol-millions-suffix",
+      "text": "Deal valued at $1.5M total.",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 20,
+            "type": "currency",
+            "text": "$1.5M"
+          }
+        ],
+        "filtered_text": "Deal valued at {{{REDACTED-currency}}} total."
+      },
+      "rationale": [
+        "The M suffix is part of the amount; leaving it behind would disclose the scale."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/iso-code-thousands-suffix",
+      "text": "Grant of EUR 250k approved.",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 17,
+            "type": "currency",
+            "text": "EUR 250k"
+          }
+        ],
+        "filtered_text": "Grant of {{{REDACTED-currency}}} approved."
+      },
+      "rationale": [
+        "The k suffix is part of the amount; leaving it behind would disclose the scale."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/iso-code-billions-suffix",
+      "text": "Fund reached GBP 2bn last year.",
+      "expect": {
+        "spans": [
+          {
+            "start": 13,
+            "end": 20,
+            "type": "currency",
+            "text": "GBP 2bn"
+          }
+        ],
+        "filtered_text": "Fund reached {{{REDACTED-currency}}} last year."
+      },
+      "rationale": [
+        "The bn suffix is part of the amount; leaving it behind would disclose the scale."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

@@ -42,6 +42,186 @@
         "CAD100 with no separator is a model number, not an amount. This is the case that keeps part numbers out of currency results."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "currency/negative-pounds-weight",
+      "text": "Patient weighs 180 pounds.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Patient weighs 180 pounds."
+      },
+      "rationale": [
+        "The text states a body weight. 'pounds' is a currency only with a nationality in front or 'sterling' after."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-us-pounds-weight",
+      "text": "Weighs 200 US pounds.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Weighs 200 US pounds."
+      },
+      "rationale": [
+        "The text states a weight: US pounds are a unit of weight, not a currency, so 'US' does not count as the nationality."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-dental-crowns",
+      "text": "Dentist placed 2 crowns on the molars.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Dentist placed 2 crowns on the molars."
+      },
+      "rationale": [
+        "These are dental crowns. 'crowns' is a currency only with a nationality in front."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-test-marks",
+      "text": "The student scored 80 marks on the test.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "The student scored 80 marks on the test."
+      },
+      "rationale": [
+        "These are test scores. 'marks' is a currency only after 'German', 'Deutsche' or 'Finnish'."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-50-cent-name",
+      "text": "Listen to 50 Cent today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Listen to 50 Cent today."
+      },
+      "rationale": [
+        "50 Cent is a performer's name; 'Cent' in title case is not the coin."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-nationality-without-currency",
+      "text": "235,000 Swedish citizens voted in 2024.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "235,000 Swedish citizens voted in 2024."
+      },
+      "rationale": [
+        "The number counts people. A nationality with no currency name after it does not make an amount."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-chf-heart-failure-years",
+      "text": "History of CHF 3 years ago.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "History of CHF 3 years ago."
+      },
+      "rationale": [
+        "CHF is congestive heart failure and 3 counts years. A number after CHF needs a comma or period to be an amount."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-chf-heart-failure-admissions",
+      "text": "2 CHF admissions this year.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "2 CHF admissions this year."
+      },
+      "rationale": [
+        "CHF is congestive heart failure and 2 counts admissions. A number before CHF needs a comma or period to be an amount."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-chf-after-lab-value",
+      "text": "BNP 1,200 CHF exacerbation.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "BNP 1,200 CHF exacerbation."
+      },
+      "rationale": [
+        "1,200 is the result of a BNP blood test and CHF is congestive heart failure. A word in capitals before the number marks it as a lab value."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-try-word-in-capitals",
+      "text": "TAKE 2 TRY AGAIN TOMORROW.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "TAKE 2 TRY AGAIN TOMORROW."
+      },
+      "rationale": [
+        "TRY is the verb in text written in capitals, not the Turkish lira."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-try-dosage-in-capitals",
+      "text": "PATIENT TO TRY 2.5 MG DAILY.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "PATIENT TO TRY 2.5 MG DAILY."
+      },
+      "rationale": [
+        "TRY is the verb and 2.5 MG is a dosage, so the decimal number is not an amount in Turkish lira."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-pln-plan",
+      "text": "PLN 2 weeks follow up.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "PLN 2 weeks follow up."
+      },
+      "rationale": [
+        "PLN is short for 'plan' and 2 counts weeks. A number after PLN needs a comma or period to be an amount."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-cny-chinese-new-year",
+      "text": "CNY 2026 sale.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "CNY 2026 sale."
+      },
+      "rationale": [
+        "CNY is Chinese New Year and 2026 is a year. A number after CNY needs a comma or period to be an amount."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-sek-lowercase",
+      "text": "Paid 500 sek today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid 500 sek today."
+      },
+      "rationale": [
+        "In lowercase, 'sek' is not read as the code for the Swedish krona, since it can be a word or a typing error. SEK counts only in uppercase."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "currency/negative-scale-word-without-currency",
+      "text": "5 million people were there.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "5 million people were there."
+      },
+      "rationale": [
+        "The number counts people. A scale word with no currency symbol, code or name is not an amount."
+      ],
+      "since": "0.2.0"
     }
   ]
 }
