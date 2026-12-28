@@ -182,6 +182,83 @@
         "A phone number in a document that also contains an SSN and a ZIP, so the filters must not interfere."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "phone-number/inside-parentheses",
+      "text": "See the file (555-123-4567) for details.",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 26,
+            "type": "phone-number",
+            "text": "555-123-4567"
+          }
+        ],
+        "filtered_text": "See the file ({{{REDACTED-phone-number}}}) for details."
+      },
+      "rationale": [
+        "Parentheses around a whole phone number belong to the sentence, so they are not part of the span and stay in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/inside-parentheses-international",
+      "text": "See the file (+1 555 123 4567) for details.",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 29,
+            "type": "phone-number",
+            "text": "+1 555 123 4567"
+          }
+        ],
+        "filtered_text": "See the file ({{{REDACTED-phone-number}}}) for details."
+      },
+      "rationale": [
+        "Parentheses around a whole phone number belong to the sentence, so they are not part of the span and stay in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/parenthesised-area-code-mid-sentence",
+      "text": "Call (555) 123-4567 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 19,
+            "type": "phone-number",
+            "text": "(555) 123-4567"
+          }
+        ],
+        "filtered_text": "Call {{{REDACTED-phone-number}}} today."
+      },
+      "rationale": [
+        "Parentheses around an area code are part of how the number is written, so the span includes them."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/inside-parentheses-with-area-code",
+      "text": "See the file ((555) 123-4567) for details.",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 28,
+            "type": "phone-number",
+            "text": "(555) 123-4567"
+          }
+        ],
+        "filtered_text": "See the file ({{{REDACTED-phone-number}}}) for details."
+      },
+      "rationale": [
+        "Parentheses around an area code are part of how the number is written, so the span includes them.",
+        "Parentheses around a whole phone number belong to the sentence, so they are not part of the span and stay in the text."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

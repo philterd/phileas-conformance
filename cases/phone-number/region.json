@@ -59,6 +59,25 @@
         "Configured here as GB against a US number, so a region setting that suppressed out-of-region international numbers would fail."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/region-gb-inside-parentheses",
+      "text": "See the file (+44 20 7946 0958) for details.",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 30,
+            "type": "phone-number",
+            "text": "+44 20 7946 0958"
+          }
+        ],
+        "filtered_text": "See the file ({{{REDACTED-phone-number}}}) for details."
+      },
+      "rationale": [
+        "Parentheses around a whole phone number belong to the sentence, so they are not part of the span and stay in the text."
+      ],
+      "since": "0.2.0"
     }
   ]
 }
