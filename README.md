@@ -28,9 +28,9 @@ each implementation at the commit shown. The 5 PDF cases are not included.
 
 | Implementation | Commit | Cases passed | Loader | Pinned corpus | Cases in its baseline |
 |---|---|---|---|---|---|
-| [phileas](https://github.com/philterd/phileas) (Java) | `93059efc` | 1158 of 1273 | Yes, run in CI | `2d63265`, 734 of 734 pass | 0 |
-| [phileas-dotnet](https://github.com/philterd/phileas-dotnet) | `bc40970` | 963 of 1273 | Not yet (philterd/phileas-dotnet#162) | None | None |
-| [phileas-python](https://github.com/philterd/phileas-python) | `fb14679` | 633 of 1273 | Not yet (philterd/phileas-python#103) | None | None |
+| [phileas](https://github.com/philterd/phileas) (Java) | `93059efc` | 1158 of 1276 | Yes, run in CI | `2d63265`, 734 of 734 pass | 0 |
+| [phileas-dotnet](https://github.com/philterd/phileas-dotnet) | `bc40970` | 966 of 1276 | Not yet (philterd/phileas-dotnet#162) | None | None |
+| [phileas-python](https://github.com/philterd/phileas-python) | `fb14679` | 635 of 1276 | Not yet (philterd/phileas-python#103) | None | None |
 
 The corpus also holds cases for formats no implementation detects yet, so a new
 case can lower a number without anything having changed in the implementation.

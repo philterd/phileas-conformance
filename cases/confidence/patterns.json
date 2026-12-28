@@ -301,6 +301,28 @@
       "since": "0.2.0"
     },
     {
+      "id": "confidence/ein",
+      "text": "value 12-3456789 here",
+      "policy": "policies/ein-redact.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 16,
+            "type": "ein",
+            "text": "12-3456789",
+            "confidence": 0.95
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-ein}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. CONFIDENCE.md records the value for each pattern.",
+        "With no contextual term near, a condition such as confidence > 0.9 still matches a hyphenated EIN."
+      ],
+      "since": "0.2.0"
+    },
+    {
       "id": "confidence/email-address",
       "text": "value jane@example.com here",
       "policy": "policies/confidence-email-address.json",
@@ -613,6 +635,50 @@
       "rationale": [
         "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. CONFIDENCE.md records the value for each pattern.",
         "A host name with no scheme or www. is weak evidence of a URL."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/url-scheme-prefix-not-required",
+      "text": "value https://www.example.com/path here",
+      "policy": "policies/confidence-url-bare-host.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 34,
+            "type": "url",
+            "text": "https://www.example.com/path",
+            "confidence": 0.8
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-url}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. CONFIDENCE.md records the value for each pattern.",
+        "Turning requireHttpWwwPrefix off adds bare host names. It does not lower the confidence of a URL that has a prefix."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/url-www-prefix-not-required",
+      "text": "value www.example.com here",
+      "policy": "policies/confidence-url-bare-host.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 21,
+            "type": "url",
+            "text": "www.example.com",
+            "confidence": 0.8
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-url}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. CONFIDENCE.md records the value for each pattern.",
+        "Turning requireHttpWwwPrefix off adds bare host names. It does not lower the confidence of a URL that has a prefix."
       ],
       "since": "0.2.0"
     },

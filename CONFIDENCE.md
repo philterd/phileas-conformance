@@ -5,7 +5,7 @@ test it (`confidence > 0.8`), so implementations that assign different values
 redact the same text differently.
 
 The canonical value is what Phileas for Java assigns, because the other two were
-ported from it. `cases/confidence/` asserts each one. The values assume no
+ported from it. [Two values](#where-java-differed) are exceptions. `cases/confidence/` asserts each one. The values assume no
 contextual term near the match: one raises the confidence by 0.05, and
 `confidence/ssn-near-contextual-term` checks that.
 
@@ -35,6 +35,7 @@ detected, which is a detection gap and not a different confidence.
 | `dea-number` | `value AB1234563 here` |  | 0.90 | 0.90 | 0.90 | none |
 | `device-identifier` | `Serial number: AB12345` |  | 0.90 | 0.90 | 0.90 | none |
 | `drivers-license-number` | `value A1234567 here` |  | 0.50 | 0.50 | 0.50 | 0.50 |
+| `ein` | `value 12-3456789 here` |  | 0.95 | 0.90 | 0.95 | 0.95 |
 | `email-address` | `value jane@example.com here` |  | 0.90 | 0.90 | 0.90 | 0.90 |
 | `financial-account` | `account number 884122107` |  | 0.90 | 0.90 | none | none |
 | `first-name` | `value Zorvane here` | term `Zorvane` | 1.00 | 1.00 | 1.00 | none |
@@ -60,21 +61,21 @@ detected, which is a detection gap and not a different confidence.
 | `surname` | `value Quillmarsh here` | term `Quillmarsh` | 1.00 | 1.00 | 1.00 | none |
 | `tracking-number` | `value 1Z999AA10123456784 here` |  | 0.90 | 0.90 | 0.90 | 0.90 |
 | `url` | `value https://www.example.com/path here` |  | 0.80 | 0.80 | 0.80 | 0.80 |
+| `url` | `value https://www.example.com/path here` | `requireHttpWwwPrefix` off | 0.80 | 0.10 | 0.80 | 0.80 |
+| `url` | `value www.example.com here` | `requireHttpWwwPrefix` off | 0.80 | 0.10 | 0.80 | none |
 | `url` | `value example.com here` | `requireHttpWwwPrefix` off | 0.10 | 0.10 | 0.10 | none |
 | `vin` | `value 1HGCM82633A004352 here` |  | 0.90 | 0.90 | 0.90 | 0.90 |
 | `zip-code` | `value 21201 here` |  | 0.50 | 0.50 | 0.50 | 0.50 |
 | `zip-code` | `value 21201-1234 here` | `requireDelimiter` on | 0.90 | 0.90 | 0.90 | 0.50 |
 
-## Not settled
+## Where Java differed
 
-Java differs from both ports here, so no case asserts a value until
-philterd/phileas-conformance#7 settles it.
+Two values were settled in philterd/phileas-conformance#7 against what Java assigned
+at the commit measured above:
 
-| Type | Text | Java | .NET | Python |
-|---|---|---|---|---|
-| `ein` | `value 12-3456789 here` | 0.90 | 0.95 | 0.95 |
-| `url` | `value https://www.example.com/path here`, with `requireHttpWwwPrefix` off | 0.10 | 0.80 | 0.80 |
-
-- **EIN.** Java assigned 0.95 until philterd/phileas#390 made it 0.90.
-- **URL.** With `requireHttpWwwPrefix` off, Java gives every URL the confidence of a
-  bare host name, even one with a scheme.
+- **EIN: 0.95.** Java assigned 0.95 until philterd/phileas#390 made it 0.90. At 0.90 a
+  condition such as `confidence > 0.9` leaves an EIN with no contextual term near it in
+  the text.
+- **A URL with a scheme or `www.`, with `requireHttpWwwPrefix` off: 0.80.** Java gave it
+  the confidence of a bare host name. Turning the option off adds bare host names, and
+  does not make a URL with a prefix weaker evidence.
