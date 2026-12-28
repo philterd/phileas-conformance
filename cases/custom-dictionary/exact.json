@@ -92,6 +92,26 @@
         "With fuzzy matching off, a one-character transposition must not match. This pins exact mode as actually exact."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "custom-dictionary/possessive",
+      "text": "We saw Bluebird's file",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 15,
+            "type": "custom-dictionary",
+            "text": "Bluebird"
+          }
+        ],
+        "filtered_text": "We saw {{{REDACTED-custom-dictionary}}}'s file"
+      },
+      "rationale": [
+        "A term in the possessive is still that term, so it is found before 's. Fuzzy matching finds it too.",
+        "The 's is not part of the value, so the span leaves it out and it stays in the text."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

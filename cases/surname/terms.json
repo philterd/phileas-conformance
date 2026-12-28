@@ -178,15 +178,53 @@
       "since": "0.2.0"
     },
     {
-      "id": "surname/negative-possessive",
-      "text": "Thrackmoor's chart was updated",
+      "id": "surname/possessive",
+      "text": "We saw Thrackmoor's file",
       "expect": {
-        "spans": [],
-        "filtered_text": "Thrackmoor's chart was updated"
+        "spans": [
+          {
+            "start": 7,
+            "end": 17,
+            "type": "surname",
+            "text": "Thrackmoor"
+          }
+        ],
+        "filtered_text": "We saw {{{REDACTED-surname}}}'s file"
       },
       "rationale": [
-        "A possessive suffix prevents the match, so \"Thrackmoor's\" is not found even though 'Thrackmoor.' is.",
-        "Pinned as current behaviour rather than as obviously correct: a name in the possessive is still a name, and an implementation that redacted it would arguably be doing the better thing. What the corpus needs first is that the implementations agree, so the behaviour is written down here and can be changed deliberately."
+        "A name in the possessive is still that name, so the term is found before 's. Fuzzy matching finds it too.",
+        "The 's is not part of the value, so the span leaves it out and it stays in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "surname/possessive-curly-apostrophe",
+      "text": "We saw Thrackmoor’s file",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 17,
+            "type": "surname",
+            "text": "Thrackmoor"
+          }
+        ],
+        "filtered_text": "We saw {{{REDACTED-surname}}}’s file"
+      },
+      "rationale": [
+        "Word processors and web pages write the apostrophe as U+2019, and it is the same possessive."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "surname/negative-plural-possessive",
+      "text": "The Thrackmoors' file",
+      "expect": {
+        "spans": [],
+        "filtered_text": "The Thrackmoors' file"
+      },
+      "rationale": [
+        "Only 's is removed before the comparison. 'Thrackmoors' is a different word from the term, and can be a different name, so its possessive is not found."
       ],
       "since": "0.2.0"
     }

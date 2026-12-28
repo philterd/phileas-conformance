@@ -87,6 +87,26 @@
         "Terms given in the policy replace the bundled list rather than adding to it, so a name the policy does not list is not found. This is what makes the case portable: an implementation shipping a different word list gives the same answer."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "hospital/possessive",
+      "text": "We saw Kelbourne Regional Medical Center's file",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 40,
+            "type": "hospital",
+            "text": "Kelbourne Regional Medical Center"
+          }
+        ],
+        "filtered_text": "We saw {{{REDACTED-hospital}}}'s file"
+      },
+      "rationale": [
+        "The 's follows the last word of a term of several words, and the whole term is found.",
+        "The 's is not part of the value, so the span leaves it out and it stays in the text."
+      ],
+      "since": "0.2.0"
     }
   ]
 }
