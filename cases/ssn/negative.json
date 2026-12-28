@@ -116,6 +116,67 @@
         "The word 'ssn' before the value does not change that: the SSN filter decides by the value's shape."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-side-by-side-ten-digits",
+      "text": "scores 5 1 2 4 8 7 3 2 9 1",
+      "expect": {
+        "spans": [],
+        "filtered_text": "scores 5 1 2 4 8 7 3 2 9 1"
+      },
+      "rationale": [
+        "A run that does not divide into whole valid values is more likely to be something else, such as scores in a table, so nothing in it is reported."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-side-by-side-twenty-digits",
+      "text": "scores 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3 1 2",
+      "expect": {
+        "spans": [],
+        "filtered_text": "scores 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3 1 2"
+      },
+      "rationale": [
+        "A run that does not divide into whole valid values is more likely to be something else, such as scores in a table, so nothing in it is reported."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-side-by-side-invalid-value",
+      "text": "scores 5 1 2 4 8 7 3 2 9 0 0 0 4 5 6 8 0 3",
+      "expect": {
+        "spans": [],
+        "filtered_text": "scores 5 1 2 4 8 7 3 2 9 0 0 0 4 5 6 8 0 3"
+      },
+      "rationale": [
+        "A run that does not divide into whole valid values is more likely to be something else, such as scores in a table, so nothing in it is reported.",
+        "The second nine digits have the area number 000, which is never issued."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-side-by-side-five",
+      "text": "scores 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3 4 0 3 6 1 7 7 7 2 1 2 3 4 5 6 7 8 9 5 1 2 4 8 7 3 2 9",
+      "expect": {
+        "spans": [],
+        "filtered_text": "scores 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3 4 0 3 6 1 7 7 7 2 1 2 3 4 5 6 7 8 9 5 1 2 4 8 7 3 2 9"
+      },
+      "rationale": [
+        "A run of more than four values is not reported. The limit is a choice the implementations share, not a property of the numbers."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-boxes-gaps-differ",
+      "text": "number 5 1 2 – 4 8 - 7 3 2 9 on file",
+      "expect": {
+        "spans": [],
+        "filtered_text": "number 5 1 2 – 4 8 - 7 3 2 9 on file"
+      },
+      "rationale": [
+        "Both gaps on a form are printed alike, so two different gaps are not one number."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

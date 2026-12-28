@@ -81,6 +81,157 @@
         "Detection must not depend on the word 'ssn' appearing nearby; the number is the signal."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "ssn/side-by-side-two",
+      "text": "dependents 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 28,
+            "type": "ssn",
+            "text": "5 1 2 4 8 7 3 2 9"
+          },
+          {
+            "start": 29,
+            "end": 46,
+            "type": "ssn",
+            "text": "2 1 7 4 5 6 8 0 3"
+          }
+        ],
+        "filtered_text": "dependents {{{REDACTED-ssn}}} {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "A form that prints fields side by side gives one run of digits when its text is extracted. When every nine digits are a valid value, each nine is a value and gets its own span."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/side-by-side-three",
+      "text": "dependents 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3 4 0 3 6 1 7 7 7 2",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 28,
+            "type": "ssn",
+            "text": "5 1 2 4 8 7 3 2 9"
+          },
+          {
+            "start": 29,
+            "end": 46,
+            "type": "ssn",
+            "text": "2 1 7 4 5 6 8 0 3"
+          },
+          {
+            "start": 47,
+            "end": 64,
+            "type": "ssn",
+            "text": "4 0 3 6 1 7 7 7 2"
+          }
+        ],
+        "filtered_text": "dependents {{{REDACTED-ssn}}} {{{REDACTED-ssn}}} {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "A form that prints fields side by side gives one run of digits when its text is extracted. When every nine digits are a valid value, each nine is a value and gets its own span."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/side-by-side-four",
+      "text": "dependents 5 1 2 4 8 7 3 2 9 2 1 7 4 5 6 8 0 3 4 0 3 6 1 7 7 7 2 1 2 3 4 5 6 7 8 9",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 28,
+            "type": "ssn",
+            "text": "5 1 2 4 8 7 3 2 9"
+          },
+          {
+            "start": 29,
+            "end": 46,
+            "type": "ssn",
+            "text": "2 1 7 4 5 6 8 0 3"
+          },
+          {
+            "start": 47,
+            "end": 64,
+            "type": "ssn",
+            "text": "4 0 3 6 1 7 7 7 2"
+          },
+          {
+            "start": 65,
+            "end": 82,
+            "type": "ssn",
+            "text": "1 2 3 4 5 6 7 8 9"
+          }
+        ],
+        "filtered_text": "dependents {{{REDACTED-ssn}}} {{{REDACTED-ssn}}} {{{REDACTED-ssn}}} {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "A form that prints fields side by side gives one run of digits when its text is extracted. When every nine digits are a valid value, each nine is a value and gets its own span."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/boxes-en-dash",
+      "text": "number 5 1 2 – 4 8 – 7 3 2 9 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 28,
+            "type": "ssn",
+            "text": "5 1 2 – 4 8 – 7 3 2 9"
+          }
+        ],
+        "filtered_text": "number {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "A dash printed between boxes separates the groups as a hyphen does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/boxes-en-dash-unspaced",
+      "text": "number 5 1 2–4 8–7 3 2 9 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 24,
+            "type": "ssn",
+            "text": "5 1 2–4 8–7 3 2 9"
+          }
+        ],
+        "filtered_text": "number {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "A dash printed between boxes separates the groups as a hyphen does.",
+        "There may be no space beside the dash."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/boxes-non-breaking-hyphen",
+      "text": "number 5 1 2 ‑ 4 8 ‑ 7 3 2 9 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 28,
+            "type": "ssn",
+            "text": "5 1 2 ‑ 4 8 ‑ 7 3 2 9"
+          }
+        ],
+        "filtered_text": "number {{{REDACTED-ssn}}} on file"
+      },
+      "rationale": [
+        "U+2011, a hyphen that does not break a line, separates the groups as an ordinary hyphen does."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

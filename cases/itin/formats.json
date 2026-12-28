@@ -83,6 +83,50 @@
         "A number that wraps after its hyphen is still one number, so the span covers all of it, line break included."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "itin/boxes-en-dash",
+      "text": "ITIN 9 1 2 – 7 0 – 1 2 3 4",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 26,
+            "type": "itin",
+            "text": "9 1 2 – 7 0 – 1 2 3 4"
+          }
+        ],
+        "filtered_text": "ITIN {{{REDACTED-itin}}}"
+      },
+      "rationale": [
+        "A dash printed between boxes separates the groups as a hyphen does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/side-by-side-two",
+      "text": "dependents 9 1 2 7 0 1 2 3 4 9 1 3 7 1 1 2 3 5",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 28,
+            "type": "itin",
+            "text": "9 1 2 7 0 1 2 3 4"
+          },
+          {
+            "start": 29,
+            "end": 46,
+            "type": "itin",
+            "text": "9 1 3 7 1 1 2 3 5"
+          }
+        ],
+        "filtered_text": "dependents {{{REDACTED-itin}}} {{{REDACTED-itin}}}"
+      },
+      "rationale": [
+        "A form that prints fields side by side gives one run of digits when its text is extracted. When every nine digits are a valid value, each nine is a value and gets its own span."
+      ],
+      "since": "0.2.0"
     }
   ]
 }
