@@ -270,6 +270,25 @@
         "99950 is the highest ZIP in use, at the top of the range."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "zip-code/after-abbreviation-period",
+      "text": "Ship to Apt. 90210",
+      "expect": {
+        "spans": [
+          {
+            "start": 13,
+            "end": 18,
+            "type": "zip-code",
+            "text": "90210"
+          }
+        ],
+        "filtered_text": "Ship to Apt. {{{REDACTED-zip-code}}}"
+      },
+      "rationale": [
+        "A period that ends an abbreviation is not a decimal point, so the digits after it can still be a ZIP code."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

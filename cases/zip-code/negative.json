@@ -54,6 +54,31 @@
         "Six digits is not a ZIP."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "zip-code/negative-decimal-places",
+      "text": "The ratio was 3.14159 overall.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "The ratio was 3.14159 overall."
+      },
+      "rationale": [
+        "Five digits right after a digit and a period are the decimal places of a number, not a ZIP code."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/negative-decimal-places-grouped",
+      "text": "The total was 1,234.56789 overall.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "The total was 1,234.56789 overall."
+      },
+      "rationale": [
+        "Five digits right after a digit and a period are the decimal places of a number, not a ZIP code.",
+        "A comma that groups the thousands does not change that."
+      ],
+      "since": "0.2.0"
     }
   ]
 }
