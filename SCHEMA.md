@@ -104,15 +104,23 @@ implementations (`character_start`, `character_end`, `filter_type`, `text`,
 | `start` | yes | Character offset, half-open `[start, end)`. |
 | `end` | yes | |
 | `type` | yes | Canonical wire name from `FilterType`: `age`, `ssn`, `email-address`, `drivers-license-number`, `id`, and so on. Not the Java enum constant. |
+| `confidence` | no | The span's confidence, compared to two decimal places. |
 | `text` | yes | The matched substring. Redundant with the offsets by design: it makes failure diffs readable and catches off-by-one independently. |
 
 `expect.spans` is exhaustive on purpose. Roughly half the parity problem is
 over-detection, and a "contains" assertion would never catch it.
 
-There is no `confidence` field, and no per-case `context`. Both were drafted and
-then dropped: nothing asserted them, so they would have been fields a case author
-could set and silently have ignored. Add them back alongside a loader that
-honours them, not before.
+A span may also state a `confidence`. It is optional: the cases in
+`cases/confidence/` have it, one or more for each filter, and the rest leave it
+out so that a change to one pattern's confidence fails one case rather than many.
+Compare it to two decimal places (a difference under 0.005 is equal), because
+implementations add and subtract confidences in floating point. A contextual term
+near a value raises its confidence, so the text of these cases has none unless the
+case is about that.
+
+There is no per-case `context`. It was drafted and then dropped: nothing asserted
+it, so it would have been a field a case author could set and silently have
+ignored. Add it back alongside a loader that honours it, not before.
 
 There is no `ignored` field. A span suppressed by the policy's `ignored` or
 `ignoredPatterns` is dropped rather than applied, so it never reaches the applied

@@ -1,0 +1,921 @@
+{
+  "schema": 1,
+  "tags": [
+    "confidence"
+  ],
+  "cases": [
+    {
+      "id": "confidence/age",
+      "text": "He is 47 years old",
+      "policy": "policies/confidence-age.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 18,
+            "type": "age",
+            "text": "47 years old",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "He is {{{REDACTED-age}}}"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/bank-routing-number",
+      "text": "value 111000025 here",
+      "policy": "policies/confidence-bank-routing-number.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 15,
+            "type": "bank-routing-number",
+            "text": "111000025",
+            "confidence": 0.95
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-bank-routing-number}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/bitcoin-address",
+      "text": "value 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa here",
+      "policy": "policies/confidence-bitcoin-address.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 40,
+            "type": "bitcoin-address",
+            "text": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-bitcoin-address}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/canada-sin",
+      "text": "value 046-454-286 here",
+      "policy": "policies/confidence-canada-sin.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 17,
+            "type": "canada-sin",
+            "text": "046-454-286",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-canada-sin}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/credit-card",
+      "text": "value 4111111111111111 here",
+      "policy": "policies/confidence-credit-card.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 22,
+            "type": "credit-card",
+            "text": "4111111111111111",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-credit-card}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/credit-card-hyphen-before",
+      "text": "ref-4111111111111111 here",
+      "policy": "policies/confidence-credit-card-hyphen-before.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 20,
+            "type": "credit-card",
+            "text": "4111111111111111",
+            "confidence": 0.6
+          }
+        ],
+        "filtered_text": "ref-{{{REDACTED-credit-card}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7.",
+        "A hyphen beside the number suggests it is part of a longer code."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/credit-card-hyphen-both-sides",
+      "text": "ref-4111111111111111-x here",
+      "policy": "policies/confidence-credit-card-hyphen-both-sides.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 20,
+            "type": "credit-card",
+            "text": "4111111111111111",
+            "confidence": 0.5
+          }
+        ],
+        "filtered_text": "ref-{{{REDACTED-credit-card}}}-x here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7.",
+        "Hyphens on both sides suggest more strongly that it is part of a longer code."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/currency",
+      "text": "value $1,234.56 here",
+      "policy": "policies/confidence-currency.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 15,
+            "type": "currency",
+            "text": "$1,234.56",
+            "confidence": 0.8
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-currency}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/date-numeric",
+      "text": "value 03-15-2026 here",
+      "policy": "policies/confidence-date-numeric.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 16,
+            "type": "date",
+            "text": "03-15-2026",
+            "confidence": 0.75
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-date}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/date-two-digit-year",
+      "text": "value 3/15/26 here",
+      "policy": "policies/confidence-date-two-digit-year.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 13,
+            "type": "date",
+            "text": "3/15/26",
+            "confidence": 0.75
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-date}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/date-month-and-year",
+      "text": "value 3/2026 here",
+      "policy": "policies/confidence-date-month-and-year.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 12,
+            "type": "date",
+            "text": "3/2026",
+            "confidence": 0.75
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-date}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/date-month-name",
+      "text": "value March 15, 2026 here",
+      "policy": "policies/confidence-date-month-name.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 20,
+            "type": "date",
+            "text": "March 15, 2026",
+            "confidence": 0.75
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-date}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/dea-number",
+      "text": "value AB1234563 here",
+      "policy": "policies/confidence-dea-number.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 15,
+            "type": "dea-number",
+            "text": "AB1234563",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-dea-number}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/drivers-license-number",
+      "text": "value A1234567 here",
+      "policy": "policies/confidence-drivers-license-number.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 14,
+            "type": "drivers-license-number",
+            "text": "A1234567",
+            "confidence": 0.5
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-drivers-license-number}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/email-address",
+      "text": "value jane@example.com here",
+      "policy": "policies/confidence-email-address.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 22,
+            "type": "email-address",
+            "text": "jane@example.com",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-email-address}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/iban-code",
+      "text": "value GB82WEST12345698765432 here",
+      "policy": "policies/confidence-iban-code.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 28,
+            "type": "iban-code",
+            "text": "GB82WEST12345698765432",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-iban-code}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/ip-address-v4",
+      "text": "value 192.0.2.10 here",
+      "policy": "policies/confidence-ip-address-v4.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 16,
+            "type": "ip-address",
+            "text": "192.0.2.10",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-ip-address}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/ip-address-v6",
+      "text": "value 2001:db8::1 here",
+      "policy": "policies/confidence-ip-address-v6.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 17,
+            "type": "ip-address",
+            "text": "2001:db8::1",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-ip-address}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/itin",
+      "text": "value 912-70-1234 here",
+      "policy": "policies/confidence-itin.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 17,
+            "type": "itin",
+            "text": "912-70-1234",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-itin}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/mac-address",
+      "text": "value 00:1A:2B:3C:4D:5E here",
+      "policy": "policies/confidence-mac-address.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 23,
+            "type": "mac-address",
+            "text": "00:1A:2B:3C:4D:5E",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-mac-address}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/mbi",
+      "text": "value 1EG4-TE5-MK73 here",
+      "policy": "policies/confidence-mbi.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 19,
+            "type": "mbi",
+            "text": "1EG4-TE5-MK73",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-mbi}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/npi",
+      "text": "value 1234567893 here",
+      "policy": "policies/confidence-npi.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 16,
+            "type": "npi",
+            "text": "1234567893",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-npi}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/phone-number",
+      "text": "value (410) 555-0199 here",
+      "policy": "policies/confidence-phone-number.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 20,
+            "type": "phone-number",
+            "text": "(410) 555-0199",
+            "confidence": 0.95
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-phone-number}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/phone-number-extension",
+      "text": "value x1234 here",
+      "policy": "policies/confidence-phone-number-extension.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 11,
+            "type": "phone-number-extension",
+            "text": "x1234",
+            "confidence": 0.75
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-phone-number-extension}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/ssn",
+      "text": "value 123-45-6789 here",
+      "policy": "policies/confidence-ssn.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 17,
+            "type": "ssn",
+            "text": "123-45-6789",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-ssn}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/street-address",
+      "text": "value 123 Main Street here",
+      "policy": "policies/confidence-street-address.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 21,
+            "type": "street-address",
+            "text": "123 Main Street",
+            "confidence": 0.85
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-street-address}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/tracking-number-ups",
+      "text": "value 1Z999AA10123456784 here",
+      "policy": "policies/confidence-tracking-number-ups.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 24,
+            "type": "tracking-number",
+            "text": "1Z999AA10123456784",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-tracking-number}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/url",
+      "text": "value https://www.example.com/path here",
+      "policy": "policies/confidence-url.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 34,
+            "type": "url",
+            "text": "https://www.example.com/path",
+            "confidence": 0.8
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-url}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/url-bare-host",
+      "text": "value example.com here",
+      "policy": "policies/confidence-url-bare-host.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 17,
+            "type": "url",
+            "text": "example.com",
+            "confidence": 0.1
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-url}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7.",
+        "A host name with no scheme or www. is weak evidence of a URL."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/vin",
+      "text": "value 1HGCM82633A004352 here",
+      "policy": "policies/confidence-vin.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 23,
+            "type": "vin",
+            "text": "1HGCM82633A004352",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-vin}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/zip-code",
+      "text": "value 21201 here",
+      "policy": "policies/confidence-zip-code.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 11,
+            "type": "zip-code",
+            "text": "21201",
+            "confidence": 0.5
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-zip-code}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7.",
+        "Five digits alone are weak evidence of a ZIP code."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/zip-code-delimiter-required",
+      "text": "value 21201-1234 here",
+      "policy": "policies/confidence-zip-code-delimiter-required.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 16,
+            "type": "zip-code",
+            "text": "21201-1234",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-zip-code}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7.",
+        "With the delimiter required, a match is stronger evidence."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/ssn-near-contextual-term",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/confidence-ssn-near-contextual-term.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789",
+            "confidence": 0.95
+          }
+        ],
+        "filtered_text": "ssn {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7.",
+        "A contextual term near the value raises its confidence by 0.05."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/passport-number-nine-digits",
+      "text": "value 912345678 here",
+      "policy": "policies/confidence-passport-number-nine-digits.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 15,
+            "type": "passport-number",
+            "text": "912345678",
+            "confidence": 0.55
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-passport-number}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7.",
+        "Nine digits have the shape of many other numbers."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/medical-record-number",
+      "text": "MRN 4455667",
+      "policy": "policies/confidence-medical-record-number.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 11,
+            "type": "medical-record-number",
+            "text": "4455667",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "MRN {{{REDACTED-medical-record-number}}}"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/financial-account",
+      "text": "account number 884122107",
+      "policy": "policies/confidence-financial-account.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 24,
+            "type": "financial-account",
+            "text": "884122107",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "account number {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/health-plan-member-id",
+      "text": "Member ID: XYZ123456789",
+      "policy": "policies/confidence-health-plan-member-id.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 23,
+            "type": "health-plan-member-id",
+            "text": "XYZ123456789",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "Member ID: {{{REDACTED-health-plan-member-id}}}"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/device-identifier",
+      "text": "Serial number: AB12345",
+      "policy": "policies/confidence-device-identifier.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 22,
+            "type": "device-identifier",
+            "text": "AB12345",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "Serial number: {{{REDACTED-device-identifier}}}"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/custom-identifier",
+      "text": "value CASE-4821 here",
+      "policy": "policies/confidence-custom-identifier.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 15,
+            "type": "id",
+            "text": "CASE-4821",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-id}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/section",
+      "text": "a BEGIN x END b",
+      "policy": "policies/confidence-section.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 2,
+            "end": 13,
+            "type": "section",
+            "text": "BEGIN x END",
+            "confidence": 0.9
+          }
+        ],
+        "filtered_text": "a {{{REDACTED-section}}} b"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/dictionary-exact",
+      "text": "value Redwood here",
+      "policy": "policies/confidence-dictionary-exact.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 13,
+            "type": "custom-dictionary",
+            "text": "Redwood",
+            "confidence": 1.0
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-custom-dictionary}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7.",
+        "The word is the term."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/dictionary-fuzzy-medium",
+      "text": "value Redwod here",
+      "policy": "policies/confidence-dictionary-fuzzy-medium.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 12,
+            "type": "custom-dictionary",
+            "text": "Redwod",
+            "confidence": 0.7
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-custom-dictionary}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7.",
+        "The word is close to the term, within the edits medium allows."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "confidence/dictionary-fuzzy-low",
+      "text": "value Redwod here",
+      "policy": "policies/confidence-dictionary-fuzzy-low.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 12,
+            "type": "custom-dictionary",
+            "text": "Redwod",
+            "confidence": 0.5
+          }
+        ],
+        "filtered_text": "value {{{REDACTED-custom-dictionary}}} here"
+      },
+      "rationale": [
+        "A strategy's condition can test the confidence, so the same policy redacts differently when implementations assign different values. This is the value agreed for this pattern in philterd/phileas-conformance#7.",
+        "low allows more edits, so a match is weaker evidence."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

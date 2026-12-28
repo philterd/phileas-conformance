@@ -201,6 +201,12 @@
         },
         "text": {
           "type": "string"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The span's confidence, compared to two decimal places. Optional."
         }
       }
     }

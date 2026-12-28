@@ -25,7 +25,8 @@ call that implementation's API. It must:
 5. for each other case, deserialize the policy, call the filter service with the case
    text, sort the applied spans by `start` (then `end`), and compare them
    (`start`, `end`, `type`, `text`) against `expect.spans`, exhaustively and in
-   order. An implementation need not return spans in document order (Phileas
+   order, with `confidence` to two decimal places where the case states it. An
+   implementation need not return spans in document order (Phileas
    Java returns them in filter order), so the loader sorts; `expect.spans` is
    already sorted by `start`;
 6. compare `filtered_text` when the case declares it;
