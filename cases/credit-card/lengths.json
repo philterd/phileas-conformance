@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "policy": "policies/credit-card-redact.json",
+  "tags": [
+    "regex",
+    "credit-card"
+  ],
+  "cases": [
+    {
+      "id": "credit-card/visa-19-digit",
+      "text": "Paid with 4111111111111111110 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 29,
+            "type": "credit-card",
+            "text": "4111111111111111110"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "Card numbers run from 12 to 19 digits, depending on the network. This one has 19 and passes the Luhn check."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/unionpay-19-digit",
+      "text": "Paid with 6211111111111111116 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 29,
+            "type": "credit-card",
+            "text": "6211111111111111116"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "Card numbers run from 12 to 19 digits, depending on the network. This one has 19 and passes the Luhn check."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-20-digits",
+      "text": "Paid with 41111111111111111107 today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid with 41111111111111111107 today."
+      },
+      "rationale": [
+        "No network issues 20 digits. The run passes the Luhn check by chance and is not a card number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/visa-13-digit",
+      "text": "Card number 4111111111119 on file.",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 25,
+            "type": "credit-card",
+            "text": "4111111111119"
+          }
+        ],
+        "filtered_text": "Card number {{{REDACTED-credit-card}}} on file."
+      },
+      "rationale": [
+        "Older Visa numbers have 13 digits."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

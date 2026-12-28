@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "policy": "policies/itin-redact.json",
+  "tags": [
+    "regex",
+    "itin"
+  ],
+  "cases": [
+    {
+      "id": "itin/boxes-one-space",
+      "text": "Number 9 1 2 7 0 1 2 3 4 on the form.",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 24,
+            "type": "itin",
+            "text": "9 1 2 7 0 1 2 3 4"
+          }
+        ],
+        "filtered_text": "Number {{{REDACTED-itin}}} on the form."
+      },
+      "rationale": [
+        "A form with one box for each digit gives a space between the digits when its text is extracted, and a wider gap or a hyphen between the groups."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/boxes-two-space-gaps",
+      "text": "Number 9 1 2  7 0  1 2 3 4 on the form.",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 26,
+            "type": "itin",
+            "text": "9 1 2  7 0  1 2 3 4"
+          }
+        ],
+        "filtered_text": "Number {{{REDACTED-itin}}} on the form."
+      },
+      "rationale": [
+        "A form with one box for each digit gives a space between the digits when its text is extracted, and a wider gap or a hyphen between the groups."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/boxes-three-space-gaps",
+      "text": "Number 9 1 2   7 0   1 2 3 4 on the form.",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 28,
+            "type": "itin",
+            "text": "9 1 2   7 0   1 2 3 4"
+          }
+        ],
+        "filtered_text": "Number {{{REDACTED-itin}}} on the form."
+      },
+      "rationale": [
+        "A form with one box for each digit gives a space between the digits when its text is extracted, and a wider gap or a hyphen between the groups."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/boxes-spaced-hyphen-gaps",
+      "text": "Number 9 1 2 - 7 0 - 1 2 3 4 on the form.",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 28,
+            "type": "itin",
+            "text": "9 1 2 - 7 0 - 1 2 3 4"
+          }
+        ],
+        "filtered_text": "Number {{{REDACTED-itin}}} on the form."
+      },
+      "rationale": [
+        "A form with one box for each digit gives a space between the digits when its text is extracted, and a wider gap or a hyphen between the groups."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/boxes-hyphen-gaps",
+      "text": "Number 9 1 2-7 0-1 2 3 4 on the form.",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 24,
+            "type": "itin",
+            "text": "9 1 2-7 0-1 2 3 4"
+          }
+        ],
+        "filtered_text": "Number {{{REDACTED-itin}}} on the form."
+      },
+      "rationale": [
+        "A form with one box for each digit gives a space between the digits when its text is extracted, and a wider gap or a hyphen between the groups."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

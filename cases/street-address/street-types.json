@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "policy": "policies/street-address-redact.json",
+  "tags": [
+    "regex",
+    "street-address"
+  ],
+  "cases": [
+    {
+      "id": "street-address/type-view",
+      "text": "lives at 123 Valley View now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 24,
+            "type": "street-address",
+            "text": "123 Valley View"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "USPS Publication 28 lists this as a street suffix, so a house number, a name, and this word are an address."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/type-park",
+      "text": "lives at 45 Oak Park now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 20,
+            "type": "street-address",
+            "text": "45 Oak Park"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "USPS Publication 28 lists this as a street suffix, so a house number, a name, and this word are an address."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/type-heights",
+      "text": "lives at 12 Pine Heights now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 24,
+            "type": "street-address",
+            "text": "12 Pine Heights"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "USPS Publication 28 lists this as a street suffix, so a house number, a name, and this word are an address."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/type-center",
+      "text": "lives at 700 Commerce Center now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 28,
+            "type": "street-address",
+            "text": "700 Commerce Center"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "USPS Publication 28 lists this as a street suffix, so a house number, a name, and this word are an address."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/type-hills",
+      "text": "lives at 88 Sunset Hills now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 24,
+            "type": "street-address",
+            "text": "88 Sunset Hills"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "USPS Publication 28 lists this as a street suffix, so a house number, a name, and this word are an address."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

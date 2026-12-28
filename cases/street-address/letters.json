@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "policy": "policies/street-address-redact.json",
+  "tags": [
+    "regex",
+    "street-address"
+  ],
+  "cases": [
+    {
+      "id": "street-address/accented-letter",
+      "text": "lives at 123 Peña Blvd now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 22,
+            "type": "street-address",
+            "text": "123 Peña Blvd"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "US street names have letters outside ASCII, and word processors change an apostrophe to a curly one. The street is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/curly-apostrophe",
+      "text": "lives at 12 O’Brien St now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 22,
+            "type": "street-address",
+            "text": "12 O’Brien St"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "US street names have letters outside ASCII, and word processors change an apostrophe to a curly one. The street is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/accented-hyphenated-name",
+      "text": "lives at 45 Rue Saint-Étienne Rd now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 32,
+            "type": "street-address",
+            "text": "45 Rue Saint-Étienne Rd"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "US street names have letters outside ASCII, and word processors change an apostrophe to a curly one. The street is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/ascii-apostrophe",
+      "text": "lives at 12 O'Brien St now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 22,
+            "type": "street-address",
+            "text": "12 O'Brien St"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "US street names have letters outside ASCII, and word processors change an apostrophe to a curly one. The street is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/modifier-apostrophe",
+      "text": "lives at 12 OʼBrien St now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 22,
+            "type": "street-address",
+            "text": "12 OʼBrien St"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "US street names have letters outside ASCII, and word processors change an apostrophe to a curly one. The street is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/accented-letter-and-curly-apostrophe",
+      "text": "lives at 9 D’Ávila Ave now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 22,
+            "type": "street-address",
+            "text": "9 D’Ávila Ave"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "US street names have letters outside ASCII, and word processors change an apostrophe to a curly one. The street is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/combining-accent",
+      "text": "lives at 123 Peña Blvd now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 23,
+            "type": "street-address",
+            "text": "123 Peña Blvd"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "US street names have letters outside ASCII, and word processors change an apostrophe to a curly one. The street is the same."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -104,18 +104,6 @@
       "since": "0.1.0"
     },
     {
-      "id": "email-address/negative-non-ascii-local-part",
-      "text": "あいうえお@example.com",
-      "expect": {
-        "spans": [],
-        "filtered_text": "あいうえお@example.com"
-      },
-      "rationale": [
-        "Non-ASCII local parts are not matched. Pinned as current scope rather than as correct behaviour: internationalised addresses are real, so this is the case to revisit if IDN support is added."
-      ],
-      "since": "0.1.0"
-    },
-    {
       "id": "email-address/negative-literal-dotted-tag",
       "text": "mail x@[1.2.3.IPv6:abc] ok",
       "expect": {

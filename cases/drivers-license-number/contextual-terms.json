@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "policy": "policies/drivers-license-number-redact.json",
+  "tags": [
+    "regex",
+    "drivers-license-number"
+  ],
+  "cases": [
+    {
+      "id": "drivers-license-number/term-cdl",
+      "text": "CDL 12345678 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 12,
+            "type": "drivers-license-number",
+            "text": "12345678"
+          }
+        ],
+        "filtered_text": "CDL {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "Forms, police reports, and motor vehicle records use this label for a license number: a commercial driver's license, an operator license number, or a learner's permit."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/term-cdl-no",
+      "text": "CDL no. 12345678 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 16,
+            "type": "drivers-license-number",
+            "text": "12345678"
+          }
+        ],
+        "filtered_text": "CDL no. {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "Forms, police reports, and motor vehicle records use this label for a license number: a commercial driver's license, an operator license number, or a learner's permit."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/term-oln",
+      "text": "OLN 12345678 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 12,
+            "type": "drivers-license-number",
+            "text": "12345678"
+          }
+        ],
+        "filtered_text": "OLN {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "Forms, police reports, and motor vehicle records use this label for a license number: a commercial driver's license, an operator license number, or a learner's permit."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/term-learners-permit",
+      "text": "learner's permit 12345678 on file",
+      "expect": {
+        "spans": [
+          {
+            "start": 17,
+            "end": 25,
+            "type": "drivers-license-number",
+            "text": "12345678"
+          }
+        ],
+        "filtered_text": "learner's permit {{{REDACTED-drivers-license-number}}} on file"
+      },
+      "rationale": [
+        "Forms, police reports, and motor vehicle records use this label for a license number: a commercial driver's license, an operator license number, or a learner's permit."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/negative-order-number",
+      "text": "order 12345678 shipped",
+      "expect": {
+        "spans": [],
+        "filtered_text": "order 12345678 shipped"
+      },
+      "rationale": [
+        "Eight digits with no contextual term are too common to be a license number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/negative-building-permit",
+      "text": "building permit 12345678 issued",
+      "expect": {
+        "spans": [],
+        "filtered_text": "building permit 12345678 issued"
+      },
+      "rationale": [
+        "'permit' alone is not a term for a license, because building, parking, and work permits have numbers too."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

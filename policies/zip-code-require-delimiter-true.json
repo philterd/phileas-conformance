@@ -1,0 +1,13 @@
+{
+  "name": "zip-code-require-delimiter-true",
+  "identifiers": {
+    "zipCode": {
+      "requireDelimiter": true,
+      "zipCodeFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

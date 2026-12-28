@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "policy": "policies/street-address-redact.json",
+  "tags": [
+    "regex",
+    "street-address"
+  ],
+  "cases": [
+    {
+      "id": "street-address/highway",
+      "text": "lives at 1200 Highway 101 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 25,
+            "type": "street-address",
+            "text": "1200 Highway 101"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/route",
+      "text": "lives at 50 Route 9 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "type": "street-address",
+            "text": "50 Route 9"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/state-route",
+      "text": "lives at 400 State Route 2 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 26,
+            "type": "street-address",
+            "text": "400 State Route 2"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/county-road",
+      "text": "lives at 123 County Road 45 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 27,
+            "type": "street-address",
+            "text": "123 County Road 45"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/rural-route-abbreviated",
+      "text": "lives at RR 2 Box 15 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 20,
+            "type": "street-address",
+            "text": "RR 2 Box 15"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/rural-route",
+      "text": "lives at Rural Route 2 Box 15 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 29,
+            "type": "street-address",
+            "text": "Rural Route 2 Box 15"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/po-box-number-sign",
+      "text": "lives at PO Box #123 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 20,
+            "type": "street-address",
+            "text": "PO Box #123"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/pob",
+      "text": "lives at POB 123 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 16,
+            "type": "street-address",
+            "text": "POB 123"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/private-mailbox",
+      "text": "lives at PMB 456 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 16,
+            "type": "street-address",
+            "text": "PMB 456"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/military-psc",
+      "text": "lives at PSC 1234, Box 5678 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 27,
+            "type": "street-address",
+            "text": "PSC 1234, Box 5678"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/highway-abbreviated-with-letter",
+      "text": "lives at 300 Hwy 12A now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 20,
+            "type": "street-address",
+            "text": "300 Hwy 12A"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/route-abbreviated",
+      "text": "lives at 75 Rte 66 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 18,
+            "type": "street-address",
+            "text": "75 Rte 66"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/county-road-abbreviated",
+      "text": "lives at 210 CR 7 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 17,
+            "type": "street-address",
+            "text": "210 CR 7"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/us-highway",
+      "text": "lives at 15 US 30 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 17,
+            "type": "street-address",
+            "text": "15 US 30"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/interstate",
+      "text": "lives at 800 Interstate 95 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 26,
+            "type": "street-address",
+            "text": "800 Interstate 95"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/highway-contract-abbreviated",
+      "text": "lives at HC 3 Box 40 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 20,
+            "type": "street-address",
+            "text": "HC 3 Box 40"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/highway-contract",
+      "text": "lives at Highway Contract 3 Box 40 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 34,
+            "type": "street-address",
+            "text": "Highway Contract 3 Box 40"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/military-cmr",
+      "text": "lives at CMR 450, Box 123 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 25,
+            "type": "street-address",
+            "text": "CMR 450, Box 123"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/military-unit",
+      "text": "lives at Unit 2050, Box 4190 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 28,
+            "type": "street-address",
+            "text": "Unit 2050, Box 4190"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "In this form a number comes after the kind of road, route, or box, and it is part of the address. Leaving it out would leave part of the address in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/negative-route-without-house-number",
+      "text": "Route 9 was closed",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Route 9 was closed"
+      },
+      "rationale": [
+        "With no house number, this names a road and not an address."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

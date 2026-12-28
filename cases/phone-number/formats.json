@@ -259,6 +259,25 @@
         "Parentheses around a whole phone number belong to the sentence, so they are not part of the span and stay in the text."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/local-seven-digit",
+      "text": "call 555-0143 about the order",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 13,
+            "type": "phone-number",
+            "text": "555-0143"
+          }
+        ],
+        "filtered_text": "call {{{REDACTED-phone-number}}} about the order"
+      },
+      "rationale": [
+        "A US number is often written without its area code."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

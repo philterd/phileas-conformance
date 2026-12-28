@@ -33,6 +33,75 @@
         "Separating the same two values with a space or comma gives the same two spans (see adjacency/separated)."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "adjacency/unseparated-separators-differ",
+      "text": "id 123-45-6789123456789 x",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 14,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 14,
+            "end": 23,
+            "type": "ssn",
+            "text": "123456789"
+          }
+        ],
+        "filtered_text": "id {{{REDACTED-ssn}}}{{{REDACTED-ssn}}} x"
+      },
+      "rationale": [
+        "When SSNs are written with nothing between them, each is a value and gets its own span, so replacements based on the value stay correct.",
+        "Each keeps its own separator."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "adjacency/unseparated-three",
+      "text": "id 123-45-6789234-56-7890345-67-8901 x",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 14,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 14,
+            "end": 25,
+            "type": "ssn",
+            "text": "234-56-7890"
+          },
+          {
+            "start": 25,
+            "end": 36,
+            "type": "ssn",
+            "text": "345-67-8901"
+          }
+        ],
+        "filtered_text": "id {{{REDACTED-ssn}}}{{{REDACTED-ssn}}}{{{REDACTED-ssn}}} x"
+      },
+      "rationale": [
+        "When SSNs are written with nothing between them, each is a value and gets its own span, so replacements based on the value stay correct."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "adjacency/negative-unseparated-twenty-digits",
+      "text": "id 12345678901234567890 x",
+      "expect": {
+        "spans": [],
+        "filtered_text": "id 12345678901234567890 x"
+      },
+      "rationale": [
+        "Twenty digits do not divide into SSNs, so the run is some other number."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

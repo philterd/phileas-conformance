@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "policy": "policies/credit-card-redact.json",
+  "tags": [
+    "regex",
+    "credit-card"
+  ],
+  "cases": [
+    {
+      "id": "credit-card/separator-non-breaking-space",
+      "text": "Paid with 4111 1111 1111 1111 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 29,
+            "type": "credit-card",
+            "text": "4111 1111 1111 1111"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "A card number is the same number whatever stands between its groups. Text from web pages, spreadsheets, word processors, and forms has separators other than a space or a hyphen."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-separator-non-breaking-space-luhn-fails",
+      "text": "Paid with 4111 1111 1111 1112 today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid with 4111 1111 1111 1112 today."
+      },
+      "rationale": [
+        "The check digit is wrong, so the digits are not a card number. A separator does not change that."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/separator-tab",
+      "text": "Paid with 4111\t1111\t1111\t1111 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 29,
+            "type": "credit-card",
+            "text": "4111\t1111\t1111\t1111"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "A card number is the same number whatever stands between its groups. Text from web pages, spreadsheets, word processors, and forms has separators other than a space or a hyphen."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-separator-tab-luhn-fails",
+      "text": "Paid with 4111\t1111\t1111\t1112 today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid with 4111\t1111\t1111\t1112 today."
+      },
+      "rationale": [
+        "The check digit is wrong, so the digits are not a card number. A separator does not change that."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/separator-en-dash",
+      "text": "Paid with 4111–1111–1111–1111 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 29,
+            "type": "credit-card",
+            "text": "4111–1111–1111–1111"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "A card number is the same number whatever stands between its groups. Text from web pages, spreadsheets, word processors, and forms has separators other than a space or a hyphen."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-separator-en-dash-luhn-fails",
+      "text": "Paid with 4111–1111–1111–1112 today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid with 4111–1111–1111–1112 today."
+      },
+      "rationale": [
+        "The check digit is wrong, so the digits are not a card number. A separator does not change that."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/separator-dot",
+      "text": "Paid with 4111.1111.1111.1111 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 29,
+            "type": "credit-card",
+            "text": "4111.1111.1111.1111"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "A card number is the same number whatever stands between its groups. Text from web pages, spreadsheets, word processors, and forms has separators other than a space or a hyphen."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-separator-dot-luhn-fails",
+      "text": "Paid with 4111.1111.1111.1112 today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid with 4111.1111.1111.1112 today."
+      },
+      "rationale": [
+        "The check digit is wrong, so the digits are not a card number. A separator does not change that."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/separator-slash",
+      "text": "Paid with 4111/1111/1111/1111 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 29,
+            "type": "credit-card",
+            "text": "4111/1111/1111/1111"
+          }
+        ],
+        "filtered_text": "Paid with {{{REDACTED-credit-card}}} today."
+      },
+      "rationale": [
+        "A card number is the same number whatever stands between its groups. Text from web pages, spreadsheets, word processors, and forms has separators other than a space or a hyphen."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-separator-slash-luhn-fails",
+      "text": "Paid with 4111/1111/1111/1112 today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid with 4111/1111/1111/1112 today."
+      },
+      "rationale": [
+        "The check digit is wrong, so the digits are not a card number. A separator does not change that."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-newline-between-groups",
+      "text": "Paid with 4111 1111\n1111 1111 today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Paid with 4111 1111\n1111 1111 today."
+      },
+      "rationale": [
+        "Numbers on two lines are separate numbers, such as two rows of a table, so a line break does not join them."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-ip-address",
+      "text": "Server at 192.168.100.200 today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Server at 192.168.100.200 today."
+      },
+      "rationale": [
+        "Dots between digits do not make an IP address a card number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-version-number",
+      "text": "Upgraded to version 10.4.2.1 today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Upgraded to version 10.4.2.1 today."
+      },
+      "rationale": [
+        "Dots between digits do not make a version a card number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/separator-two-spaces",
+      "text": "pay with 4111  1111  1111 1111 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 30,
+            "type": "credit-card",
+            "text": "4111  1111  1111 1111"
+          }
+        ],
+        "filtered_text": "pay with {{{REDACTED-credit-card}}} today"
+      },
+      "rationale": [
+        "Text extracted from a page can have more than one space, or a space on each side of a hyphen, between the groups."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/separator-spaced-hyphen",
+      "text": "pay with 4111 - 1111-1111 1111 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 30,
+            "type": "credit-card",
+            "text": "4111 - 1111-1111 1111"
+          }
+        ],
+        "filtered_text": "pay with {{{REDACTED-credit-card}}} today"
+      },
+      "rationale": [
+        "Text extracted from a page can have more than one space, or a space on each side of a hyphen, between the groups."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-separator-two-spaces-luhn-fails",
+      "text": "pay with 4111  1111  1111 1112 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "pay with 4111  1111  1111 1112 today"
+      },
+      "rationale": [
+        "The check digit is wrong, so the digits are not a card number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "credit-card/negative-separator-spaced-hyphen-luhn-fails",
+      "text": "pay with 4111 - 1111-1111 1112 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "pay with 4111 - 1111-1111 1112 today"
+      },
+      "rationale": [
+        "The check digit is wrong, so the digits are not a card number."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

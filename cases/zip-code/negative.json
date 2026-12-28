@@ -79,6 +79,30 @@
         "A comma that groups the thousands does not change that."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/negative-case-number",
+      "text": "Case 2026-00847 filed",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Case 2026-00847 filed"
+      },
+      "rationale": [
+        "The five digits are part of a case number, joined to it by a hyphen."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/negative-reference-code",
+      "text": "Ref FR-48213 ok",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Ref FR-48213 ok"
+      },
+      "rationale": [
+        "The five digits are part of a reference code, joined to its letters by a hyphen."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

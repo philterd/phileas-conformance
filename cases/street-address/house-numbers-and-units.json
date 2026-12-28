@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "policy": "policies/street-address-redact.json",
+  "tags": [
+    "regex",
+    "street-address"
+  ],
+  "cases": [
+    {
+      "id": "street-address/fractional-house-number",
+      "text": "lives at 123 1/2 Main St now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 24,
+            "type": "street-address",
+            "text": "123 1/2 Main St"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "Older US cities have house numbers with a fraction. Reading only the digits after the slash would leave most of the number in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/unit-ordinal-floor",
+      "text": "lives at 123 Main St 3rd Floor now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 30,
+            "type": "street-address",
+            "text": "123 Main St 3rd Floor"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "USPS Publication 28 lists this unit as part of an address, and it narrows the address to one household."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/unit-lot",
+      "text": "lives at 123 Main St, Lot 12 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 28,
+            "type": "street-address",
+            "text": "123 Main St, Lot 12"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "USPS Publication 28 lists this unit as part of an address, and it narrows the address to one household."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/unit-space",
+      "text": "lives at 123 Main St Space 7 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 28,
+            "type": "street-address",
+            "text": "123 Main St Space 7"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "USPS Publication 28 lists this unit as part of an address, and it narrows the address to one household."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/unit-space-abbreviated",
+      "text": "lives at 123 Main St Spc 7 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 26,
+            "type": "street-address",
+            "text": "123 Main St Spc 7"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "USPS Publication 28 lists this unit as part of an address, and it narrows the address to one household."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/unit-trailer",
+      "text": "lives at 123 Main St Trailer 4 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 30,
+            "type": "street-address",
+            "text": "123 Main St Trailer 4"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "USPS Publication 28 lists this unit as part of an address, and it narrows the address to one household."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/unit-trailer-abbreviated",
+      "text": "lives at 123 Main St Trlr 4 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 27,
+            "type": "street-address",
+            "text": "123 Main St Trlr 4"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "USPS Publication 28 lists this unit as part of an address, and it narrows the address to one household."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/unit-penthouse",
+      "text": "lives at 123 Main St Penthouse 2 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 32,
+            "type": "street-address",
+            "text": "123 Main St Penthouse 2"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "USPS Publication 28 lists this unit as part of an address, and it narrows the address to one household."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/unit-penthouse-abbreviated",
+      "text": "lives at 123 Main St PH 2 now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 25,
+            "type": "street-address",
+            "text": "123 Main St PH 2"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "USPS Publication 28 lists this unit as part of an address, and it narrows the address to one household."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/grid-house-number",
+      "text": "lives at W123N4567 Main St now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 26,
+            "type": "street-address",
+            "text": "W123N4567 Main St"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "Parts of Wisconsin and Illinois have house numbers with letters, from a county grid. The span includes all of it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "street-address/grid-house-number-short",
+      "text": "lives at N1234 Main St now",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 22,
+            "type": "street-address",
+            "text": "N1234 Main St"
+          }
+        ],
+        "filtered_text": "lives at {{{REDACTED-street-address}}} now"
+      },
+      "rationale": [
+        "Parts of Wisconsin and Illinois have house numbers with letters, from a county grid. The span includes all of it."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

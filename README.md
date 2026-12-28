@@ -65,7 +65,7 @@ collection of synthetic PII created to test PII redaction systems.
 | `mbi` | Medicare Beneficiary Identifiers, grouped or not |
 | `medical-record-number` | Medical record numbers after a cue word |
 | `npi` | US National Provider Identifiers, check digit validated |
-| `passport-number` | US passport numbers, with a cue word where the shape also fits order and reference codes |
+| `passport-number` | US passport numbers, with a cue word where the shape also fits order and reference codes, and other countries' passport numbers after a cue word |
 | `phone-number` | US phone numbers, with or without punctuation and extensions |
 | `phone-number-extension` | Extensions written on their own |
 | `section` | Everything between a start and end marker given in the policy |

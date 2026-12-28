@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "policy": "policies/ssn-redact.json",
+  "tags": [
+    "regex",
+    "ssn"
+  ],
+  "cases": [
+    {
+      "id": "ssn/boxes-one-space",
+      "text": "Number 5 1 2 4 8 7 3 2 9 on the form.",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 24,
+            "type": "ssn",
+            "text": "5 1 2 4 8 7 3 2 9"
+          }
+        ],
+        "filtered_text": "Number {{{REDACTED-ssn}}} on the form."
+      },
+      "rationale": [
+        "A form with one box for each digit gives a space between the digits when its text is extracted, and a wider gap or a hyphen between the groups."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/boxes-two-space-gaps",
+      "text": "Number 5 1 2  4 8  7 3 2 9 on the form.",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 26,
+            "type": "ssn",
+            "text": "5 1 2  4 8  7 3 2 9"
+          }
+        ],
+        "filtered_text": "Number {{{REDACTED-ssn}}} on the form."
+      },
+      "rationale": [
+        "A form with one box for each digit gives a space between the digits when its text is extracted, and a wider gap or a hyphen between the groups."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/boxes-three-space-gaps",
+      "text": "Number 5 1 2   4 8   7 3 2 9 on the form.",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 28,
+            "type": "ssn",
+            "text": "5 1 2   4 8   7 3 2 9"
+          }
+        ],
+        "filtered_text": "Number {{{REDACTED-ssn}}} on the form."
+      },
+      "rationale": [
+        "A form with one box for each digit gives a space between the digits when its text is extracted, and a wider gap or a hyphen between the groups."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/boxes-spaced-hyphen-gaps",
+      "text": "Number 5 1 2 - 4 8 - 7 3 2 9 on the form.",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 28,
+            "type": "ssn",
+            "text": "5 1 2 - 4 8 - 7 3 2 9"
+          }
+        ],
+        "filtered_text": "Number {{{REDACTED-ssn}}} on the form."
+      },
+      "rationale": [
+        "A form with one box for each digit gives a space between the digits when its text is extracted, and a wider gap or a hyphen between the groups."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/boxes-hyphen-gaps",
+      "text": "Number 5 1 2-4 8-7 3 2 9 on the form.",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 24,
+            "type": "ssn",
+            "text": "5 1 2-4 8-7 3 2 9"
+          }
+        ],
+        "filtered_text": "Number {{{REDACTED-ssn}}} on the form."
+      },
+      "rationale": [
+        "A form with one box for each digit gives a space between the digits when its text is extracted, and a wider gap or a hyphen between the groups."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-boxes-gap-kinds-differ",
+      "text": "Number 5 1 2  4 8 - 7 3 2 9 on the form.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Number 5 1 2  4 8 - 7 3 2 9 on the form."
+      },
+      "rationale": [
+        "Both gaps on a form are printed alike, so two different gaps are not one number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-boxes-area-000",
+      "text": "Number 0 0 0  4 8  7 3 2 9 on the form.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Number 0 0 0  4 8  7 3 2 9 on the form."
+      },
+      "rationale": [
+        "The area number 000 is never issued."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-boxes-group-00",
+      "text": "Number 5 1 2  0 0  7 3 2 9 on the form.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Number 5 1 2  0 0  7 3 2 9 on the form."
+      },
+      "rationale": [
+        "The group number 00 is never issued."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-boxes-serial-0000",
+      "text": "Number 5 1 2  4 8  0 0 0 0 on the form.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Number 5 1 2  4 8  0 0 0 0 on the form."
+      },
+      "rationale": [
+        "The serial number 0000 is never issued."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-boxes-ten-digits",
+      "text": "Number 5 1 2  4 8  7 3 2 9 1 on the form.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Number 5 1 2  4 8  7 3 2 9 1 on the form."
+      },
+      "rationale": [
+        "Ten digits are not an SSN."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ssn/negative-boxes-touching-letter",
+      "text": "Number x5 1 2  4 8  7 3 2 9 on the form.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Number x5 1 2  4 8  7 3 2 9 on the form."
+      },
+      "rationale": [
+        "The first digit is part of a longer token, so the nine digits are not a value of their own."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}
