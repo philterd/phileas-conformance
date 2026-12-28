@@ -1,0 +1,18 @@
+{
+  "identifiers": {
+    "streetAddress": {
+      "classCues": {
+        "commercial": {
+          "cueWords": [
+            "LLC"
+          ]
+        }
+      },
+      "streetAddressFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

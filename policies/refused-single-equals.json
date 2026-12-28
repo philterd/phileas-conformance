@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT",
+          "condition": "confidence = 0.9"
+        }
+      ]
+    }
+  }
+}

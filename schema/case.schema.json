@@ -76,9 +76,6 @@
         },
         "expect": {
           "type": "object",
-          "required": [
-            "spans"
-          ],
           "additionalProperties": false,
           "properties": {
             "spans": {
@@ -106,8 +103,30 @@
                   "distinct-values-differ"
                 ]
               }
+            },
+            "refused": {
+              "const": true,
+              "description": "The implementation refuses the policy with an error, when it loads it or when it filters. Used alone, without spans."
             }
-          }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "spans"
+              ],
+              "not": {
+                "required": [
+                  "refused"
+                ]
+              }
+            },
+            {
+              "required": [
+                "refused"
+              ],
+              "maxProperties": 1
+            }
+          ]
         }
       }
     },

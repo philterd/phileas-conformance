@@ -86,7 +86,8 @@ A file groups cases that share a policy.
 | `id` | yes | Globally unique and permanently stable. Baselines reference it. Never renumber or rename, retire instead. |
 | `text` | yes | The input document. |
 | `policy` | file or case | Path to a policy JSON, relative to the corpus root. |
-| `expect.spans` | yes | Exhaustive, sorted by `start`. |
+| `expect.spans` | yes, unless `refused` | Exhaustive, sorted by `start`. |
+| `expect.refused` | no | `true` when the policy must be refused. Used alone (see below). |
 | `expect.filtered_text` | no | Only for deterministic strategies (see below). |
 | `rationale` | yes | Why this is correct behavior, not what one implementation happens to do. |
 | `since` | yes | Corpus version that introduced the case. |
@@ -117,6 +118,16 @@ There is no `ignored` field. A span suppressed by the policy's `ignored` or
 `ignoredPatterns` is dropped rather than applied, so it never reaches the applied
 span list the corpus binds to. Cases covering ignore rules assert an empty span
 list plus an unchanged `filtered_text`, which is the observable contract.
+
+### Refused policies
+
+A policy that cannot be applied as written must be refused, not applied in part:
+a condition that is ignored, or read as always true, redacts the wrong values
+without a sign. A case for one has `"expect": { "refused": true }` and nothing
+else. It passes when the implementation raises an error, either when it loads the
+policy or when it filters `text`, because implementations check policies at
+different points. It fails when the filter returns a result. The error's type and
+message are not compared.
 
 ### Patterns that need a contextual term or cue word
 

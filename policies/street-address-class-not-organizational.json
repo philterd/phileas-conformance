@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "streetAddress": {
+      "streetAddressFilterStrategies": [
+        {
+          "strategy": "REDACT",
+          "condition": "token is not \"organizational\""
+        }
+      ]
+    }
+  }
+}

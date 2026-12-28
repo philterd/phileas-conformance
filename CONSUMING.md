@@ -20,16 +20,18 @@ call that implementation's API. It must:
    implementation's own baseline;
 3. walk `<root>/cases/**/*.json`, resolving each case's `policy` relative to
    `<root>`;
-4. for each case, deserialize the policy, call the filter service with the case
+4. for a case with `expect.refused`, check that loading the policy or filtering
+   the text raises an error, and skip the steps below;
+5. for each other case, deserialize the policy, call the filter service with the case
    text, sort the applied spans by `start` (then `end`), and compare them
    (`start`, `end`, `type`, `text`) against `expect.spans`, exhaustively and in
    order. An implementation need not return spans in document order (Phileas
    Java returns them in filter order), so the loader sorts; `expect.spans` is
    already sorted by `start`;
-5. compare `filtered_text` when the case declares it;
-6. check `expect.properties` when the case declares them, for strategies whose
+6. compare `filtered_text` when the case declares it;
+7. check `expect.properties` when the case declares them, for strategies whose
    exact output is not reproducible (see SCHEMA.md);
-7. apply the baseline rules below.
+8. apply the baseline rules below.
 
 **A baseline file** listing the cases it does not yet pass.
 

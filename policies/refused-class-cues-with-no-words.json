@@ -1,0 +1,18 @@
+{
+  "identifiers": {
+    "streetAddress": {
+      "classCues": {
+        "organizational": {
+          "cueWords": [
+            "--"
+          ]
+        }
+      },
+      "streetAddressFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}
