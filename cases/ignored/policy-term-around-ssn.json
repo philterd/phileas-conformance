@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "policy": "policies/policy-ignored-term-around-ssn.json",
+  "tags": [
+    "ignored",
+    "policy"
+  ],
+  "cases": [
+    {
+      "id": "ignored/policy-term-around-ssn",
+      "text": "Account ACCT 123-45-6789 is closed.",
+      "expect": {
+        "spans": [
+          {
+            "start": 13,
+            "end": 24,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "Account ACCT {{{REDACTED-ssn}}} is closed."
+      },
+      "rationale": [
+        "A value on the policy's lists changes no text, so it does not hide a value another filter finds inside it. The inner value is still sensitive."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ignored/policy-term-other-value",
+      "text": "Account ACCT 219-09-9998 is closed.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 24,
+            "type": "id",
+            "text": "ACCT 219-09-9998"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-id}}} is closed."
+      },
+      "rationale": [
+        "This value is not on the list, so it is redacted whole, and the SSN inside it goes with it."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

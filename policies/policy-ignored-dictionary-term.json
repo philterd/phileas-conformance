@@ -1,0 +1,27 @@
+{
+  "name": "policy-ignored-dictionary-term",
+  "ignored": [
+    {
+      "name": "places",
+      "terms": [
+        "New York City"
+      ]
+    }
+  ],
+  "identifiers": {
+    "dictionaries": [
+      {
+        "classification": "place",
+        "terms": [
+          "New York",
+          "New York City"
+        ],
+        "customFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "policy-ignored-url-pattern",
+  "ignoredPatterns": [
+    {
+      "name": "intranet",
+      "pattern": "https://intranet\\.example\\.com/.*"
+    }
+  ],
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    },
+    "url": {
+      "urlFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

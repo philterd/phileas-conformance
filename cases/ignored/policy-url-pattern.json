@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "policy": "policies/policy-ignored-url-pattern.json",
+  "tags": [
+    "ignored",
+    "policy",
+    "url"
+  ],
+  "cases": [
+    {
+      "id": "ignored/policy-pattern-url-around-ssn",
+      "text": "See https://intranet.example.com/?ssn=123-45-6789 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 38,
+            "end": 49,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "See https://intranet.example.com/?ssn={{{REDACTED-ssn}}} today"
+      },
+      "rationale": [
+        "A value on the policy's lists changes no text, so it does not hide a value another filter finds inside it. The inner value is still sensitive."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ignored/policy-pattern-url-alone",
+      "text": "See https://intranet.example.com/help today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "See https://intranet.example.com/help today"
+      },
+      "rationale": [
+        "The URL matches the policy's pattern and holds nothing else sensitive, so the text is unchanged."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ignored/policy-pattern-other-url",
+      "text": "See https://www.example.com/?ssn=123-45-6789 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 44,
+            "type": "url",
+            "text": "https://www.example.com/?ssn=123-45-6789"
+          }
+        ],
+        "filtered_text": "See {{{REDACTED-url}}} today"
+      },
+      "rationale": [
+        "This URL does not match the pattern, so it is redacted whole, and the SSN inside it goes with it."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}
