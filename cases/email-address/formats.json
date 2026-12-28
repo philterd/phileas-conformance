@@ -366,6 +366,66 @@
         "A trailing parenthesised comment must not be absorbed into the span."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "email-address/ipv6-literal",
+      "text": "mail x@[IPv6:2001:db8::1] ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 25,
+            "type": "email-address",
+            "text": "x@[IPv6:2001:db8::1]"
+          }
+        ],
+        "filtered_text": "mail {{{REDACTED-email-address}}} ok"
+      },
+      "rationale": [
+        "RFC 5321 allows an address literal in brackets in place of a domain. A general literal is a tag of letters, digits, and hyphens, a colon, and content.",
+        "An IPv6 literal is one with the tag 'IPv6'."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/ipv6-literal-loopback",
+      "text": "mail x@[IPv6:::1] ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 17,
+            "type": "email-address",
+            "text": "x@[IPv6:::1]"
+          }
+        ],
+        "filtered_text": "mail {{{REDACTED-email-address}}} ok"
+      },
+      "rationale": [
+        "RFC 5321 allows an address literal in brackets in place of a domain. A general literal is a tag of letters, digits, and hyphens, a colon, and content.",
+        "An IPv6 literal is one with the tag 'IPv6'.",
+        "The shortest forms of an IPv6 address count too."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/general-literal",
+      "text": "mail x@[tag:content] ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 20,
+            "type": "email-address",
+            "text": "x@[tag:content]"
+          }
+        ],
+        "filtered_text": "mail {{{REDACTED-email-address}}} ok"
+      },
+      "rationale": [
+        "RFC 5321 allows an address literal in brackets in place of a domain. A general literal is a tag of letters, digits, and hyphens, a colon, and content."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

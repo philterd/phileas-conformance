@@ -144,6 +144,32 @@
         "An unknown top-level domain is rejected whatever its case."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "email-address/relaxed-ignores-ipv6-literal",
+      "text": "mail x@[IPv6:2001:db8::1] ok",
+      "policy": "policies/email-address-strict-false.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mail x@[IPv6:2001:db8::1] ok"
+      },
+      "rationale": [
+        "With onlyStrictMatches off, the relaxed pattern expects a domain name and has no address literal."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/valid-tlds-rejects-ipv6-literal",
+      "text": "mail x@[IPv6:::1] ok",
+      "policy": "policies/email-address-valid-tlds-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mail x@[IPv6:::1] ok"
+      },
+      "rationale": [
+        "A literal has no top-level domain, so onlyValidTLDs rejects it."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

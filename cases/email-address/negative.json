@@ -114,6 +114,42 @@
         "Non-ASCII local parts are not matched. Pinned as current scope rather than as correct behaviour: internationalised addresses are real, so this is the case to revisit if IDN support is added."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "email-address/negative-literal-dotted-tag",
+      "text": "mail x@[1.2.3.IPv6:abc] ok",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mail x@[1.2.3.IPv6:abc] ok"
+      },
+      "rationale": [
+        "The tag of a general literal has no dots, so this is not an address."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/negative-literal-backslash",
+      "text": "mail x@[tag:a\\b] ok",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mail x@[tag:a\\b] ok"
+      },
+      "rationale": [
+        "The content of a literal leaves out the space, '[', '\\', and ']' (RFC 5321, dcontent), so this is not an address."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/negative-literal-no-tag",
+      "text": "mail x@[::1] ok",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mail x@[::1] ok"
+      },
+      "rationale": [
+        "An IPv6 address in a literal needs the tag 'IPv6' before it, so this is not an address."
+      ],
+      "since": "0.2.0"
     }
   ]
 }
