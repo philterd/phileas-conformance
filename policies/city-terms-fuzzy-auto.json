@@ -1,0 +1,17 @@
+{
+  "name": "city-terms-fuzzy-auto",
+  "identifiers": {
+    "city": {
+      "terms": [
+        "Pease"
+      ],
+      "fuzzy": true,
+      "sensitivity": "auto",
+      "cityFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

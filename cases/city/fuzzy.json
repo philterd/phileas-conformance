@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "policy": "policies/city-terms-fuzzy-auto.json",
+  "tags": [
+    "dictionary",
+    "city",
+    "fuzzy"
+  ],
+  "cases": [
+    {
+      "id": "city/fuzzy-term-common-word",
+      "text": "Please call.",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 6,
+            "type": "city",
+            "text": "Please"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-city}}} call."
+      },
+      "rationale": [
+        "The policy chose the term and asked for near matches of it, so a word one edit away is reported even when it is a common word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "city/fuzzy-term-misspelled",
+      "text": "He lives in Peasse.",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 18,
+            "type": "city",
+            "text": "Peasse"
+          }
+        ],
+        "filtered_text": "He lives in {{{REDACTED-city}}}."
+      },
+      "rationale": [
+        "One extra letter is a misspelling of the term."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "city/negative-fuzzy-auto-lowercase",
+      "text": "We ask that you please call.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "We ask that you please call."
+      },
+      "rationale": [
+        "With sensitivity auto, a fuzzy match must begin with a capital letter, since a place name does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "city/negative-fuzzy-auto-not-close",
+      "text": "Leave a message.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Leave a message."
+      },
+      "rationale": [
+        "The word is too many edits from the term."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}
