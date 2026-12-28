@@ -91,6 +91,59 @@
         "onlyValidTLDs is false: the same address as email-address/valid-tlds-rejects-unknown-tld is detected whatever its top-level domain."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "email-address/valid-tlds-keeps-uppercase-domain",
+      "text": "mail PAT@EXAMPLE.COM ok",
+      "policy": "policies/email-address-valid-tlds-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 20,
+            "type": "email-address",
+            "text": "PAT@EXAMPLE.COM"
+          }
+        ],
+        "filtered_text": "mail {{{REDACTED-email-address}}} ok"
+      },
+      "rationale": [
+        "Domain names are not case-sensitive, so an address has a valid top-level domain when its lowercase form does. The span keeps the address as written."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/valid-tlds-keeps-mixed-case-domain",
+      "text": "mail pat@Example.Com ok",
+      "policy": "policies/email-address-valid-tlds-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 20,
+            "type": "email-address",
+            "text": "pat@Example.Com"
+          }
+        ],
+        "filtered_text": "mail {{{REDACTED-email-address}}} ok"
+      },
+      "rationale": [
+        "Domain names are not case-sensitive, so an address has a valid top-level domain when its lowercase form does. The span keeps the address as written."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/valid-tlds-rejects-unknown-uppercase-tld",
+      "text": "mail PAT@EXAMPLE.ZZZQ ok",
+      "policy": "policies/email-address-valid-tlds-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mail PAT@EXAMPLE.ZZZQ ok"
+      },
+      "rationale": [
+        "An unknown top-level domain is rejected whatever its case."
+      ],
+      "since": "0.2.0"
     }
   ]
 }
