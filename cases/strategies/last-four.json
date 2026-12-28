@@ -20,7 +20,7 @@
         "filtered_text": "the ssn is 6789."
       },
       "rationale": [
-        "LAST_4 keeps only the final four characters, the common requirement for account reconciliation.",
+        "LAST_4 keeps only the last four letters or digits, the common requirement for account reconciliation.",
         "The replacement is shorter than the original, so this also pins that surrounding text is reassembled correctly."
       ],
       "since": "0.1.0"
