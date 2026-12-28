@@ -157,6 +157,66 @@
         "Two cue-word values in one sentence, each after its own cue word."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/identifier-nearer-cue-control",
+      "text": "Order Control 123456",
+      "policy": "policies/identifier-cue-words-two.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 20,
+            "type": "id",
+            "text": "123456"
+          }
+        ],
+        "filtered_text": "Order Control {{{REDACTED-control}}}"
+      },
+      "rationale": [
+        "When two identifiers find the same value, the nearer cue word says which one it is. The filtered text shows which was kept."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/identifier-nearer-cue-order",
+      "text": "Control Order 123456",
+      "policy": "policies/identifier-cue-words-two.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 20,
+            "type": "id",
+            "text": "123456"
+          }
+        ],
+        "filtered_text": "Control Order {{{REDACTED-order}}}"
+      },
+      "rationale": [
+        "When two identifiers find the same value, the nearer cue word says which one it is. The filtered text shows which was kept."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/identifier-does-not-yield-to-ssn",
+      "text": "Control number 512-48-7329",
+      "policy": "policies/identifier-cue-words-ssn.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 26,
+            "type": "id",
+            "text": "512-48-7329"
+          }
+        ],
+        "filtered_text": "Control number {{{REDACTED-id}}}"
+      },
+      "rationale": [
+        "A medical record number found by a cue word gives way to an SSN that covers it, whatever its priority. A custom identifier does not, so its higher priority decides."
+      ],
+      "since": "0.2.0"
     }
   ]
 }

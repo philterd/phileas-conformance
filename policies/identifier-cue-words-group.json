@@ -1,0 +1,21 @@
+{
+  "name": "identifier-cue-words-group",
+  "identifiers": {
+    "identifiers": [
+      {
+        "classification": "control",
+        "pattern": "Ref ([0-9]{6})",
+        "cueWords": [
+          "Control number"
+        ],
+        "windowSize": 5,
+        "groupNumber": 1,
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ]
+      }
+    ]
+  }
+}
