@@ -77,6 +77,75 @@
         "Pinned as current behaviour rather than as obviously correct: the edit-distance threshold and which edits count are exactly what drifts between implementations, so the corpus has to state it explicitly."
       ],
       "since": "0.1.0"
+    },
+    {
+      "id": "custom-dictionary/fuzzy-before-comma",
+      "text": "Redwod, then lunch",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 6,
+            "type": "custom-dictionary",
+            "text": "Redwod"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-custom-dictionary}}}, then lunch"
+      },
+      "rationale": [
+        "Punctuation beside a word belongs to the sentence, not to the word, so it is not an edit and is not replaced."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "custom-dictionary/fuzzy-before-period",
+      "text": "the project is Redwod.",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 21,
+            "type": "custom-dictionary",
+            "text": "Redwod"
+          }
+        ],
+        "filtered_text": "the project is {{{REDACTED-custom-dictionary}}}."
+      },
+      "rationale": [
+        "Punctuation beside a word belongs to the sentence, not to the word, so it is not an edit and is not replaced."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "custom-dictionary/fuzzy-in-parentheses",
+      "text": "the project (Redwod) ships",
+      "expect": {
+        "spans": [
+          {
+            "start": 13,
+            "end": 19,
+            "type": "custom-dictionary",
+            "text": "Redwod"
+          }
+        ],
+        "filtered_text": "the project ({{{REDACTED-custom-dictionary}}}) ships"
+      },
+      "rationale": [
+        "Punctuation beside a word belongs to the sentence, not to the word, so it is not an edit and is not replaced."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "custom-dictionary/negative-fuzzy-two-edits-before-comma",
+      "text": "Rdwod, then lunch",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Rdwod, then lunch"
+      },
+      "rationale": [
+        "Leaving out the punctuation does not allow more edits: 'Rdwod' is two edits from 'Redwood', and medium allows one."
+      ],
+      "since": "0.2.0"
     }
   ]
 }
