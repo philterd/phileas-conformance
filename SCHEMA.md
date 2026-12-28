@@ -117,7 +117,8 @@ implementations (`character_start`, `character_end`, `filter_type`, `text`,
 over-detection, and a "contains" assertion would never catch it.
 
 A span may also state a `confidence`. It is optional: the cases in
-`cases/confidence/` have it, one or more for each filter, and the rest leave it
+`cases/confidence/` have it, one or more for each filter except `ein`, whose value
+is not settled (see [CONFIDENCE.md](CONFIDENCE.md)), and the rest leave it
 out so that a change to one pattern's confidence fails one case rather than many.
 Compare it to two decimal places (a difference under 0.005 is equal), because
 implementations add and subtract confidences in floating point. A contextual term

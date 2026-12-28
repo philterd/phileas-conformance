@@ -1,0 +1,14 @@
+{
+  "identifiers": {
+    "city": {
+      "terms": [
+        "Marrowick"
+      ],
+      "cityFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}
