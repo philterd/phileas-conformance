@@ -1,5 +1,4 @@
 {
-  "name": "ssn-random-replace-from-list",
   "identifiers": {
     "ssn": {
       "ssnFilterStrategies": [

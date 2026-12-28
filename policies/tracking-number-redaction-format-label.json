@@ -1,5 +1,4 @@
 {
-  "name": "tracking-number-redaction-format-label",
   "identifiers": {
     "trackingNumber": {
       "trackingNumberFilterStrategies": [

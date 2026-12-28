@@ -1,5 +1,4 @@
 {
-  "name": "ssn-mask",
   "identifiers": {
     "ssn": {
       "ssnFilterStrategies": [

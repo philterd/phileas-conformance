@@ -1,5 +1,4 @@
 {
-  "name": "vin-redact",
   "identifiers": {
     "vin": {
       "vinFilterStrategies": [

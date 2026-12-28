@@ -1,5 +1,4 @@
 {
-  "name": "tracking-number-without-ups",
   "identifiers": {
     "trackingNumber": {
       "trackingNumberFilterStrategies": [

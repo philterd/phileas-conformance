@@ -1,5 +1,4 @@
 {
-  "name": "cue-words-only-policy",
   "identifiers": {
     "medicalRecordNumber": {
       "medicalRecordNumberFilterStrategies": [

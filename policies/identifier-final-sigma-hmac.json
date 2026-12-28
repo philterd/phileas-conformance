@@ -1,5 +1,4 @@
 {
-  "name": "identifier-final-sigma-hmac",
   "hmac": {
     "key": "test-key"
   },

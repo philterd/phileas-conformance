@@ -1,5 +1,4 @@
 {
-  "name": "ssn-truncate-leave-2",
   "identifiers": {
     "ssn": {
       "ssnFilterStrategies": [

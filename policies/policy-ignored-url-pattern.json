@@ -1,5 +1,4 @@
 {
-  "name": "policy-ignored-url-pattern",
   "ignoredPatterns": [
     {
       "name": "intranet",

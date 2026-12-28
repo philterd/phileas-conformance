@@ -1,5 +1,4 @@
 {
-  "name": "phone-number-leniency-exact-grouping",
   "identifiers": {
     "phoneNumber": {
       "phoneNumberFilterStrategies": [

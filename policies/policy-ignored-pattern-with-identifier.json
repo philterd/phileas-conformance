@@ -1,5 +1,4 @@
 {
-  "name": "policy-ignored-pattern-with-identifier",
   "ignoredPatterns": [
     {
       "name": "test-ssn",

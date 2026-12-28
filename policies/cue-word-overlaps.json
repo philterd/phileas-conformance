@@ -1,5 +1,4 @@
 {
-  "name": "cue-word-overlaps",
   "identifiers": {
     "medicalRecordNumber": {
       "medicalRecordNumberFilterStrategies": [

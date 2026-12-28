@@ -1,5 +1,4 @@
 {
-  "name": "iban-code-only-valid-true",
   "identifiers": {
     "ibanCode": {
       "ibanCodeFilterStrategies": [

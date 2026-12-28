@@ -1,5 +1,4 @@
 {
-  "name": "medical-record-number-window-2",
   "identifiers": {
     "medicalRecordNumber": {
       "medicalRecordNumberFilterStrategies": [

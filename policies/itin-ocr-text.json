@@ -1,5 +1,4 @@
 {
-  "name": "itin-ocr-text",
   "config": {
     "ocr": {
       "textSource": "ocr"

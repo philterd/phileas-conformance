@@ -1,5 +1,4 @@
 {
-  "name": "last-four-short-values",
   "identifiers": {
     "age": {
       "ageFilterStrategies": [

@@ -1,5 +1,4 @@
 {
-  "name": "npi-redact",
   "identifiers": {
     "npi": {
       "npiFilterStrategies": [

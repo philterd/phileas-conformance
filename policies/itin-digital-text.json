@@ -1,5 +1,4 @@
 {
-  "name": "itin-digital-text",
   "config": {
     "ocr": {
       "textSource": "digital"

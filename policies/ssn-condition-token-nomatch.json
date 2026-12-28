@@ -1,5 +1,4 @@
 {
-  "name": "ssn-condition-token-nomatch",
   "identifiers": {
     "ssn": {
       "ssnFilterStrategies": [

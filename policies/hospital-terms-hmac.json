@@ -1,5 +1,4 @@
 {
-  "name": "hospital-terms-hmac",
   "hmac": {
     "key": "test-key"
   },

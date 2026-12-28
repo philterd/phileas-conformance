@@ -1,5 +1,4 @@
 {
-  "name": "first-name-terms-hmac",
   "hmac": {
     "key": "test-key"
   },

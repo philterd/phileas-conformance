@@ -1,5 +1,4 @@
 {
-  "name": "npi-phone-redact",
   "identifiers": {
     "npi": {
       "npiFilterStrategies": [

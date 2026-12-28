@@ -1,5 +1,4 @@
 {
-  "name": "itin-valid-ranges",
   "identifiers": {
     "itin": {
       "onlyValidRanges": true,

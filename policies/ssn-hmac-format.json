@@ -1,5 +1,4 @@
 {
-  "name": "ssn-hmac-format",
   "hmac": {
     "key": "test-key"
   },

@@ -1,5 +1,4 @@
 {
-  "name": "policy-ignored-dictionary-term",
   "ignored": [
     {
       "name": "places",

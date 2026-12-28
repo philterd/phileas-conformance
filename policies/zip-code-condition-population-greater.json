@@ -1,5 +1,4 @@
 {
-  "name": "zip-code-condition-population-greater",
   "identifiers": {
     "zipCode": {
       "zipCodeFilterStrategies": [

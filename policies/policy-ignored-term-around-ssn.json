@@ -1,5 +1,4 @@
 {
-  "name": "policy-ignored-term-around-ssn",
   "ignored": [
     {
       "name": "accounts",

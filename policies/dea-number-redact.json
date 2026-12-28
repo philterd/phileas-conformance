@@ -1,5 +1,4 @@
 {
-  "name": "dea-number-redact",
   "identifiers": {
     "deaNumber": {
       "deaNumberFilterStrategies": [

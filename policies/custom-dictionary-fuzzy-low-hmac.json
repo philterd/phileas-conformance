@@ -1,5 +1,4 @@
 {
-  "name": "custom-dictionary-fuzzy-low-hmac",
   "hmac": {
     "key": "test-key"
   },

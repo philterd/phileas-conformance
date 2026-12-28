@@ -1,5 +1,4 @@
 {
-  "name": "ssn-hash-salted",
   "identifiers": {
     "ssn": {
       "ssnFilterStrategies": [

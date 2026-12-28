@@ -1,5 +1,4 @@
 {
-  "name": "credit-card-word-boundaries-true",
   "identifiers": {
     "creditCard": {
       "creditCardFilterStrategies": [

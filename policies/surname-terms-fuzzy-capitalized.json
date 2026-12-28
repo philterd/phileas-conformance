@@ -1,5 +1,4 @@
 {
-  "name": "surname-terms-fuzzy-capitalized",
   "identifiers": {
     "surname": {
       "terms": ["Thrackmoor", "Vexlingham", "Drombisle"],

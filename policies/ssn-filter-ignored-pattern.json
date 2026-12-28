@@ -1,5 +1,4 @@
 {
-  "name": "ssn-filter-ignored-pattern",
   "identifiers": {
     "ssn": {
       "ssnFilterStrategies": [

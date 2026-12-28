@@ -1,5 +1,4 @@
 {
-  "name": "ssn-digital-text",
   "config": {
     "ocr": {
       "textSource": "digital"

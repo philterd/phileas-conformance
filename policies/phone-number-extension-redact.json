@@ -1,5 +1,4 @@
 {
-  "name": "phone-number-extension-redact",
   "identifiers": {
     "phoneNumberExtension": {
       "phoneNumberExtensionFilterStrategies": [

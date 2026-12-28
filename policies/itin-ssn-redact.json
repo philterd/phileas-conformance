@@ -1,5 +1,4 @@
 {
-  "name": "itin-ssn-redact",
   "identifiers": {
     "itin": {
       "itinFilterStrategies": [

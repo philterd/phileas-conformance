@@ -1,5 +1,4 @@
 {
-  "name": "ssn-condition-context-other",
   "identifiers": {
     "ssn": {
       "ssnFilterStrategies": [

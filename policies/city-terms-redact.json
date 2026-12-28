@@ -1,5 +1,4 @@
 {
-  "name": "city-terms-redact",
   "identifiers": {
     "city": {
       "terms": ["Zzyzxville", "Morvaton"],

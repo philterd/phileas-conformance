@@ -1,5 +1,4 @@
 {
-  "name": "splitting-width",
   "config": {
     "splitting": {
       "enabled": true,

@@ -1,5 +1,4 @@
 {
-  "name": "tracking-number-hmac",
   "hmac": {
     "key": "test-key"
   },

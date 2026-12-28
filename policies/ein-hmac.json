@@ -1,5 +1,4 @@
 {
-  "name": "ein-hmac",
   "hmac": {
     "key": "test-key"
   },

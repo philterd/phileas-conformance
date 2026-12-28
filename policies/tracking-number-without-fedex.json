@@ -1,5 +1,4 @@
 {
-  "name": "tracking-number-without-fedex",
   "identifiers": {
     "trackingNumber": {
       "trackingNumberFilterStrategies": [

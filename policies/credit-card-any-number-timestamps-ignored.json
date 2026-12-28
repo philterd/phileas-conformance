@@ -1,5 +1,4 @@
 {
-  "name": "credit-card-any-number-timestamps-ignored",
   "identifiers": {
     "creditCard": {
       "creditCardFilterStrategies": [

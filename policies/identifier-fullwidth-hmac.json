@@ -1,5 +1,4 @@
 {
-  "name": "identifier-fullwidth-hmac",
   "hmac": {
     "key": "test-key"
   },

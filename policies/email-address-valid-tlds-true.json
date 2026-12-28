@@ -1,5 +1,4 @@
 {
-  "name": "email-address-valid-tlds-true",
   "identifiers": {
     "emailAddress": {
       "emailAddressFilterStrategies": [

@@ -1,5 +1,4 @@
 {
-  "name": "ssn-truncate-trailing",
   "identifiers": {
     "ssn": {
       "ssnFilterStrategies": [

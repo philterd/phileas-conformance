@@ -1,5 +1,4 @@
 {
-  "name": "passport-number-redact",
   "identifiers": {
     "passportNumber": {
       "passportNumberFilterStrategies": [

@@ -1,5 +1,4 @@
 {
-  "name": "credit-card-only-valid-false",
   "identifiers": {
     "creditCard": {
       "creditCardFilterStrategies": [

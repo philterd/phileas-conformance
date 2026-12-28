@@ -1,5 +1,4 @@
 {
-  "name": "multi-filter-redact",
   "identifiers": {
     "ssn": { "ssnFilterStrategies": [ { "strategy": "REDACT" } ] },
     "emailAddress": { "emailAddressFilterStrategies": [ { "strategy": "REDACT" } ] },

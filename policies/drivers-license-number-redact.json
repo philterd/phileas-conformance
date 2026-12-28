@@ -1,5 +1,4 @@
 {
-  "name": "drivers-license-number-redact",
   "identifiers": {
     "driversLicense": {
       "driversLicenseFilterStrategies": [

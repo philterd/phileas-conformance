@@ -1,5 +1,4 @@
 {
-  "name": "age-condition-not-equal-90",
   "identifiers": {
     "age": {
       "ageFilterStrategies": [

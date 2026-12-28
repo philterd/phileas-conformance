@@ -29,6 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES = ROOT / "cases"
+POLICIES = ROOT / "policies"
 SCHEMA = ROOT / "schema" / "case.schema.json"
 VERSION = ROOT / "VERSION"
 
@@ -158,6 +159,13 @@ def validate_case(path: Path, case: dict, policy: str | None, seen: dict, versio
         fail(path, f"{cid}: spans are not sorted by start")
 
 
+def validate_policy(path: Path) -> None:
+    """The policy schema has no top-level name, so a loader that validates would refuse one."""
+    policy = load_json(path)
+    if isinstance(policy, dict) and "name" in policy:
+        fail(path, "has a top-level 'name', which the policy schema does not allow")
+
+
 def main() -> int:
     try:
         from jsonschema import Draft202012Validator
@@ -191,6 +199,9 @@ def main() -> int:
             file_policy = doc.get("policy") if isinstance(doc, dict) else None
             case_policy = case.get("policy") if isinstance(case, dict) else None
             validate_case(path, case, case_policy or file_policy, seen, version)
+
+    for path in sorted(POLICIES.rglob("*.json")):
+        validate_policy(path)
 
     if errors:
         for e in errors:

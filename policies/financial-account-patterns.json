@@ -1,5 +1,4 @@
 {
-  "name": "financial-account-patterns",
   "identifiers": {
     "financialAccount": {
       "financialAccountFilterStrategies": [

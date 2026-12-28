@@ -1,5 +1,4 @@
 {
-  "name": "age-condition-at-most-89",
   "identifiers": {
     "age": {
       "ageFilterStrategies": [

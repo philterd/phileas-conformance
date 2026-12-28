@@ -1,5 +1,4 @@
 {
-  "name": "custom-dictionary-names-hmac",
   "hmac": {
     "key": "test-key"
   },

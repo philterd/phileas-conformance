@@ -1,5 +1,4 @@
 {
-  "name": "tracking-number-all-carriers",
   "identifiers": {
     "trackingNumber": {
       "trackingNumberFilterStrategies": [

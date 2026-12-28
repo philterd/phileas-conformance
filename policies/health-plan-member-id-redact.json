@@ -1,5 +1,4 @@
 {
-  "name": "health-plan-member-id-redact",
   "identifiers": {
     "healthPlanMemberId": {
       "healthPlanMemberIdFilterStrategies": [

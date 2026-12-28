@@ -1,5 +1,4 @@
 {
-  "name": "county-terms-hmac",
   "hmac": {
     "key": "test-key"
   },

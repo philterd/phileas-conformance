@@ -1,5 +1,4 @@
 {
-  "name": "age-condition-greater-than-89",
   "identifiers": {
     "age": {
       "ageFilterStrategies": [

@@ -1,5 +1,4 @@
 {
-  "name": "iban-code-hmac",
   "hmac": {
     "key": "test-key"
   },

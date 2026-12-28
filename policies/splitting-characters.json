@@ -1,5 +1,4 @@
 {
-  "name": "splitting-characters",
   "config": {
     "splitting": {
       "enabled": true,

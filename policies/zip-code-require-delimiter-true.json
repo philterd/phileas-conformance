@@ -1,5 +1,4 @@
 {
-  "name": "zip-code-require-delimiter-true",
   "identifiers": {
     "zipCode": {
       "requireDelimiter": true,

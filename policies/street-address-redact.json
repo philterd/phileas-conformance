@@ -1,5 +1,4 @@
 {
-  "name": "street-address-redact",
   "identifiers": {
     "streetAddress": {
       "streetAddressFilterStrategies": [

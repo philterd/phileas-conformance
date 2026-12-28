@@ -1,5 +1,4 @@
 {
-  "name": "ssn-static-replace",
   "identifiers": {
     "ssn": {
       "ssnFilterStrategies": [

@@ -1,5 +1,4 @@
 {
-  "name": "county-terms-redact",
   "identifiers": {
     "county": {
       "terms": ["Vexbridge", "Harrowmere"],

@@ -1,5 +1,4 @@
 {
-  "name": "currency-redact",
   "identifiers": {
     "currency": {
       "currencyFilterStrategies": [

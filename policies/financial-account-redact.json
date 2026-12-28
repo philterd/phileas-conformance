@@ -1,5 +1,4 @@
 {
-  "name": "financial-account-redact",
   "identifiers": {
     "financialAccount": {
       "financialAccountFilterStrategies": [

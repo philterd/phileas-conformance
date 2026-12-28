@@ -1,5 +1,4 @@
 {
-  "name": "age-redact-ignored-terms",
   "ignored": [
     {
       "name": "literal-age-phrase",

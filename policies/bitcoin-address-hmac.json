@@ -1,5 +1,4 @@
 {
-  "name": "bitcoin-address-hmac",
   "hmac": {
     "key": "test-key"
   },

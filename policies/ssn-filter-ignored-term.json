@@ -1,5 +1,4 @@
 {
-  "name": "ssn-filter-ignored-term",
   "identifiers": {
     "ssn": {
       "ignored": [

@@ -1,5 +1,4 @@
 {
-  "name": "post-filter-trailing-period-kept",
   "config": {
     "postFilters": {
       "removeTrailingPeriods": false

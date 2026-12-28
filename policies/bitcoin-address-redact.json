@@ -1,5 +1,4 @@
 {
-  "name": "bitcoin-address-redact",
   "identifiers": {
     "bitcoinAddress": {
       "bitcoinFilterStrategies": [

@@ -1,5 +1,4 @@
 {
-  "name": "ssn-condition-confidence-at-least",
   "identifiers": {
     "ssn": {
       "ssnFilterStrategies": [

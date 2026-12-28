@@ -1,5 +1,4 @@
 {
-  "name": "mixed-length-replacements",
   "identifiers": {
     "ssn": {
       "ssnFilterStrategies": [

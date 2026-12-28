@@ -1,5 +1,4 @@
 {
-  "name": "phone-number-region-gb-redact",
   "identifiers": {
     "phoneNumber": {
       "region": "GB",

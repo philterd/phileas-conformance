@@ -1,5 +1,4 @@
 {
-  "name": "itin-redact",
   "identifiers": {
     "itin": {
       "itinFilterStrategies": [

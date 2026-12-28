@@ -1,5 +1,4 @@
 {
-  "name": "bank-routing-number-redact",
   "identifiers": {
     "bankRoutingNumber": {
       "bankRoutingNumberFilterStrategies": [

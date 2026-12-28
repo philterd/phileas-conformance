@@ -1,5 +1,4 @@
 {
-  "name": "url-require-prefix-false",
   "identifiers": {
     "url": {
       "urlFilterStrategies": [

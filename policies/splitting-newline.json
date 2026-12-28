@@ -1,5 +1,4 @@
 {
-  "name": "splitting-newline",
   "config": {
     "splitting": {
       "enabled": true,

@@ -1,5 +1,4 @@
 {
-  "name": "age-redact-ignored-pattern",
   "ignoredPatterns": [
     {
       "name": "years-old-literal",

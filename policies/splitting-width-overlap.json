@@ -1,5 +1,4 @@
 {
-  "name": "splitting-width-overlap",
   "config": {
     "splitting": {
       "enabled": true,

@@ -1,5 +1,4 @@
 {
-  "name": "phone-number-hmac",
   "hmac": {
     "key": "test-key"
   },

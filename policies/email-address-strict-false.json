@@ -1,5 +1,4 @@
 {
-  "name": "email-address-strict-false",
   "identifiers": {
     "emailAddress": {
       "emailAddressFilterStrategies": [

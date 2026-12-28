@@ -1,8 +1,6 @@
 {
-  "name": "ssn-crypto-replace",
   "crypto": {
-    "key": "0123456789ABCDEF0123456789ABCDEF",
-    "iv": "0123456789ABCDEF"
+    "key": "0123456789ABCDEF0123456789ABCDEF"
   },
   "identifiers": {
     "ssn": {

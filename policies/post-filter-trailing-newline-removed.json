@@ -1,5 +1,4 @@
 {
-  "name": "post-filter-trailing-newline-removed",
   "config": {
     "postFilters": {
       "removeTrailingNewLines": true

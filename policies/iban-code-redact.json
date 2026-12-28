@@ -1,5 +1,4 @@
 {
-  "name": "iban-code-redact",
   "identifiers": {
     "ibanCode": {
       "ibanCodeFilterStrategies": [

@@ -1,5 +1,4 @@
 {
-  "name": "iban-code-allow-spaces-false",
   "identifiers": {
     "ibanCode": {
       "ibanCodeFilterStrategies": [
