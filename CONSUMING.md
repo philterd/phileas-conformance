@@ -102,6 +102,25 @@ A commit SHA is accepted and is the stronger pin, since a tag can be moved.
 Because the ref is pinned, a case added here reaches an implementation only when
 that implementation moves its pin.
 
+### Using a published release
+
+A release is also at `https://philterd.github.io/phileas-conformance/vX.Y.Z/`.
+`corpus.zip` there unpacks to the corpus root, with `VERSION` at the top, so
+`-Dconformance.dir=<unpacked directory>` accepts it. Check it against the SHA-256
+in `index.json`. The README lists the other files.
+
+Pinning a tag or a commit in the build remains supported, and a commit is the only
+way to use cases that are not in a release yet.
+
+## Releasing
+
+1. Set `VERSION`, and run `python scripts/validate.py`.
+2. Push a `vX.Y.Z` tag that matches it. The `Publish corpus` workflow validates the
+   corpus and adds the release to the `gh-pages` branch, which GitHub Pages serves.
+
+The workflow fails if that version is already published. To correct a release,
+publish a new version.
+
 ## Iterating locally
 
 Point at a checkout to run a case against a filter you are changing, without
@@ -141,7 +160,7 @@ repository.
 2. Run `python scripts/validate.py`.
 3. Iterate against a local checkout, which overrides the fetched copy:
    `mvn test -Pconformance -pl phileas-core -am -Dconformance.dir=../phileas-conformance`.
-4. Merge here and tag.
+4. Merge here and release (see [Releasing](#releasing)).
 5. In each implementation, bump the pin and either fix the filter or add a
    baseline entry with an issue link.
 

@@ -9,7 +9,7 @@ cases/        the corpus, one directory per filter or cross-cutting category
 policies/     Phileas policy JSON, referenced by cases
 documents/    invented PDFs, referenced by the PDF cases
 schema/       JSON Schema for a case file
-scripts/      the corpus validator, and the generator for documents/
+scripts/      the corpus validator, the generator for documents/, and the release publisher
 ```
 
 The corpus is plain data and carries no logic. Implementations do not clone this
@@ -123,11 +123,34 @@ case carries a `rationale` for why its expectation is correct rather than what
 one implementation happens to do, the corpus reads as a specification of PII
 detection rather than a description of Phileas.
 
+## Published releases
+
+Each release is also published as static files, from the first release after
+0.1.0, so a tool can read the cases over HTTPS without cloning this repository:
+
+```
+https://philterd.github.io/phileas-conformance/index.json
+https://philterd.github.io/phileas-conformance/vX.Y.Z/manifest.json
+https://philterd.github.io/phileas-conformance/vX.Y.Z/cases/<type>/<file>.json
+https://philterd.github.io/phileas-conformance/vX.Y.Z/policies/<file>.json
+https://philterd.github.io/phileas-conformance/vX.Y.Z/documents/pdf/<file>.pdf
+https://philterd.github.io/phileas-conformance/vX.Y.Z/corpus.zip
+https://philterd.github.io/phileas-conformance/vX.Y.Z/corpus.zip.sha256
+```
+
+`index.json` lists the releases, the latest one, and each zip's SHA-256.
+`manifest.json` lists a release's case files, with the type and number of cases in
+each. A published release never changes. Any web page can fetch the files, since
+GitHub Pages allows every origin.
+
+A build can still pin a commit instead (see [CONSUMING.md](CONSUMING.md)).
+
 ## Validating
 
 ```sh
 pip install -r scripts/requirements.txt
 python scripts/validate.py
+python scripts/generate_pdfs.py --check
 ```
 
 Checks the case files against `schema/case.schema.json` plus the constraints a

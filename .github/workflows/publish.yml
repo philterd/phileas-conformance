@@ -1,0 +1,61 @@
+name: Publish corpus
+
+# Publishes a release's files to the gh-pages branch, which GitHub Pages serves.
+# Runs only for a vX.Y.Z tag, which a person pushes.
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: write
+
+# Two tags at once would both rewrite index.json.
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Validate
+        run: |
+          python scripts/validate.py
+          python scripts/generate_pdfs.py --check
+
+      # A missing branch means nothing is published yet. Any other failure must stop the job: starting from
+      # an empty directory would drop the published releases.
+      - name: Check out the published releases
+        run: |
+          status=0
+          git ls-remote --exit-code --heads origin gh-pages > /dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
+            git fetch --depth=1 origin gh-pages
+            git worktree add -B gh-pages site FETCH_HEAD
+          elif [ "$status" -eq 2 ]; then
+            git worktree add --detach site
+            git -C site checkout --orphan gh-pages
+            git -C site rm -rfq .
+          else
+            exit "$status"
+          fi
+
+      - name: Add this release
+        run: python scripts/publish.py "$GITHUB_REF_NAME" site
+
+      - name: Push
+        run: |
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish $GITHUB_REF_NAME"
+          git push origin gh-pages
