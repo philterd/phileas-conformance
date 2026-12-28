@@ -7,8 +7,9 @@ implementations cannot drift apart unnoticed.
 ```
 cases/        the corpus, one directory per filter or cross-cutting category
 policies/     Phileas policy JSON, referenced by cases
+documents/    invented PDFs, referenced by the PDF cases
 schema/       JSON Schema for a case file
-scripts/      the corpus validator
+scripts/      the corpus validator, and the generator for documents/
 ```
 
 The corpus is plain data and carries no logic. Implementations do not clone this
@@ -81,8 +82,9 @@ collection of synthetic PII created to test PII redaction systems.
 Cases also cover behaviour that is not tied to one type: documents containing
 several types at once, policy conditions and ignore rules, filter options,
 replacement strategies and their options, encrypting and random strategies
-asserted by property, and the post-filter and splitting settings in a policy's
-`config`.
+asserted by property, the post-filter and splitting settings in a policy's
+`config`, policies that must be refused, the confidence each filter assigns, and
+which pages of a redacted PDF keep their text.
 
 The dictionary-backed types (first name, surname, city, county, state, hospital)
 are covered only where the policy supplies its own `terms`. No case depends on

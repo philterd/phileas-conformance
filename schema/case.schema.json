@@ -36,7 +36,6 @@
       "type": "object",
       "required": [
         "id",
-        "text",
         "expect",
         "rationale",
         "since"
@@ -50,6 +49,11 @@
         },
         "text": {
           "type": "string"
+        },
+        "document": {
+          "type": "string",
+          "description": "A PDF to filter in place of text, relative to the corpus root.",
+          "pattern": "^documents/pdf/.+\\.pdf$"
         },
         "policy": {
           "type": "string",
@@ -107,6 +111,14 @@
             "refused": {
               "const": true,
               "description": "The implementation refuses the policy with an error, when it loads it or when it filters. Used alone, without spans."
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Every page of the PDF output, in order. Only for a case with a document, and used alone.",
+              "items": {
+                "$ref": "#/$defs/page"
+              }
             }
           },
           "oneOf": [
@@ -115,8 +127,17 @@
                 "spans"
               ],
               "not": {
-                "required": [
-                  "refused"
+                "anyOf": [
+                  {
+                    "required": [
+                      "refused"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "pages"
+                    ]
+                  }
                 ]
               }
             },
@@ -125,10 +146,44 @@
                 "refused"
               ],
               "maxProperties": 1
+            },
+            {
+              "required": [
+                "pages"
+              ],
+              "maxProperties": 1
             }
           ]
         }
-      }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "expect": {
+              "not": {
+                "required": [
+                  "pages"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "required": [
+            "document"
+          ],
+          "properties": {
+            "expect": {
+              "required": [
+                "pages"
+              ]
+            }
+          }
+        }
+      ]
     },
     "span": {
       "type": "object",
@@ -209,6 +264,37 @@
           "description": "The span's confidence, compared to two decimal places. Optional."
         }
       }
+    },
+    "page": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "rasterized"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "rasterized": {
+              "const": true,
+              "description": "The page has no extractable text."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The page's extracted text, trimmed, with each run of whitespace collapsed to one space."
+            }
+          }
+        }
+      ]
     }
   }
 }

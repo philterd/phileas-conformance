@@ -29,6 +29,9 @@ jobs:
       - name: Validate
         run: python scripts/validate.py
 
+      - name: PDF documents match their generator
+        run: python scripts/generate_pdfs.py --check
+
   # Implementations pin a tag and their loaders compare the corpus VERSION against
   # the corpus_version in their own baseline. A tag whose VERSION disagrees would
   # make every implementation fail that check for a reason that looks like a bug in

@@ -22,17 +22,35 @@ call that implementation's API. It must:
    `<root>`;
 4. for a case with `expect.refused`, check that loading the policy or filtering
    the text raises an error, and skip the steps below;
-5. for each other case, deserialize the policy, call the filter service with the case
+5. for a case with a `document`, follow [PDF cases](#pdf-cases) instead of the
+   steps below;
+6. for each other case, deserialize the policy, call the filter service with the case
    text, sort the applied spans by `start` (then `end`), and compare them
    (`start`, `end`, `type`, `text`) against `expect.spans`, exhaustively and in
    order, with `confidence` to two decimal places where the case states it. An
    implementation need not return spans in document order (Phileas
    Java returns them in filter order), so the loader sorts; `expect.spans` is
    already sorted by `start`;
-6. compare `filtered_text` when the case declares it;
-7. check `expect.properties` when the case declares them, for strategies whose
+7. compare `filtered_text` when the case declares it;
+8. check `expect.properties` when the case declares them, for strategies whose
    exact output is not reproducible (see SCHEMA.md);
-8. apply the baseline rules below.
+9. apply the baseline rules below.
+
+### PDF cases
+
+A case with a `document` runs through the PDF filter service. The loader must:
+
+1. read the document's bytes and filter them with the policy, with
+   `application/pdf` as the output type;
+2. fail if the output does not have exactly as many pages as `expect.pages`;
+3. extract each output page's text, trim it, and collapse each run of whitespace
+   to one space. PDF libraries differ in the whitespace they emit, so without this
+   the comparison tests the library;
+4. for `{ "rasterized": true }`, require the page's text to be empty;
+5. for `{ "text": "..." }`, require the page's text to equal it.
+
+An implementation that does not redact PDFs skips these cases, and does not list
+them in its baseline: a baseline entry says the case should pass one day.
 
 **A baseline file** listing the cases it does not yet pass.
 

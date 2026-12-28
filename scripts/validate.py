@@ -17,7 +17,7 @@
 Checks the syntax of every case file against schema/case.schema.json, then the
 consistency constraints JSON Schema cannot express: that span offsets actually
 index the span text, that ids are unique corpus-wide and match their directory,
-that referenced policies exist and parse, and that baselines reference real
+that referenced policies and documents exist and policies parse, and that baselines reference real
 cases.
 
 Exits 0 when the corpus is clean, 1 otherwise.
@@ -85,6 +85,7 @@ def validate_case(path: Path, case: dict, policy: str | None, seen: dict, versio
         return
     cid = case.get("id")
     text = case.get("text")
+    document = case.get("document")
     if not isinstance(cid, str):
         return
 
@@ -109,7 +110,10 @@ def validate_case(path: Path, case: dict, policy: str | None, seen: dict, versio
         fail(path, f"{cid}: text contains non-BMP character {astral[0]!r} (U+{ord(astral[0]):04X}); "
                    "offsets would differ between UTF-16 and codepoint implementations")
 
-    if not isinstance(text, str):
+    if isinstance(document, str) and not (ROOT / document).is_file():
+        fail(path, f"{cid}: document '{document}' does not exist")
+
+    if not isinstance(text, str) and not isinstance(document, str):
         return
 
     since = case.get("since")
@@ -119,9 +123,6 @@ def validate_case(path: Path, case: dict, policy: str | None, seen: dict, versio
             if tuple(int(p) for p in parts) > version:
                 fail(path, f"{cid}: since {since} is newer than VERSION "
                            f"{'.'.join(str(v) for v in version)}")
-
-    if not isinstance(text, str):
-        return
 
     if policy is None:
         fail(path, f"{cid}: no policy set on the case or the file")
@@ -133,7 +134,7 @@ def validate_case(path: Path, case: dict, policy: str | None, seen: dict, versio
             fail(path, f"{cid}: policy '{policy}' is not valid JSON")
 
     expect = case.get("expect")
-    if not isinstance(expect, dict) or not isinstance(expect.get("spans"), list):
+    if not isinstance(text, str) or not isinstance(expect, dict) or not isinstance(expect.get("spans"), list):
         return
     spans = expect["spans"]
     for i, span in enumerate(spans):

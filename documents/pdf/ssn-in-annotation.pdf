@@ -1,0 +1,54 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 9 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 54 >>
+stream
+BT /F1 12 Tf 72 700 Td (Nothing sensitive here.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 69 >>
+stream
+BT /F1 12 Tf 72 700 Td (Nothing sensitive on this page either.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 300 24] /Resources << /Font << /F1 3 0 R >> >> /Length 60 >>
+stream
+BT /F1 12 Tf 4 8 Td (Patient SSN 123-45-6789 on file.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /FreeText /Rect [72 600 372 624] /F 4 /DA (/F1 12 Tf 0 g) /Contents (Patient SSN 123-45-6789 on file.) /AP << /N 7 0 R >> >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 3 0 R >> >> /Annots [8 0 R] >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000322 00000 n 
+0000000448 00000 n 
+0000000567 00000 n 
+0000000765 00000 n 
+0000000930 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+1072
+%%EOF

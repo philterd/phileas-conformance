@@ -5,8 +5,11 @@ Status: draft for review.
 ## Scope
 
 Rules-based filters: regex, validator, and dictionaries whose terms are supplied
-inline in the policy. Out of scope:
+inline in the policy, and which pages of a redacted PDF keep their text. Out of
+scope:
 
+- **Image output, and the appearance of a PDF page.** PDF cases check a page's
+  extracted text and nothing else.
 - **Model-backed filters** (PhEye), whose output moves with model versions.
 - **The contents of a bundled dictionary.** A case like "Fayette is a county"
   asserts a word list shipped inside an implementation, not filter behaviour, and
@@ -27,7 +30,8 @@ inline in the policy. Out of scope:
 ## Binding point
 
 Cases bind to each implementation's plain-text filter service, not to individual
-filter classes, whose constructors differ too much to share cases across.
+filter classes, whose constructors differ too much to share cases across. PDF
+cases bind to the PDF filter service instead.
 
 | | call | spans |
 |---|---|---|
@@ -84,9 +88,11 @@ A file groups cases that share a policy.
 | field | required | notes |
 |---|---|---|
 | `id` | yes | Globally unique and permanently stable. Baselines reference it. Never renumber or rename, retire instead. |
-| `text` | yes | The input document. |
+| `text` | yes, unless `document` | The input document. |
+| `document` | no | A PDF to filter in place of `text`, relative to the corpus root (see below). |
 | `policy` | file or case | Path to a policy JSON, relative to the corpus root. |
-| `expect.spans` | yes, unless `refused` | Exhaustive, sorted by `start`. |
+| `expect.pages` | with `document` | Every page of the PDF output, in order. Used alone. |
+| `expect.spans` | yes, unless `refused` or `pages` | Exhaustive, sorted by `start`. |
 | `expect.refused` | no | `true` when the policy must be refused. Used alone (see below). |
 | `expect.filtered_text` | no | Only for deterministic strategies (see below). |
 | `rationale` | yes | Why this is correct behavior, not what one implementation happens to do. |
@@ -136,6 +142,30 @@ else. It passes when the implementation raises an error, either when it loads th
 policy or when it filters `text`, because implementations check policies at
 different points. It fails when the filter returns a result. The error's type and
 message are not compared.
+
+### PDF documents
+
+A case with a `document` checks the PDF filter service. Output bytes differ between
+renderers, so it asserts properties of each output page, never bytes:
+
+```json
+"document": "documents/pdf/two-clean-pages.pdf",
+"expect": { "pages": [ { "rasterized": true }, { "text": "Nothing sensitive here." } ] }
+```
+
+- `pages` lists every output page in order, so its length is the page count.
+- `{ "rasterized": true }`: the page has no extractable text.
+- `{ "text": "..." }`: the page keeps its text, which equals this once trimmed and
+  with each run of whitespace collapsed to one space.
+
+An empty text layer does not show that a rasterized page's picture is redacted.
+The corpus cannot check that, so each implementation's own tests must.
+
+The documents are written by `scripts/generate_pdfs.py` and hold only invented
+text. To add one, add it to the script and run it. `scripts/generate_pdfs.py
+--check`, which CI runs, fails if a document does not match the script.
+
+An implementation that does not redact PDFs skips these cases.
 
 ### Patterns that need a contextual term or cue word
 
