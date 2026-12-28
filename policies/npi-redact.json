@@ -1,0 +1,13 @@
+{
+  "name": "npi-redact",
+  "identifiers": {
+    "npi": {
+      "npiFilterStrategies": [
+        {
+          "strategy": "REDACT",
+          "redactionFormat": "{{{REDACTED-%t}}}"
+        }
+      ]
+    }
+  }
+}

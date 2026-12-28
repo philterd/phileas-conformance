@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "policy": "policies/mbi-redact.json",
+  "tags": [
+    "regex",
+    "mbi"
+  ],
+  "cases": [
+    {
+      "id": "mbi/unformatted",
+      "text": "the mbi is 1EG4TE5MK73.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 22,
+            "type": "mbi",
+            "text": "1EG4TE5MK73"
+          }
+        ],
+        "filtered_text": "the mbi is {{{REDACTED-mbi}}}."
+      },
+      "rationale": [
+        "An MBI has eleven characters, and CMS fixes which positions are digits and which are letters.",
+        "The value is the example CMS publishes."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "mbi/grouped",
+      "text": "the mbi is 1EG4-TE5-MK73.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 24,
+            "type": "mbi",
+            "text": "1EG4-TE5-MK73"
+          }
+        ],
+        "filtered_text": "the mbi is {{{REDACTED-mbi}}}."
+      },
+      "rationale": [
+        "The Medicare card prints the number in groups, so the span covers the whole value, hyphens included."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "mbi/negative-leading-zero",
+      "text": "the code 0EG4TE5MK73 is not an mbi.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the code 0EG4TE5MK73 is not an mbi."
+      },
+      "rationale": [
+        "An MBI has eleven characters, and CMS fixes which positions are digits and which are letters.",
+        "The first is a digit from 1 to 9."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "mbi/negative-digit-in-letter-position",
+      "text": "the code 12G4TE5MK73 is not an mbi.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the code 12G4TE5MK73 is not an mbi."
+      },
+      "rationale": [
+        "An MBI has eleven characters, and CMS fixes which positions are digits and which are letters.",
+        "The second is a letter."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "mbi/negative-excluded-letter",
+      "text": "the code 1EG4-TS5-MK73 is not an mbi.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the code 1EG4-TS5-MK73 is not an mbi."
+      },
+      "rationale": [
+        "An MBI never uses S, L, O, I, B, or Z, because they are easy to mistake for digits."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "mbi/negative-inside-longer-run",
+      "text": "the code 1EG4TE5MK7312 is not an mbi.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the code 1EG4TE5MK7312 is not an mbi."
+      },
+      "rationale": [
+        "The first eleven characters have the right shape, but they are part of a longer code."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

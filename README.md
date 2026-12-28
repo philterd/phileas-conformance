@@ -47,6 +47,7 @@ collection of synthetic PII created to test PII redaction systems.
 | `currency` | Monetary amounts by symbol or ISO code, including non-US conventions |
 | `custom-dictionary` | Terms supplied inline in the policy, matched exactly or fuzzily |
 | `date` | Dates in numeric, slash, dot, ISO and month-name forms |
+| `dea-number` | US Drug Enforcement Administration registration numbers, check digit validated |
 | `device-identifier` | Medical device serial numbers after a cue word, and GS1 and HIBCC unique device identifiers by their check character |
 | `drivers-license-number` | US driver's license numbers |
 | `ein` | US Employer Identification Numbers |
@@ -60,7 +61,9 @@ collection of synthetic PII created to test PII redaction systems.
 | `ip-address` | IPv4 and IPv6 addresses |
 | `itin` | US Individual Taxpayer Identification Numbers |
 | `mac-address` | MAC addresses, colon or hyphen separated, and Cisco and unseparated forms near a contextual term |
+| `mbi` | Medicare Beneficiary Identifiers, grouped or not |
 | `medical-record-number` | Medical record numbers after a cue word |
+| `npi` | US National Provider Identifiers, check digit validated |
 | `passport-number` | US passport numbers, with a cue word where the shape also fits order and reference codes |
 | `phone-number` | US phone numbers, with or without punctuation and extensions |
 | `phone-number-extension` | Extensions written on their own |

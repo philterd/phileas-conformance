@@ -1,0 +1,13 @@
+{
+  "name": "dea-number-redact",
+  "identifiers": {
+    "deaNumber": {
+      "deaNumberFilterStrategies": [
+        {
+          "strategy": "REDACT",
+          "redactionFormat": "{{{REDACTED-%t}}}"
+        }
+      ]
+    }
+  }
+}
