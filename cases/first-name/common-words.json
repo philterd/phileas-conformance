@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "policy": "policies/first-name-terms-common-words.json",
+  "tags": [
+    "dictionary",
+    "first-name"
+  ],
+  "cases": [
+    {
+      "id": "first-name/common-word-term-start-of-sentence",
+      "text": "Will you sign the form?",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 4,
+            "type": "first-name",
+            "text": "Will"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-first-name}}} you sign the form?"
+      },
+      "rationale": [
+        "A term is reported wherever it appears, in any case, because the policy chose it. That it is also a common word does not change that."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "first-name/common-word-term-lowercase",
+      "text": "She said she will grant it.",
+      "expect": {
+        "spans": [
+          {
+            "start": 13,
+            "end": 17,
+            "type": "first-name",
+            "text": "will"
+          },
+          {
+            "start": 18,
+            "end": 23,
+            "type": "first-name",
+            "text": "grant"
+          }
+        ],
+        "filtered_text": "She said she {{{REDACTED-first-name}}} {{{REDACTED-first-name}}} it."
+      },
+      "rationale": [
+        "A term is reported wherever it appears, in any case, because the policy chose it. That it is also a common word does not change that."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "first-name/common-word-term-capitals",
+      "text": "WILL be back at noon",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 4,
+            "type": "first-name",
+            "text": "WILL"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-first-name}}} be back at noon"
+      },
+      "rationale": [
+        "A term is reported wherever it appears, in any case, because the policy chose it. That it is also a common word does not change that."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "first-name/negative-common-words-not-terms",
+      "text": "She may pay the bill.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "She may pay the bill."
+      },
+      "rationale": [
+        "'may' and 'bill' are names as well as words, but they are not in the policy's terms, and terms given in a policy replace the bundled list."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}
