@@ -1,0 +1,14 @@
+{
+  "name": "itin-valid-ranges",
+  "identifiers": {
+    "itin": {
+      "onlyValidRanges": true,
+      "itinFilterStrategies": [
+        {
+          "strategy": "REDACT",
+          "redactionFormat": "{{{REDACTED-%t}}}"
+        }
+      ]
+    }
+  }
+}

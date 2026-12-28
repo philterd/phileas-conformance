@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "policy": "policies/itin-redact.json",
+  "tags": [
+    "regex",
+    "itin",
+    "negative"
+  ],
+  "cases": [
+    {
+      "id": "itin/negative-first-digit",
+      "text": "the number 812-70-1234 is not an itin.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the number 812-70-1234 is not an itin."
+      },
+      "rationale": [
+        "An ITIN always begins with 9."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/negative-ssn-shaped",
+      "text": "the ssn is 123-45-6789.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the ssn is 123-45-6789."
+      },
+      "rationale": [
+        "An SSN has the same shape but never begins with 9, so it is not an ITIN."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/negative-ein-shaped",
+      "text": "the ein is 12-3456789.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the ein is 12-3456789."
+      },
+      "rationale": [
+        "Two digits, a hyphen, and seven digits is how an EIN is written, not an ITIN."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/negative-inside-longer-run",
+      "text": "the number 91270123456 is not an itin.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the number 91270123456 is not an itin."
+      },
+      "rationale": [
+        "A run of eleven digits is one number of another kind. Its first nine digits are not a value of their own."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

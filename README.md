@@ -58,6 +58,7 @@ collection of synthetic PII created to test PII redaction systems.
 | `iban-code` | International Bank Account Numbers, spaced or unspaced |
 | `id` | Identifiers matching a regex supplied in the policy |
 | `ip-address` | IPv4 and IPv6 addresses |
+| `itin` | US Individual Taxpayer Identification Numbers |
 | `mac-address` | MAC addresses, colon or hyphen separated, and Cisco and unseparated forms near a contextual term |
 | `medical-record-number` | Medical record numbers after a cue word |
 | `passport-number` | US passport numbers, with a cue word where the shape also fits order and reference codes |

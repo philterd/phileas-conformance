@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "policy": "policies/itin-redact.json",
+  "tags": [
+    "regex",
+    "itin"
+  ],
+  "cases": [
+    {
+      "id": "itin/hyphenated",
+      "text": "the itin is 912-70-1234.",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 23,
+            "type": "itin",
+            "text": "912-70-1234"
+          }
+        ],
+        "filtered_text": "the itin is {{{REDACTED-itin}}}."
+      },
+      "rationale": [
+        "An ITIN has the shape of an SSN and always begins with 9."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/space-separated",
+      "text": "the itin is 912 70 1234.",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 23,
+            "type": "itin",
+            "text": "912 70 1234"
+          }
+        ],
+        "filtered_text": "the itin is {{{REDACTED-itin}}}."
+      },
+      "rationale": [
+        "An ITIN has the shape of an SSN and always begins with 9.",
+        "Forms print it with spaces as well as hyphens."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/unformatted",
+      "text": "the itin is 912701234.",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 21,
+            "type": "itin",
+            "text": "912701234"
+          }
+        ],
+        "filtered_text": "the itin is {{{REDACTED-itin}}}."
+      },
+      "rationale": [
+        "An ITIN has the shape of an SSN and always begins with 9.",
+        "Systems often store it with no separators."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/line-wrap",
+      "text": "the itin is 912-70-\n1234.",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 24,
+            "type": "itin",
+            "text": "912-70-\n1234"
+          }
+        ],
+        "filtered_text": "the itin is {{{REDACTED-itin}}}."
+      },
+      "rationale": [
+        "A number that wraps after its hyphen is still one number, so the span covers all of it, line break included."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

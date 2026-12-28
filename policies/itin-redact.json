@@ -1,0 +1,13 @@
+{
+  "name": "itin-redact",
+  "identifiers": {
+    "itin": {
+      "itinFilterStrategies": [
+        {
+          "strategy": "REDACT",
+          "redactionFormat": "{{{REDACTED-%t}}}"
+        }
+      ]
+    }
+  }
+}

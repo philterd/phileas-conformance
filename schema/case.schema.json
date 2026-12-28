@@ -154,6 +154,7 @@
             "iban-code",
             "id",
             "ip-address",
+            "itin",
             "mac-address",
             "medical-condition",
             "medical-record-number",

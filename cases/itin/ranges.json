@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "tags": [
+    "regex",
+    "options",
+    "itin"
+  ],
+  "cases": [
+    {
+      "id": "itin/range-edges",
+      "text": "912-50-1234, 912-65-1234, 912-70-1234, 912-88-1234, 912-90-1234, 912-92-1234, 912-94-1234, 912-99-1234",
+      "policy": "policies/itin-redact.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 11,
+            "type": "itin",
+            "text": "912-50-1234"
+          },
+          {
+            "start": 13,
+            "end": 24,
+            "type": "itin",
+            "text": "912-65-1234"
+          },
+          {
+            "start": 26,
+            "end": 37,
+            "type": "itin",
+            "text": "912-70-1234"
+          },
+          {
+            "start": 39,
+            "end": 50,
+            "type": "itin",
+            "text": "912-88-1234"
+          },
+          {
+            "start": 52,
+            "end": 63,
+            "type": "itin",
+            "text": "912-90-1234"
+          },
+          {
+            "start": 65,
+            "end": 76,
+            "type": "itin",
+            "text": "912-92-1234"
+          },
+          {
+            "start": 78,
+            "end": 89,
+            "type": "itin",
+            "text": "912-94-1234"
+          },
+          {
+            "start": 91,
+            "end": 102,
+            "type": "itin",
+            "text": "912-99-1234"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}"
+      },
+      "rationale": [
+        "The IRS assigns the fourth and fifth digits from 50 to 65, 70 to 88, 90 to 92, and 94 to 99 (IRS Publication 4757). These are the edges of those ranges."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/range-edges-only-valid-ranges",
+      "text": "912-50-1234, 912-65-1234, 912-70-1234, 912-88-1234, 912-90-1234, 912-92-1234, 912-94-1234, 912-99-1234",
+      "policy": "policies/itin-valid-ranges.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 11,
+            "type": "itin",
+            "text": "912-50-1234"
+          },
+          {
+            "start": 13,
+            "end": 24,
+            "type": "itin",
+            "text": "912-65-1234"
+          },
+          {
+            "start": 26,
+            "end": 37,
+            "type": "itin",
+            "text": "912-70-1234"
+          },
+          {
+            "start": 39,
+            "end": 50,
+            "type": "itin",
+            "text": "912-88-1234"
+          },
+          {
+            "start": 52,
+            "end": 63,
+            "type": "itin",
+            "text": "912-90-1234"
+          },
+          {
+            "start": 65,
+            "end": 76,
+            "type": "itin",
+            "text": "912-92-1234"
+          },
+          {
+            "start": 78,
+            "end": 89,
+            "type": "itin",
+            "text": "912-94-1234"
+          },
+          {
+            "start": 91,
+            "end": 102,
+            "type": "itin",
+            "text": "912-99-1234"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}"
+      },
+      "rationale": [
+        "The IRS assigns the fourth and fifth digits from 50 to 65, 70 to 88, 90 to 92, and 94 to 99 (IRS Publication 4757). These are the edges of those ranges.",
+        "onlyValidRanges keeps every one of them."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/outside-ranges",
+      "text": "912-49-1234, 912-66-1234, 912-89-1234, 912-00-1234",
+      "policy": "policies/itin-redact.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 11,
+            "type": "itin",
+            "text": "912-49-1234"
+          },
+          {
+            "start": 13,
+            "end": 24,
+            "type": "itin",
+            "text": "912-66-1234"
+          },
+          {
+            "start": 26,
+            "end": 37,
+            "type": "itin",
+            "text": "912-89-1234"
+          },
+          {
+            "start": 39,
+            "end": 50,
+            "type": "itin",
+            "text": "912-00-1234"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}"
+      },
+      "rationale": [
+        "49, 66, 89, and 00 are outside the ranges the IRS assigns. 89 is reserved for other programs (IRM 3.21.263).",
+        "Without onlyValidRanges, any value of the right shape that begins with 9 is reported, because an invalid ITIN on a document is still sensitive."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/negative-outside-ranges-only-valid-ranges",
+      "text": "912-49-1234, 912-66-1234, 912-89-1234, 912-00-1234",
+      "policy": "policies/itin-valid-ranges.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "912-49-1234, 912-66-1234, 912-89-1234, 912-00-1234"
+      },
+      "rationale": [
+        "49, 66, 89, and 00 are outside the ranges the IRS assigns. 89 is reserved for other programs (IRM 3.21.263).",
+        "onlyValidRanges drops them."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/atin",
+      "text": "the number is 912-93-1234.",
+      "policy": "policies/itin-redact.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 25,
+            "type": "itin",
+            "text": "912-93-1234"
+          }
+        ],
+        "filtered_text": "the number is {{{REDACTED-itin}}}."
+      },
+      "rationale": [
+        "An ATIN, an adoption taxpayer number, begins with 9 and always has 93 as its fourth and fifth digits (IRM 3.13.40.2.1).",
+        "Without onlyValidRanges, any value of the right shape that begins with 9 is reported, because an invalid ITIN on a document is still sensitive."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/negative-atin-only-valid-ranges",
+      "text": "the number is 912-93-1234.",
+      "policy": "policies/itin-valid-ranges.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the number is 912-93-1234."
+      },
+      "rationale": [
+        "An ATIN, an adoption taxpayer number, begins with 9 and always has 93 as its fourth and fifth digits (IRM 3.13.40.2.1).",
+        "onlyValidRanges drops it, since it is not an ITIN."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "policy": "policies/itin-ssn-redact.json",
+  "tags": [
+    "multi-filter",
+    "itin",
+    "ssn"
+  ],
+  "cases": [
+    {
+      "id": "multi-filter/itin-and-ssn",
+      "text": "itin 912-70-1234 and ssn 123-45-6789",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 16,
+            "type": "itin",
+            "text": "912-70-1234"
+          },
+          {
+            "start": 25,
+            "end": 36,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "itin {{{REDACTED-itin}}} and ssn {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "The two have the same shape, and the first digit says which one a value is: an ITIN begins with 9 and an SSN never does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "multi-filter/leading-nine-is-never-ssn",
+      "text": "912-70-1234, 912 70 1234, 912701234",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 11,
+            "type": "itin",
+            "text": "912-70-1234"
+          },
+          {
+            "start": 13,
+            "end": 24,
+            "type": "itin",
+            "text": "912 70 1234"
+          },
+          {
+            "start": 26,
+            "end": 35,
+            "type": "itin",
+            "text": "912701234"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-itin}}}, {{{REDACTED-itin}}}, {{{REDACTED-itin}}}"
+      },
+      "rationale": [
+        "An SSN never begins with 9, so with both filters on, a value that does is an ITIN in every form."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}
