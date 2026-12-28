@@ -78,6 +78,84 @@
         "Parentheses around a whole phone number belong to the sentence, so they are not part of the span and stay in the text."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/negative-region-gb-years",
+      "text": "It happened in 1999 and again in 2024.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "It happened in 1999 and again in 2024."
+      },
+      "rationale": [
+        "GB has short numbers, so a few digits can be a possible number there. A number written without a + needs at least 7 digits, not counting its national prefix, unless it is a valid number of the region.",
+        "A year has four digits and is not a phone number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/negative-region-gb-code",
+      "text": "Code CA90210 was entered.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Code CA90210 was entered."
+      },
+      "rationale": [
+        "GB has short numbers, so a few digits can be a possible number there. A number written without a + needs at least 7 digits, not counting its national prefix, unless it is a valid number of the region.",
+        "Five digits inside a code are not a phone number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/negative-region-gb-decimal",
+      "text": "The ratio was 3.14159 overall.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "The ratio was 3.14159 overall."
+      },
+      "rationale": [
+        "GB has short numbers, so a few digits can be a possible number there. A number written without a + needs at least 7 digits, not counting its national prefix, unless it is a valid number of the region.",
+        "The digits of a decimal are not a phone number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/region-gb-beside-short-code",
+      "text": "Values 020 7946 0958 and AB-1234 are on file.",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 20,
+            "type": "phone-number",
+            "text": "020 7946 0958"
+          }
+        ],
+        "filtered_text": "Values {{{REDACTED-phone-number}}} and AB-1234 are on file."
+      },
+      "rationale": [
+        "A full national number is still found.",
+        "The four digits of the code beside it are too few to be a number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "phone-number/region-gb-without-area-code",
+      "text": "Call 7946 0958 now.",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 14,
+            "type": "phone-number",
+            "text": "7946 0958"
+          }
+        ],
+        "filtered_text": "Call {{{REDACTED-phone-number}}} now."
+      },
+      "rationale": [
+        "A local number of eight digits, written without its area code, has enough digits to be reported."
+      ],
+      "since": "0.2.0"
     }
   ]
 }
