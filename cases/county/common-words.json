@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "policy": "policies/county-terms-common-words.json",
+  "tags": [
+    "dictionary",
+    "county"
+  ],
+  "cases": [
+    {
+      "id": "county/common-word-term-start-of-sentence",
+      "text": "Lake levels are down.",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 4,
+            "type": "county",
+            "text": "Lake"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-county}}} levels are down."
+      },
+      "rationale": [
+        "A term is reported wherever it appears, in any case, because the policy chose it. That it is also a common word does not change that."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "county/common-word-term-lowercase",
+      "text": "The judge heard it by the lake.",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 15,
+            "type": "county",
+            "text": "heard"
+          },
+          {
+            "start": 26,
+            "end": 30,
+            "type": "county",
+            "text": "lake"
+          }
+        ],
+        "filtered_text": "The judge {{{REDACTED-county}}} it by the {{{REDACTED-county}}}."
+      },
+      "rationale": [
+        "A term is reported wherever it appears, in any case, because the policy chose it. That it is also a common word does not change that."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "county/common-word-term-capitals",
+      "text": "HEARD on appeal",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 5,
+            "type": "county",
+            "text": "HEARD"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-county}}} on appeal"
+      },
+      "rationale": [
+        "A term is reported wherever it appears, in any case, because the policy chose it. That it is also a common word does not change that."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "county/negative-common-words-not-terms",
+      "text": "The cook had coffee that day.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "The cook had coffee that day."
+      },
+      "rationale": [
+        "'cook', 'coffee', and 'day' are counties as well as words, but they are not in the policy's terms, and terms given in a policy replace the bundled list."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

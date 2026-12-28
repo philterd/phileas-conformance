@@ -1,0 +1,17 @@
+{
+  "name": "county-terms-common-words",
+  "identifiers": {
+    "county": {
+      "terms": [
+        "Heard",
+        "Lake"
+      ],
+      "fuzzy": false,
+      "countyFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}
