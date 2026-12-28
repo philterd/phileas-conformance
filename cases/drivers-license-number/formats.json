@@ -118,6 +118,88 @@
         "A letter followed by seven digits, the California format. The letter sets it apart from an ordinary number, so it needs no contextual term."
       ],
       "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/joined-term",
+      "text": "On file: DL-1234567.",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 19,
+            "type": "drivers-license-number",
+            "text": "1234567"
+          }
+        ],
+        "filtered_text": "On file: DL-{{{REDACTED-drivers-license-number}}}."
+      },
+      "rationale": [
+        "A term joined to the number by a hyphen is a label for it, so it counts as the contextual term the number needs. Only the digits are redacted."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/joined-term-lowercase-dl",
+      "text": "On file: dl-1234567.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "On file: dl-1234567."
+      },
+      "rationale": [
+        "Lowercase 'dl' is usually the deciliter unit, so it counts only in capitals, as it does when it is a separate word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/joined-term-hyphenated-groups",
+      "text": "On file: DL-1234-5678-9012.",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 16,
+            "type": "drivers-license-number",
+            "text": "1234"
+          },
+          {
+            "start": 17,
+            "end": 21,
+            "type": "drivers-license-number",
+            "text": "5678"
+          },
+          {
+            "start": 22,
+            "end": 26,
+            "type": "drivers-license-number",
+            "text": "9012"
+          }
+        ],
+        "filtered_text": "On file: DL-{{{REDACTED-drivers-license-number}}}-{{{REDACTED-drivers-license-number}}}-{{{REDACTED-drivers-license-number}}}."
+      },
+      "rationale": [
+        "A term joined to the number by a hyphen is a label for it, so it counts as the contextual term the number needs. Only the digits are redacted.",
+        "A license printed in hyphenated groups after a joined term is redacted in full, because each hyphen continues it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "drivers-license-number/joined-term-chain-ends-at-space",
+      "text": "On file: DL-1234 and 5678.",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 16,
+            "type": "drivers-license-number",
+            "text": "1234"
+          }
+        ],
+        "filtered_text": "On file: DL-{{{REDACTED-drivers-license-number}}} and 5678."
+      },
+      "rationale": [
+        "Only a hyphen continues a number after a joined term, so a later number after a space or a word is not part of it."
+      ],
+      "since": "0.2.0"
     }
   ]
 }
