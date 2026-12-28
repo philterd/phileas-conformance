@@ -23,7 +23,7 @@
         "filtered_text": "Account 2107 is open."
       },
       "rationale": [
-        "LAST_4 keeps the last four characters, as rules that limit an account number to its last four digits require."
+        "LAST_4 keeps the last four letters or digits, as rules that limit an account number to its last four digits require."
       ],
       "since": "0.2.0"
     },
