@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "url": {
+      "urlFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "requireHttpWwwPrefix": false
+    }
+  }
+}

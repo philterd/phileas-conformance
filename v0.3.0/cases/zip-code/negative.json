@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "policy": "policies/zip-code-redact.json",
+  "tags": [
+    "regex",
+    "zip-code",
+    "negative"
+  ],
+  "cases": [
+    {
+      "id": "zip-code/negative-letters-appended",
+      "text": "the zip is 90210abd.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the zip is 90210abd."
+      },
+      "rationale": [
+        "Letters immediately after the digits mean this is not a ZIP."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "zip-code/negative-seven-digits",
+      "text": "George Washington was president and his ssn was 123-45-6789 and he lived in 9021032.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "George Washington was president and his ssn was 123-45-6789 and he lived in 9021032."
+      },
+      "rationale": [
+        "Seven digits is neither a ZIP nor a ZIP+4."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "zip-code/negative-four-digits",
+      "text": "zip 1234",
+      "expect": {
+        "spans": [],
+        "filtered_text": "zip 1234"
+      },
+      "rationale": [
+        "Four digits is not a ZIP."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "zip-code/negative-six-digits",
+      "text": "zip 123456",
+      "expect": {
+        "spans": [],
+        "filtered_text": "zip 123456"
+      },
+      "rationale": [
+        "Six digits is not a ZIP."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "zip-code/negative-decimal-places",
+      "text": "The ratio was 3.14159 overall.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "The ratio was 3.14159 overall."
+      },
+      "rationale": [
+        "Five digits right after a digit and a period are the decimal places of a number, not a ZIP code."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/negative-decimal-places-grouped",
+      "text": "The total was 1,234.56789 overall.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "The total was 1,234.56789 overall."
+      },
+      "rationale": [
+        "Five digits right after a digit and a period are the decimal places of a number, not a ZIP code.",
+        "A comma that groups the thousands does not change that."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/negative-case-number",
+      "text": "Case 2026-00847 filed",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Case 2026-00847 filed"
+      },
+      "rationale": [
+        "The five digits are part of a case number, joined to it by a hyphen."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "zip-code/negative-reference-code",
+      "text": "Ref FR-48213 ok",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Ref FR-48213 ok"
+      },
+      "rationale": [
+        "The five digits are part of a reference code, joined to its letters by a hyphen."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

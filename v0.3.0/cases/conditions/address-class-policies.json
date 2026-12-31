@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "tags": [
+    "conditions",
+    "policy",
+    "street-address"
+  ],
+  "cases": [
+    {
+      "id": "conditions/address-not-organizational-keeps-office",
+      "text": "Cole LLP, 200 Oak Avenue",
+      "policy": "policies/street-address-class-not-organizational.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Cole LLP, 200 Oak Avenue"
+      },
+      "rationale": [
+        "No strategy applies to an organizational address, so it is left in the text.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/address-not-organizational-redacts-no-cue",
+      "text": "Deliver to 12 Elm Street today.",
+      "policy": "policies/street-address-class-not-organizational.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 24,
+            "type": "street-address",
+            "text": "12 Elm Street"
+          }
+        ],
+        "filtered_text": "Deliver to {{{REDACTED-street-address}}} today."
+      },
+      "rationale": [
+        "An address with no cue word is not organizational, so a policy that leaves only offices still redacts it.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/address-added-cue",
+      "text": "Community Health Clinic, 200 Oak Avenue",
+      "policy": "policies/street-address-class-cues-added.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 25,
+            "end": 39,
+            "type": "street-address",
+            "text": "200 Oak Avenue"
+          }
+        ],
+        "filtered_text": "Community Health Clinic, OFFICE"
+      },
+      "rationale": [
+        "A policy can add a cue word for a class.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/address-added-cue-keeps-defaults",
+      "text": "Cole LLP, 200 Oak Avenue",
+      "policy": "policies/street-address-class-cues-added.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 24,
+            "type": "street-address",
+            "text": "200 Oak Avenue"
+          }
+        ],
+        "filtered_text": "Cole LLP, OFFICE"
+      },
+      "rationale": [
+        "A cue word in the policy adds to the default ones.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/address-replaced-cue",
+      "text": "Dana Cole chambers, 200 Oak Avenue",
+      "policy": "policies/street-address-class-cues-replaced.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 20,
+            "end": 34,
+            "type": "street-address",
+            "text": "200 Oak Avenue"
+          }
+        ],
+        "filtered_text": "Dana Cole chambers, OFFICE"
+      },
+      "rationale": [
+        "With defaultCueWords off, the policy's cue words are used.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/address-replaced-cue-drops-defaults",
+      "text": "Cole LLP, 200 Oak Avenue",
+      "policy": "policies/street-address-class-cues-replaced.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 24,
+            "type": "street-address",
+            "text": "200 Oak Avenue"
+          }
+        ],
+        "filtered_text": "Cole LLP, UNKNOWN"
+      },
+      "rationale": [
+        "With defaultCueWords off, a default cue word no longer counts.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

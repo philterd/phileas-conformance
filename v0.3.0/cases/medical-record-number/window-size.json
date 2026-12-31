@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "policy": "policies/medical-record-number-window-2.json",
+  "tags": [
+    "regex",
+    "cue-word",
+    "medical-record-number"
+  ],
+  "cases": [
+    {
+      "id": "medical-record-number/window-size-within",
+      "text": "MRN noted 00482913",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 18,
+            "type": "medical-record-number",
+            "text": "00482913"
+          }
+        ],
+        "filtered_text": "MRN noted {{{REDACTED-medical-record-number}}}"
+      },
+      "rationale": [
+        "The policy sets windowSize to 2, and the cue word is the second token before the value."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/window-size-beyond",
+      "text": "MRN noted here 00482913",
+      "expect": {
+        "spans": [],
+        "filtered_text": "MRN noted here 00482913"
+      },
+      "rationale": [
+        "The policy sets windowSize to 2, and the cue word is the third token before the value, so the value is not detected.",
+        "The same text would be detected with the default window of five tokens."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

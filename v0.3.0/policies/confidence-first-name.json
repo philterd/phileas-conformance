@@ -1,0 +1,14 @@
+{
+  "identifiers": {
+    "firstName": {
+      "terms": [
+        "Zorvane"
+      ],
+      "firstNameFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

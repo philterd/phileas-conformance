@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "tags": [
+    "conditions",
+    "policy",
+    "confidence"
+  ],
+  "cases": [
+    {
+      "id": "conditions/confidence-at-least-satisfied",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-condition-confidence-at-least.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn MATCHED"
+      },
+      "rationale": [
+        "The pattern for a hyphenated SSN is reported with a confidence above 0.5, so the condition holds and its strategy is used.",
+        "The form of the condition was settled in philterd/phisql#58."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/confidence-less-than-not-satisfied",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-condition-confidence-less-than.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "The confidence is not below 0.1, so the value falls through to the next strategy.",
+        "The form of the condition was settled in philterd/phisql#58."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/confidence-and-both-true",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-condition-confidence-and-both-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn MATCHED"
+      },
+      "rationale": [
+        "'and' joins two conditions, and both hold.",
+        "The form of the condition was settled in philterd/phisql#58."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/confidence-and-one-false",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-condition-confidence-and-one-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "'and' joins two conditions, and the second does not hold, so the value falls through to the next strategy.",
+        "The form of the condition was settled in philterd/phisql#58."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/confidence-equals-satisfied",
+      "text": "number 123-45-6789",
+      "policy": "policies/ssn-condition-confidence-equals.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 18,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "number MATCHED"
+      },
+      "rationale": [
+        "A hyphenated SSN with no contextual term near it has a confidence of 0.90, and == is the form for equality. The text has no such term, because one raises the confidence.",
+        "The form of the condition was settled in philterd/phisql#58."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/confidence-equals-not-satisfied",
+      "text": "number 123-45-6789",
+      "policy": "policies/ssn-condition-confidence-equals-one.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 7,
+            "end": 18,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "number {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "With no contextual term near it, a hyphenated SSN has a confidence of 0.90, not 1.0, so the value falls through to the next strategy.",
+        "The form of the condition was settled in philterd/phisql#58."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

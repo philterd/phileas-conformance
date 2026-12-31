@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "policy": "policies/street-address-class.json",
+  "tags": [
+    "conditions",
+    "street-address"
+  ],
+  "cases": [
+    {
+      "id": "conditions/address-resides-at",
+      "text": "Pat Avery resides at 12 Elm Street.",
+      "expect": {
+        "spans": [
+          {
+            "start": 21,
+            "end": 34,
+            "type": "street-address",
+            "text": "12 Elm Street"
+          }
+        ],
+        "filtered_text": "Pat Avery resides at HOME."
+      },
+      "rationale": [
+        "'resides at' near an address says it is a home.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/address-home-address-after",
+      "text": "12 Elm Street is the home address on file.",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 13,
+            "type": "street-address",
+            "text": "12 Elm Street"
+          }
+        ],
+        "filtered_text": "HOME is the home address on file."
+      },
+      "rationale": [
+        "A residential cue word counts before or after the address.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/address-after-firm",
+      "text": "Cole LLP, 200 Oak Avenue",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 24,
+            "type": "street-address",
+            "text": "200 Oak Avenue"
+          }
+        ],
+        "filtered_text": "Cole LLP, OFFICE"
+      },
+      "rationale": [
+        "An organizational cue word counts only when it comes right before the address, with nothing but punctuation, spaces, or a line break between them.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/address-after-firm-line-break",
+      "text": "Cole LLP\n200 Oak Avenue",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 23,
+            "type": "street-address",
+            "text": "200 Oak Avenue"
+          }
+        ],
+        "filtered_text": "Cole LLP\nOFFICE"
+      },
+      "rationale": [
+        "An organizational cue word counts only when it comes right before the address, with nothing but punctuation, spaces, or a line break between them. Letterheads put the address on the line below the firm.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/address-firm-not-adjacent",
+      "text": "Cole LLP represents Pat Avery, 12 Elm Street",
+      "expect": {
+        "spans": [
+          {
+            "start": 31,
+            "end": 44,
+            "type": "street-address",
+            "text": "12 Elm Street"
+          }
+        ],
+        "filtered_text": "Cole LLP represents Pat Avery, UNKNOWN"
+      },
+      "rationale": [
+        "An organizational cue word counts only when it comes right before the address, with nothing but punctuation, spaces, or a line break between them. The address here is the client's, and counting the firm would leave a home address in the text.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/address-after-law-offices-of",
+      "text": "Law Offices of Dana Cole, 200 Oak Avenue",
+      "expect": {
+        "spans": [
+          {
+            "start": 26,
+            "end": 40,
+            "type": "street-address",
+            "text": "200 Oak Avenue"
+          }
+        ],
+        "filtered_text": "Law Offices of Dana Cole, OFFICE"
+      },
+      "rationale": [
+        "'Law Offices of' and the name after it are one cue.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/address-law-offices-of-for-client",
+      "text": "Law Offices of Dana Cole for Pat Avery, 12 Elm Street",
+      "expect": {
+        "spans": [
+          {
+            "start": 40,
+            "end": 53,
+            "type": "street-address",
+            "text": "12 Elm Street"
+          }
+        ],
+        "filtered_text": "Law Offices of Dana Cole for Pat Avery, UNKNOWN"
+      },
+      "rationale": [
+        "'for' ends the name after 'Law Offices of', so the cue is not right before the address.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/address-both-cues",
+      "text": "Pat Avery resides at Cole LLP, 200 Oak Avenue",
+      "expect": {
+        "spans": [
+          {
+            "start": 31,
+            "end": 45,
+            "type": "street-address",
+            "text": "200 Oak Avenue"
+          }
+        ],
+        "filtered_text": "Pat Avery resides at Cole LLP, HOME"
+      },
+      "rationale": [
+        "With both kinds of cue the address is residential, since leaving a home address in the text is the worse mistake.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/address-no-cue",
+      "text": "Deliver to 12 Elm Street today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 24,
+            "type": "street-address",
+            "text": "12 Elm Street"
+          }
+        ],
+        "filtered_text": "Deliver to UNKNOWN today."
+      },
+      "rationale": [
+        "With no cue word, nothing says whose address it is.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

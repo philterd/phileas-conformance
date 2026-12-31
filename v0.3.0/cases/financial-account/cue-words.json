@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "policy": "policies/financial-account-redact.json",
+  "tags": [
+    "regex",
+    "cue-word",
+    "financial-account"
+  ],
+  "cases": [
+    {
+      "id": "financial-account/after-account",
+      "text": "Account 884122107 was closed.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "financial-account",
+            "text": "884122107"
+          }
+        ],
+        "filtered_text": "Account {{{REDACTED-financial-account}}} was closed."
+      },
+      "rationale": [
+        "Account numbers have no fixed format or check digit, so 6 to 17 digits count only after a cue word. The cue word is not part of the value."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/without-cue-word",
+      "text": "Reference 884122107 was closed.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Reference 884122107 was closed."
+      },
+      "rationale": [
+        "The same digits with no cue word could be any reference number, so they are not an account number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/cue-word-after-the-number",
+      "text": "884122107 is the account.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "884122107 is the account."
+      },
+      "rationale": [
+        "The cue word must come before the number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/uppercase-cue-word",
+      "text": "ACCOUNT 884122107",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "financial-account",
+            "text": "884122107"
+          }
+        ],
+        "filtered_text": "ACCOUNT {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "Cue words match without regard to case."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/after-account-no",
+      "text": "Account No. 12345678",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 20,
+            "type": "financial-account",
+            "text": "12345678"
+          }
+        ],
+        "filtered_text": "Account No. {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "The cue word \"account\" is within the window before the number, so \"Account No.\" needs no entry of its own."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/after-account-number-colon",
+      "text": "Account number: 5555666677",
+      "expect": {
+        "spans": [
+          {
+            "start": 16,
+            "end": 26,
+            "type": "financial-account",
+            "text": "5555666677"
+          }
+        ],
+        "filtered_text": "Account number: {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "A label with a colon is a common form on statements."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/after-acct",
+      "text": "Acct. 884122107",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 15,
+            "type": "financial-account",
+            "text": "884122107"
+          }
+        ],
+        "filtered_text": "Acct. {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "\"acct\" is a default cue word, with or without a period."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/hash-joined-to-acct",
+      "text": "Acct#884122107",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 14,
+            "type": "financial-account",
+            "text": "884122107"
+          }
+        ],
+        "filtered_text": "Acct#{{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "A # may follow the cue word with no space, and is not part of the value."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/after-a-slash-c",
+      "text": "a/c 884122107",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 13,
+            "type": "financial-account",
+            "text": "884122107"
+          }
+        ],
+        "filtered_text": "a/c {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "\"a/c\" is a default cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/after-loan-no",
+      "text": "Loan No. 8841 22107",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "type": "financial-account",
+            "text": "8841 22107"
+          }
+        ],
+        "filtered_text": "Loan No. {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "\"loan no.\" is a default cue word, since a loan number identifies a financial account."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/after-loan-number",
+      "text": "Loan Number 884122107",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 21,
+            "type": "financial-account",
+            "text": "884122107"
+          }
+        ],
+        "filtered_text": "Loan Number {{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "\"loan number\" is a default cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/after-loan-hash",
+      "text": "Loan #884122107",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 15,
+            "type": "financial-account",
+            "text": "884122107"
+          }
+        ],
+        "filtered_text": "Loan #{{{REDACTED-financial-account}}}"
+      },
+      "rationale": [
+        "\"loan #\" is a default cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/word-starting-with-a-cue-word",
+      "text": "Accounting 884122107",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Accounting 884122107"
+      },
+      "rationale": [
+        "A cue word must be a whole word. \"Accounting\" is not \"account\"."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "financial-account/cue-word-outside-window",
+      "text": "Account one two three four five 884122107",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Account one two three four five 884122107"
+      },
+      "rationale": [
+        "The cue word is more than five tokens before the number, which is the default window."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

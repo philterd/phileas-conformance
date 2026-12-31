@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "mbi": {
+      "mbiFilterStrategies": [
+        {
+          "strategy": "REDACT",
+          "redactionFormat": "{{{REDACTED-%t}}}"
+        }
+      ]
+    }
+  }
+}

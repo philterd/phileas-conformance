@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "tags": [
+    "ignored",
+    "options"
+  ],
+  "cases": [
+    {
+      "id": "ignored/filter-pattern-suppresses-its-filter",
+      "text": "ssn 123-45-6789 and 555-55-1234",
+      "policy": "policies/ssn-filter-ignored-pattern.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 20,
+            "end": 31,
+            "type": "ssn",
+            "text": "555-55-1234"
+          }
+        ],
+        "filtered_text": "ssn 123-45-6789 and {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "An ignoredPatterns entry on the ssn filter suppresses the SSN it matches; the other SSN is still redacted."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ignored/filter-pattern-does-not-suppress-other-filter",
+      "text": "ssn 123-45-6789 and 555-55-1234",
+      "policy": "policies/ssn-filter-ignored-pattern-with-identifier.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "id",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 20,
+            "end": 31,
+            "type": "ssn",
+            "text": "555-55-1234"
+          }
+        ],
+        "filtered_text": "ssn {{{REDACTED-id}}} and {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "The ignored pattern is set on the ssn filter only, so it does not stop the custom identifier filter, whose pattern also matches 123-45-6789, from detecting it.",
+        "A filter's ignore list is scoped to that filter, unlike the policy's."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ignored/policy-pattern-suppresses-every-filter",
+      "text": "ssn 123-45-6789 and 555-55-1234",
+      "policy": "policies/policy-ignored-pattern-with-identifier.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 20,
+            "end": 31,
+            "type": "ssn",
+            "text": "555-55-1234"
+          }
+        ],
+        "filtered_text": "ssn 123-45-6789 and {{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "The same pattern set on the policy rather than on a filter applies to every filter, so neither the ssn nor the identifier filter reports 123-45-6789."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

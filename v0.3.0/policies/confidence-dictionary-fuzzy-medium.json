@@ -1,0 +1,18 @@
+{
+  "identifiers": {
+    "dictionaries": [
+      {
+        "terms": [
+          "Redwood"
+        ],
+        "fuzzy": true,
+        "sensitivity": "medium",
+        "customFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ]
+      }
+    ]
+  }
+}

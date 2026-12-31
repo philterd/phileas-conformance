@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "policy": "policies/bank-routing-number-redact.json",
+  "tags": [
+    "regex",
+    "bank-routing-number"
+  ],
+  "cases": [
+    {
+      "id": "bank-routing-number/prefix-12-common",
+      "text": "routing 123456780 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "bank-routing-number",
+            "text": "123456780"
+          }
+        ],
+        "filtered_text": "routing {{{REDACTED-bank-routing-number}}} today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80, and passes the ABA checksum."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/prefix-61",
+      "text": "routing 610000005 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "bank-routing-number",
+            "text": "610000005"
+          }
+        ],
+        "filtered_text": "routing {{{REDACTED-bank-routing-number}}} today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80, and passes the ABA checksum."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/prefix-72",
+      "text": "routing 720000005 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "bank-routing-number",
+            "text": "720000005"
+          }
+        ],
+        "filtered_text": "routing {{{REDACTED-bank-routing-number}}} today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80, and passes the ABA checksum."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/prefix-80",
+      "text": "routing 800000006 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "bank-routing-number",
+            "text": "800000006"
+          }
+        ],
+        "filtered_text": "routing {{{REDACTED-bank-routing-number}}} today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80, and passes the ABA checksum."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/negative-prefix-99",
+      "text": "routing 990000013 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "routing 990000013 today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80. This one passes the checksum by chance, as one in ten nine-digit numbers does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/negative-all-zeros",
+      "text": "routing 000000000 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "routing 000000000 today"
+      },
+      "rationale": [
+        "All zeros passes the checksum but is a placeholder, not a routing number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/prefix-00",
+      "text": "routing 001234561 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "bank-routing-number",
+            "text": "001234561"
+          }
+        ],
+        "filtered_text": "routing {{{REDACTED-bank-routing-number}}} today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80, and passes the ABA checksum."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/prefix-12",
+      "text": "routing 120000003 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "bank-routing-number",
+            "text": "120000003"
+          }
+        ],
+        "filtered_text": "routing {{{REDACTED-bank-routing-number}}} today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80, and passes the ABA checksum."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/negative-prefix-13",
+      "text": "routing 130000006 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "routing 130000006 today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80. This one passes the checksum by chance, as one in ten nine-digit numbers does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/negative-prefix-20",
+      "text": "routing 200000004 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "routing 200000004 today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80. This one passes the checksum by chance, as one in ten nine-digit numbers does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/prefix-21",
+      "text": "routing 210000007 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "bank-routing-number",
+            "text": "210000007"
+          }
+        ],
+        "filtered_text": "routing {{{REDACTED-bank-routing-number}}} today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80, and passes the ABA checksum."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/prefix-32",
+      "text": "routing 320000007 today",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 17,
+            "type": "bank-routing-number",
+            "text": "320000007"
+          }
+        ],
+        "filtered_text": "routing {{{REDACTED-bank-routing-number}}} today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80, and passes the ABA checksum."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/negative-prefix-33",
+      "text": "routing 330000000 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "routing 330000000 today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80. This one passes the checksum by chance, as one in ten nine-digit numbers does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/negative-prefix-60",
+      "text": "routing 600000002 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "routing 600000002 today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80. This one passes the checksum by chance, as one in ten nine-digit numbers does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/negative-prefix-73",
+      "text": "routing 730000008 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "routing 730000008 today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80. This one passes the checksum by chance, as one in ten nine-digit numbers does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/negative-prefix-79",
+      "text": "routing 790000006 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "routing 790000006 today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80. This one passes the checksum by chance, as one in ten nine-digit numbers does."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "bank-routing-number/negative-prefix-81",
+      "text": "routing 810000009 today",
+      "expect": {
+        "spans": [],
+        "filtered_text": "routing 810000009 today"
+      },
+      "rationale": [
+        "A routing number begins with 00 to 12, 21 to 32, 61 to 72, or 80. This one passes the checksum by chance, as one in ten nine-digit numbers does."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

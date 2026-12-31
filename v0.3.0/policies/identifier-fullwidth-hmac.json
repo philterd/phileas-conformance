@@ -1,0 +1,20 @@
+{
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "identifiers": [
+      {
+        "classification": "code",
+        "pattern": "[0-9０-９]{6}",
+        "caseSensitive": true,
+        "identifierFilterStrategies": [
+          {
+            "strategy": "HMAC_SHA256_REPLACE",
+            "hmacLength": 16
+          }
+        ]
+      }
+    ]
+  }
+}

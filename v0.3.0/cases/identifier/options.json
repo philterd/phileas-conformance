@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "tags": [
+    "regex",
+    "options",
+    "identifier"
+  ],
+  "cases": [
+    {
+      "id": "identifier/group-number-whole-match",
+      "text": "see ACCT-482913 now",
+      "policy": "policies/identifier-group-number-0.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "id",
+            "text": "ACCT-482913"
+          }
+        ],
+        "filtered_text": "see {{{REDACTED-id}}} now"
+      },
+      "rationale": [
+        "groupNumber is 0, the whole match, so the label is redacted with the number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "identifier/group-number-capture-group",
+      "text": "see ACCT-482913 now",
+      "policy": "policies/identifier-group-number-1.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 15,
+            "type": "id",
+            "text": "482913"
+          }
+        ],
+        "filtered_text": "see ACCT-{{{REDACTED-id}}} now"
+      },
+      "rationale": [
+        "groupNumber is 1: the pattern matches on the ACCT- label, and only the first capture group, the number, is the span.",
+        "The label is left in the text, which is what a capture group is for."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "identifier/no-validator-keeps-both",
+      "text": "num 4111111111111111 and 4111111111111112",
+      "policy": "policies/identifier-no-validator.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 20,
+            "type": "id",
+            "text": "4111111111111111"
+          },
+          {
+            "start": 25,
+            "end": 41,
+            "type": "id",
+            "text": "4111111111111112"
+          }
+        ],
+        "filtered_text": "num {{{REDACTED-id}}} and {{{REDACTED-id}}}"
+      },
+      "rationale": [
+        "With no validator, every sixteen-digit run matches the pattern."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "identifier/luhn-validator-keeps-valid-only",
+      "text": "num 4111111111111111 and 4111111111111112",
+      "policy": "policies/identifier-luhn-validator.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 20,
+            "type": "id",
+            "text": "4111111111111111"
+          }
+        ],
+        "filtered_text": "num {{{REDACTED-id}}} and 4111111111111112"
+      },
+      "rationale": [
+        "validator is luhn: a match is kept only if it passes the Luhn check, so 4111111111111112 is dropped and 4111111111111111 kept."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

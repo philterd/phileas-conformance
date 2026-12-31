@@ -1,0 +1,11 @@
+{
+  "identifiers": {
+    "driversLicense": {
+      "driversLicenseFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

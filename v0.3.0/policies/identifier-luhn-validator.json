@@ -1,0 +1,16 @@
+{
+  "identifiers": {
+    "identifiers": [
+      {
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ],
+        "pattern": "\\b\\d{16}\\b",
+        "validator": "luhn",
+        "classification": "card-like"
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "tags": [
+    "regex",
+    "options",
+    "url"
+  ],
+  "cases": [
+    {
+      "id": "url/prefix-required-rejects-bare-domain",
+      "text": "see example.com now",
+      "policy": "policies/url-require-prefix-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "see example.com now"
+      },
+      "rationale": [
+        "requireHttpWwwPrefix is true: a bare domain name with no scheme and no www. is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "url/prefix-required-keeps-www",
+      "text": "see www.example.com now",
+      "policy": "policies/url-require-prefix-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 19,
+            "type": "url",
+            "text": "www.example.com"
+          }
+        ],
+        "filtered_text": "see {{{REDACTED-url}}} now"
+      },
+      "rationale": [
+        "requireHttpWwwPrefix is true, and a domain starting with www. is detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "url/prefix-not-required-keeps-bare-domain",
+      "text": "see example.com now",
+      "policy": "policies/url-require-prefix-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "url",
+            "text": "example.com"
+          }
+        ],
+        "filtered_text": "see {{{REDACTED-url}}} now"
+      },
+      "rationale": [
+        "requireHttpWwwPrefix is false: the same bare domain as url/prefix-required-rejects-bare-domain is detected."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

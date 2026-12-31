@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "policy": "policies/npi-redact.json",
+  "tags": [
+    "regex",
+    "npi"
+  ],
+  "cases": [
+    {
+      "id": "npi/leading-one",
+      "text": "the npi is 1234567893.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 21,
+            "type": "npi",
+            "text": "1234567893"
+          }
+        ],
+        "filtered_text": "the npi is {{{REDACTED-npi}}}."
+      },
+      "rationale": [
+        "The NPI check digit is the Luhn check digit computed with the prefix 80840 (CMS).",
+        "An NPI begins with 1 or 2."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "npi/leading-two",
+      "text": "the npi is 2234567891.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 21,
+            "type": "npi",
+            "text": "2234567891"
+          }
+        ],
+        "filtered_text": "the npi is {{{REDACTED-npi}}}."
+      },
+      "rationale": [
+        "The NPI check digit is the Luhn check digit computed with the prefix 80840 (CMS).",
+        "An NPI begins with 1 or 2."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "npi/negative-plain-luhn-only",
+      "text": "the number 1234567897 is not an npi.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the number 1234567897 is not an npi."
+      },
+      "rationale": [
+        "The NPI check digit is the Luhn check digit computed with the prefix 80840 (CMS).",
+        "This value passes the Luhn check only without the prefix, so it is not an NPI."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "npi/negative-first-digit",
+      "text": "the number 3234567899 is not an npi.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the number 3234567899 is not an npi."
+      },
+      "rationale": [
+        "The check digit is right, but an NPI begins with 1 or 2."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "npi/negative-inside-longer-run",
+      "text": "the number 123456789312 is not an npi.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the number 123456789312 is not an npi."
+      },
+      "rationale": [
+        "The first ten digits pass the check, but they are part of a longer number."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

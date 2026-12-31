@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "policy": "policies/zip-code-class.json",
+  "tags": [
+    "conditions",
+    "zip-code"
+  ],
+  "cases": [
+    {
+      "id": "conditions/zip-code-after-home-address",
+      "text": "Pat Avery resides at 12 Elm Street, Springfield, IL 62704",
+      "expect": {
+        "spans": [
+          {
+            "start": 52,
+            "end": 57,
+            "type": "zip-code",
+            "text": "62704"
+          }
+        ],
+        "filtered_text": "Pat Avery resides at 12 Elm Street, Springfield, IL HOME"
+      },
+      "rationale": [
+        "A ZIP code takes the class of the street address before it.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/zip-code-after-office-line-break",
+      "text": "Cole LLP, 200 Oak Avenue\nSpringfield, IL 62704",
+      "expect": {
+        "spans": [
+          {
+            "start": 41,
+            "end": 46,
+            "type": "zip-code",
+            "text": "62704"
+          }
+        ],
+        "filtered_text": "Cole LLP, 200 Oak Avenue\nSpringfield, IL OFFICE"
+      },
+      "rationale": [
+        "A ZIP code takes the class of the street address before it, including one on the line above.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/zip-code-after-address-without-cue",
+      "text": "Deliver to 12 Elm Street, Springfield, IL 62704",
+      "expect": {
+        "spans": [
+          {
+            "start": 42,
+            "end": 47,
+            "type": "zip-code",
+            "text": "62704"
+          }
+        ],
+        "filtered_text": "Deliver to 12 Elm Street, Springfield, IL UNKNOWN"
+      },
+      "rationale": [
+        "The street address before it has no class, so the ZIP code has none.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/zip-code-without-address",
+      "text": "Mail sent to IL 62704 was returned.",
+      "expect": {
+        "spans": [
+          {
+            "start": 16,
+            "end": 21,
+            "type": "zip-code",
+            "text": "62704"
+          }
+        ],
+        "filtered_text": "Mail sent to IL UNKNOWN was returned."
+      },
+      "rationale": [
+        "With no street address before it, nothing says whose ZIP code it is.",
+        "The classes and their cue words are defined in philterd/phisql#50."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "config": {
+    "splitting": {
+      "enabled": true,
+      "threshold": 40,
+      "method": "newline"
+    }
+  },
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

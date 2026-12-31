@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "policy": "policies/date-condition-birthdate-window.json",
+  "tags": [
+    "conditions",
+    "date"
+  ],
+  "cases": [
+    {
+      "id": "conditions/birthdate-cue-inside-window",
+      "text": "Born there on 04/12/1961.",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 24,
+            "type": "date",
+            "text": "04/12/1961"
+          }
+        ],
+        "filtered_text": "Born there on 1961."
+      },
+      "rationale": [
+        "'Born' is the third word before the date, and windowSize is 3, so it counts."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/birthdate-cue-outside-window",
+      "text": "Born there in spring 04/12/1961.",
+      "expect": {
+        "spans": [
+          {
+            "start": 21,
+            "end": 31,
+            "type": "date",
+            "text": "04/12/1961"
+          }
+        ],
+        "filtered_text": "Born there in spring {{{REDACTED-date}}}."
+      },
+      "rationale": [
+        "'Born' is the fourth word before the date and windowSize is 3, so it does not count. The policy sets the window size because the default belongs to each implementation."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

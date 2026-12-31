@@ -1,0 +1,15 @@
+{
+  "identifiers": {
+    "identifiers": [
+      {
+        "classification": "case",
+        "pattern": "CASE-[0-9]{4}",
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ]
+      }
+    ]
+  }
+}

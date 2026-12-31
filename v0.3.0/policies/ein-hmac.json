@@ -1,0 +1,15 @@
+{
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "ein": {
+      "einFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "identifiers": {
+    "date": {
+      "windowSize": 3,
+      "dateFilterStrategies": [
+        {
+          "strategy": "TRUNCATE_TO_YEAR",
+          "condition": "token is \"birthdate\""
+        },
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "policy": "policies/itin-redact.json",
+  "tags": [
+    "regex",
+    "itin"
+  ],
+  "cases": [
+    {
+      "id": "itin/spaced-hyphens",
+      "text": "The number is 912 - 70 - 1234 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 29,
+            "type": "itin",
+            "text": "912 - 70 - 1234"
+          }
+        ],
+        "filtered_text": "The number is {{{REDACTED-itin}}} today."
+      },
+      "rationale": [
+        "OCR often puts a space on both sides of a hyphen, and the number is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/dotted",
+      "text": "The number is 912.70.1234 today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 14,
+            "end": 25,
+            "type": "itin",
+            "text": "912.70.1234"
+          }
+        ],
+        "filtered_text": "The number is {{{REDACTED-itin}}} today."
+      },
+      "rationale": [
+        "Some documents print dots between the groups, and the number is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/negative-version-number",
+      "text": "Running version 1.2.3 today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Running version 1.2.3 today."
+      },
+      "rationale": [
+        "A version number has dots but not the groups of this number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "itin/negative-decimal-amount",
+      "text": "The total is 4567.89 today.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "The total is 4567.89 today."
+      },
+      "rationale": [
+        "A decimal point in an amount does not separate groups of this number."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "policy": "policies/date-condition-not-birthdate.json",
+  "tags": [
+    "conditions",
+    "date"
+  ],
+  "cases": [
+    {
+      "id": "conditions/not-birthdate-born-on",
+      "text": "Pat Avery was born on 04/12/1961 in Dover.",
+      "expect": {
+        "spans": [
+          {
+            "start": 22,
+            "end": 32,
+            "type": "date",
+            "text": "04/12/1961"
+          }
+        ],
+        "filtered_text": "Pat Avery was born on {{{REDACTED-date}}} in Dover."
+      },
+      "rationale": [
+        "'is not' inverts 'is': the date is a birth date, so the condition is not satisfied and the next strategy applies."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/not-birthdate-hearing",
+      "text": "The hearing is set for 03/02/2026 at noon.",
+      "expect": {
+        "spans": [
+          {
+            "start": 23,
+            "end": 33,
+            "type": "date",
+            "text": "03/02/2026"
+          }
+        ],
+        "filtered_text": "The hearing is set for 2026 at noon."
+      },
+      "rationale": [
+        "The date is not a birth date, so the condition is satisfied."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

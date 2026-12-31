@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "tags": [
+    "strategies",
+    "truncate"
+  ],
+  "cases": [
+    {
+      "id": "strategies/truncate-leave-characters",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-truncate-leave-2.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn 12*********"
+      },
+      "rationale": [
+        "truncateLeaveCharacters 2 keeps the first two characters and replaces each of the other nine with the default *."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/truncate-trailing",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-truncate-trailing.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn *******6789"
+      },
+      "rationale": [
+        "truncateDirection TRAILING keeps the last characters instead of the first."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/truncate-character",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-truncate-character.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn 123########"
+      },
+      "rationale": [
+        "truncateCharacter # replaces each removed character."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/truncate-leading-default-length",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-truncate-leading.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn 123-*******"
+      },
+      "rationale": [
+        "truncateDirection LEADING with the default truncateLeaveCharacters of 4 keeps the first four characters, the hyphen among them."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/truncate-zip-plus-four",
+      "text": "zip 90210-0110",
+      "policy": "policies/zip-code-truncate-leave-2.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 14,
+            "type": "zip-code",
+            "text": "90210-0110"
+          }
+        ],
+        "filtered_text": "zip 90***"
+      },
+      "rationale": [
+        "A ZIP code is always truncated to five characters, so the +4 is dropped: with truncateLeaveCharacters 2, 90210-0110 becomes 90***."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

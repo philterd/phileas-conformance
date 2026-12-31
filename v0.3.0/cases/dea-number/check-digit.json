@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "policy": "policies/dea-number-redact.json",
+  "tags": [
+    "regex",
+    "dea-number"
+  ],
+  "cases": [
+    {
+      "id": "dea-number/two-letters",
+      "text": "the dea number is AB1234563.",
+      "expect": {
+        "spans": [
+          {
+            "start": 18,
+            "end": 27,
+            "type": "dea-number",
+            "text": "AB1234563"
+          }
+        ],
+        "filtered_text": "the dea number is {{{REDACTED-dea-number}}}."
+      },
+      "rationale": [
+        "A DEA number is two letters and seven digits.",
+        "The last digit is a check digit: the last digit of the first, third, and fifth digits added to twice the second, fourth, and sixth."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "dea-number/letter-and-nine",
+      "text": "the dea number is A91234563.",
+      "expect": {
+        "spans": [
+          {
+            "start": 18,
+            "end": 27,
+            "type": "dea-number",
+            "text": "A91234563"
+          }
+        ],
+        "filtered_text": "the dea number is {{{REDACTED-dea-number}}}."
+      },
+      "rationale": [
+        "A business can have a 9 in place of the second letter.",
+        "The last digit is a check digit: the last digit of the first, third, and fifth digits added to twice the second, fourth, and sixth."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "dea-number/negative-check-digit",
+      "text": "the code AB1234560 is not a dea number.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the code AB1234560 is not a dea number."
+      },
+      "rationale": [
+        "The last digit is a check digit: the last digit of the first, third, and fifth digits added to twice the second, fourth, and sixth.",
+        "This check digit is wrong, so the value is some other code."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "dea-number/negative-inside-longer-run",
+      "text": "the code AB12345637 is not a dea number.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the code AB12345637 is not a dea number."
+      },
+      "rationale": [
+        "The first nine characters pass the check, but they are part of a longer code."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "identifiers": {
+    "identifiers": [
+      {
+        "classification": "control",
+        "pattern": "\\b[0-9]{6}\\b",
+        "windowSize": 5,
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ]
+      }
+    ]
+  }
+}

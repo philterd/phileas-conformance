@@ -1,0 +1,9 @@
+{
+  "identifiers": {
+    "hospital": {
+      "terms": ["Kelbourne Regional Medical Center", "Ashfen General"],
+      "fuzzy": false,
+      "hospitalFilterStrategies": [ { "strategy": "REDACT" } ]
+    }
+  }
+}

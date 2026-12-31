@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "policy": "policies/email-address-redact.json",
+  "tags": [
+    "regex",
+    "email-address"
+  ],
+  "cases": [
+    {
+      "id": "email-address/non-ascii-local-part-latin",
+      "text": "Contact jürgen@example.de today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 25,
+            "type": "email-address",
+            "text": "jürgen@example.de"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "RFC 6531 allows letters outside ASCII before the @. A partly redacted address would leave the rest of the name in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/relaxed-non-ascii-local-part-latin",
+      "text": "Contact jürgen@example.de today.",
+      "policy": "policies/email-address-strict-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 25,
+            "type": "email-address",
+            "text": "jürgen@example.de"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "RFC 6531 allows letters outside ASCII before the @. A partly redacted address would leave the rest of the name in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/non-ascii-local-part-accented-dotted",
+      "text": "Contact josé.garcía@example.es today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 30,
+            "type": "email-address",
+            "text": "josé.garcía@example.es"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "RFC 6531 allows letters outside ASCII before the @. A partly redacted address would leave the rest of the name in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/relaxed-non-ascii-local-part-accented-dotted",
+      "text": "Contact josé.garcía@example.es today.",
+      "policy": "policies/email-address-strict-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 30,
+            "type": "email-address",
+            "text": "josé.garcía@example.es"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "RFC 6531 allows letters outside ASCII before the @. A partly redacted address would leave the rest of the name in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/non-ascii-local-part-cjk",
+      "text": "Contact 李雷@example.cn today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 21,
+            "type": "email-address",
+            "text": "李雷@example.cn"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "RFC 6531 allows letters outside ASCII before the @. A partly redacted address would leave the rest of the name in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/relaxed-non-ascii-local-part-cjk",
+      "text": "Contact 李雷@example.cn today.",
+      "policy": "policies/email-address-strict-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 21,
+            "type": "email-address",
+            "text": "李雷@example.cn"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "RFC 6531 allows letters outside ASCII before the @. A partly redacted address would leave the rest of the name in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/non-ascii-local-part-cyrillic",
+      "text": "Contact иван@example.com today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 24,
+            "type": "email-address",
+            "text": "иван@example.com"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "RFC 6531 allows letters outside ASCII before the @. A partly redacted address would leave the rest of the name in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/relaxed-non-ascii-local-part-cyrillic",
+      "text": "Contact иван@example.com today.",
+      "policy": "policies/email-address-strict-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 24,
+            "type": "email-address",
+            "text": "иван@example.com"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "RFC 6531 allows letters outside ASCII before the @. A partly redacted address would leave the rest of the name in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/non-ascii-local-part-kana",
+      "text": "あいうえお@example.com",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 17,
+            "type": "email-address",
+            "text": "あいうえお@example.com"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-email-address}}}"
+      },
+      "rationale": [
+        "RFC 6531 allows letters outside ASCII before the @. A partly redacted address would leave the rest of the name in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/non-ascii-domain-latin",
+      "text": "Contact user@bücher.de today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 22,
+            "type": "email-address",
+            "text": "user@bücher.de"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "A domain can hold letters outside ASCII, or their xn-- form. The span covers the whole domain, hyphens included."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/relaxed-non-ascii-domain-latin",
+      "text": "Contact user@bücher.de today.",
+      "policy": "policies/email-address-strict-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 22,
+            "type": "email-address",
+            "text": "user@bücher.de"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "A domain can hold letters outside ASCII, or their xn-- form. The span covers the whole domain, hyphens included."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/non-ascii-domain-cyrillic",
+      "text": "Contact user@пример.рф today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 22,
+            "type": "email-address",
+            "text": "user@пример.рф"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "A domain can hold letters outside ASCII, or their xn-- form. The span covers the whole domain, hyphens included."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/relaxed-non-ascii-domain-cyrillic",
+      "text": "Contact user@пример.рф today.",
+      "policy": "policies/email-address-strict-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 22,
+            "type": "email-address",
+            "text": "user@пример.рф"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "A domain can hold letters outside ASCII, or their xn-- form. The span covers the whole domain, hyphens included."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/non-ascii-domain-punycode-tld",
+      "text": "Contact user@example.xn--p1ai today.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 29,
+            "type": "email-address",
+            "text": "user@example.xn--p1ai"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "A domain can hold letters outside ASCII, or their xn-- form. The span covers the whole domain, hyphens included."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/relaxed-non-ascii-domain-punycode-tld",
+      "text": "Contact user@example.xn--p1ai today.",
+      "policy": "policies/email-address-strict-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 29,
+            "type": "email-address",
+            "text": "user@example.xn--p1ai"
+          }
+        ],
+        "filtered_text": "Contact {{{REDACTED-email-address}}} today."
+      },
+      "rationale": [
+        "A domain can hold letters outside ASCII, or their xn-- form. The span covers the whole domain, hyphens included."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "phoneNumber": {
+      "region": "GB",
+      "phoneNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

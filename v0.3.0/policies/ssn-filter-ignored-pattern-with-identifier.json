@@ -1,0 +1,28 @@
+{
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "ignoredPatterns": [
+        {
+          "name": "test-ssn",
+          "pattern": "123-45-6789"
+        }
+      ]
+    },
+    "identifiers": [
+      {
+        "identifierFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ],
+        "pattern": "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+        "classification": "case-number"
+      }
+    ]
+  }
+}

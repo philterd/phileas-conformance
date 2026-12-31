@@ -1,0 +1,16 @@
+{
+  "identifiers": {
+    "city": {
+      "terms": [
+        "Pease"
+      ],
+      "fuzzy": true,
+      "sensitivity": "auto",
+      "cityFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

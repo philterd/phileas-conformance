@@ -1,0 +1,14 @@
+{
+  "identifiers": {
+    "surname": {
+      "terms": [
+        "Quillmarsh"
+      ],
+      "surnameFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

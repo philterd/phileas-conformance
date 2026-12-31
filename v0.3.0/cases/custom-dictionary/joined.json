@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "policy": "policies/custom-dictionary-joined.json",
+  "tags": [
+    "dictionary",
+    "custom-dictionary"
+  ],
+  "cases": [
+    {
+      "id": "custom-dictionary/joined-after-colon",
+      "text": "codename:Redwood",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 16,
+            "type": "custom-dictionary",
+            "text": "Redwood"
+          }
+        ],
+        "filtered_text": "codename:{{{REDACTED-custom-dictionary}}}"
+      },
+      "rationale": [
+        "Someone who lists a term expects it to be found, and forms often have no space after a label.",
+        "The span covers only the term, so the punctuation and the other text stay."
+      ],
+      "since": "0.3.0"
+    },
+    {
+      "id": "custom-dictionary/joined-before-slash",
+      "text": "Redwood/Lee",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 7,
+            "type": "custom-dictionary",
+            "text": "Redwood"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-custom-dictionary}}}/Lee"
+      },
+      "rationale": [
+        "Someone who lists a term expects it to be found, whatever punctuation joins it to the text beside it.",
+        "The span covers only the term, so the punctuation and the other text stay."
+      ],
+      "since": "0.3.0"
+    },
+    {
+      "id": "custom-dictionary/joined-before-hyphen",
+      "text": "Redwood-Lee",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 7,
+            "type": "custom-dictionary",
+            "text": "Redwood"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-custom-dictionary}}}-Lee"
+      },
+      "rationale": [
+        "Someone who lists a term expects it to be found, whatever punctuation joins it to the text beside it.",
+        "The policy also lists 'Redwood-Pine', which this is not, so only 'Redwood' matches.",
+        "The span covers only the term, so the punctuation and the other text stay."
+      ],
+      "since": "0.3.0"
+    },
+    {
+      "id": "custom-dictionary/joined-before-comma",
+      "text": "Redwood,Lee",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 7,
+            "type": "custom-dictionary",
+            "text": "Redwood"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-custom-dictionary}}},Lee"
+      },
+      "rationale": [
+        "Someone who lists a term expects it to be found, whatever punctuation joins it to the text beside it.",
+        "The span covers only the term, so the punctuation and the other text stay."
+      ],
+      "since": "0.3.0"
+    },
+    {
+      "id": "custom-dictionary/joined-after-period",
+      "text": "memo.Redwood",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 12,
+            "type": "custom-dictionary",
+            "text": "Redwood"
+          }
+        ],
+        "filtered_text": "memo.{{{REDACTED-custom-dictionary}}}"
+      },
+      "rationale": [
+        "Someone who lists a term expects it to be found, whatever punctuation joins it to the text beside it.",
+        "The span covers only the term, so the punctuation and the other text stay."
+      ],
+      "since": "0.3.0"
+    },
+    {
+      "id": "custom-dictionary/joined-two-terms",
+      "text": "Redwood/Redwood",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 7,
+            "type": "custom-dictionary",
+            "text": "Redwood"
+          },
+          {
+            "start": 8,
+            "end": 15,
+            "type": "custom-dictionary",
+            "text": "Redwood"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-custom-dictionary}}}/{{{REDACTED-custom-dictionary}}}"
+      },
+      "rationale": [
+        "Someone who lists a term expects it to be found, whatever punctuation joins it to the text beside it.",
+        "Each occurrence is a value of its own, so finding the first must not hide the second."
+      ],
+      "since": "0.3.0"
+    },
+    {
+      "id": "custom-dictionary/joined-several-words",
+      "text": "codename:Blue Harrier",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 21,
+            "type": "custom-dictionary",
+            "text": "Blue Harrier"
+          }
+        ],
+        "filtered_text": "codename:{{{REDACTED-custom-dictionary}}}"
+      },
+      "rationale": [
+        "Someone who lists a term expects it to be found, and forms often have no space after a label.",
+        "A term of several words is one value, so punctuation before its first word does not stop it matching."
+      ],
+      "since": "0.3.0"
+    },
+    {
+      "id": "custom-dictionary/joined-term-with-hyphen",
+      "text": "codename:Redwood-Pine",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 21,
+            "type": "custom-dictionary",
+            "text": "Redwood-Pine"
+          }
+        ],
+        "filtered_text": "codename:{{{REDACTED-custom-dictionary}}}"
+      },
+      "rationale": [
+        "Someone who lists a term expects it to be found, and forms often have no space after a label.",
+        "A term that contains punctuation is matched whole, so 'Redwood-Pine' is one value and not 'Redwood' with '-Pine' left over."
+      ],
+      "since": "0.3.0"
+    },
+    {
+      "id": "custom-dictionary/joined-in-web-address",
+      "text": "see example.com/redwood",
+      "expect": {
+        "spans": [
+          {
+            "start": 16,
+            "end": 23,
+            "type": "custom-dictionary",
+            "text": "redwood"
+          }
+        ],
+        "filtered_text": "see example.com/{{{REDACTED-custom-dictionary}}}"
+      },
+      "rationale": [
+        "Someone who lists a term expects it to be found, whatever punctuation joins it to the text beside it.",
+        "A web address can carry the term as readily as a sentence can, and matching is case insensitive.",
+        "The span covers only the term, so the punctuation and the other text stay."
+      ],
+      "since": "0.3.0"
+    },
+    {
+      "id": "custom-dictionary/negative-joined-longer-word",
+      "text": "codename:Redwoods",
+      "expect": {
+        "spans": [],
+        "filtered_text": "codename:Redwoods"
+      },
+      "rationale": [
+        "A letter, digit, or underscore beside a term makes it part of a longer word, which is not the term.",
+        "The colon starts a new word, but that word is 'Redwoods', and exact matching allows no edits."
+      ],
+      "since": "0.3.0"
+    },
+    {
+      "id": "custom-dictionary/negative-joined-underscore",
+      "text": "a/Redwood_2",
+      "expect": {
+        "spans": [],
+        "filtered_text": "a/Redwood_2"
+      },
+      "rationale": [
+        "A letter, digit, or underscore beside a term makes it part of a longer word, which is not the term.",
+        "The slash bounds the term on one side only; the underscore joins it to '2' on the other."
+      ],
+      "since": "0.3.0"
+    }
+  ]
+}

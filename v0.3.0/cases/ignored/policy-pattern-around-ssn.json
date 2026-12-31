@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "policy": "policies/policy-ignored-pattern-around-ssn.json",
+  "tags": [
+    "ignored",
+    "policy"
+  ],
+  "cases": [
+    {
+      "id": "ignored/policy-pattern-around-ssn",
+      "text": "Account ACCT 123-45-6789 is closed.",
+      "expect": {
+        "spans": [
+          {
+            "start": 13,
+            "end": 24,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "Account ACCT {{{REDACTED-ssn}}} is closed."
+      },
+      "rationale": [
+        "A value on the policy's lists changes no text, so it does not hide a value another filter finds inside it. The inner value is still sensitive."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

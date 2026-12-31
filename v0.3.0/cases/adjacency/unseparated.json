@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "policy": "policies/ssn-redact.json",
+  "tags": [
+    "adjacency",
+    "integration",
+    "leak"
+  ],
+  "cases": [
+    {
+      "id": "adjacency/unseparated-pair",
+      "text": "123-45-6789123-45-6789",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 11,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 11,
+            "end": 22,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "{{{REDACTED-ssn}}}{{{REDACTED-ssn}}}"
+      },
+      "rationale": [
+        "Two SSNs written with no separator must both be redacted, leaving no digits behind.",
+        "Each is its own span, because each is its own value. A strategy that derives the replacement from the value (an HMAC token, a consistent or mapped replacement) must give each SSN its own token, so that the two can still be told apart, and matched to the same SSN elsewhere, after redaction. One span over the run would make two people's SSNs a single token.",
+        "Separating the same two values with a space or comma gives the same two spans (see adjacency/separated)."
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "id": "adjacency/unseparated-separators-differ",
+      "text": "id 123-45-6789123456789 x",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 14,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 14,
+            "end": 23,
+            "type": "ssn",
+            "text": "123456789"
+          }
+        ],
+        "filtered_text": "id {{{REDACTED-ssn}}}{{{REDACTED-ssn}}} x"
+      },
+      "rationale": [
+        "When SSNs are written with nothing between them, each is a value and gets its own span, so replacements based on the value stay correct.",
+        "Each keeps its own separator."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "adjacency/unseparated-three",
+      "text": "id 123-45-6789234-56-7890345-67-8901 x",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 14,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 14,
+            "end": 25,
+            "type": "ssn",
+            "text": "234-56-7890"
+          },
+          {
+            "start": 25,
+            "end": 36,
+            "type": "ssn",
+            "text": "345-67-8901"
+          }
+        ],
+        "filtered_text": "id {{{REDACTED-ssn}}}{{{REDACTED-ssn}}}{{{REDACTED-ssn}}} x"
+      },
+      "rationale": [
+        "When SSNs are written with nothing between them, each is a value and gets its own span, so replacements based on the value stay correct."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "adjacency/negative-unseparated-twenty-digits",
+      "text": "id 12345678901234567890 x",
+      "expect": {
+        "spans": [],
+        "filtered_text": "id 12345678901234567890 x"
+      },
+      "rationale": [
+        "Twenty digits do not divide into SSNs, so the run is some other number."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

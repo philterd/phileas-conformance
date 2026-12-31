@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "tags": [
+    "regex",
+    "options",
+    "ein"
+  ],
+  "cases": [
+    {
+      "id": "ein/valid-prefixes-rejects-unissued-prefix",
+      "text": "EIN 07-1234567 ok",
+      "policy": "policies/ein-valid-prefixes-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "EIN 07-1234567 ok"
+      },
+      "rationale": [
+        "onlyValidPrefixes is true: the IRS does not issue EINs with the prefix 07, so the value is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ein/valid-prefixes-keeps-issued-prefix",
+      "text": "EIN 12-3456789 ok",
+      "policy": "policies/ein-valid-prefixes-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 14,
+            "type": "ein",
+            "text": "12-3456789"
+          }
+        ],
+        "filtered_text": "EIN {{{REDACTED-ein}}} ok"
+      },
+      "rationale": [
+        "onlyValidPrefixes is true, and 12 is a prefix the IRS issues, so the value is detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ein/any-prefix",
+      "text": "EIN 07-1234567 ok",
+      "policy": "policies/ein-valid-prefixes-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 14,
+            "type": "ein",
+            "text": "07-1234567"
+          }
+        ],
+        "filtered_text": "EIN {{{REDACTED-ein}}} ok"
+      },
+      "rationale": [
+        "onlyValidPrefixes is false: the same value as ein/valid-prefixes-rejects-unissued-prefix is detected by its format alone."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "identifiers": {
+    "date": {
+      "dateFilterStrategies": [
+        {
+          "strategy": "SHIFT",
+          "shiftDays": 3,
+          "shiftMonths": 2,
+          "shiftYears": -1
+        }
+      ]
+    }
+  }
+}

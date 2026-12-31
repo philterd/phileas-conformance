@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "dictionaries": [
+      {
+        "classification": "project-codename",
+        "terms": ["Redwood", "Blue Harrier", "Redwood-Pine"],
+        "fuzzy": false,
+        "customFilterStrategies": [ { "strategy": "REDACT" } ]
+      }
+    ]
+  }
+}

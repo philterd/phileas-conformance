@@ -1,0 +1,681 @@
+{
+  "schema": 1,
+  "tags": [
+    "strategies",
+    "hash"
+  ],
+  "cases": [
+    {
+      "id": "strategies/hmac-normalized-credit-card",
+      "text": "cards 4111 1111 1111 1111 and 4111-1111-1111-1111 and 4111111111111111",
+      "policy": "policies/credit-card-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 25,
+            "type": "credit-card",
+            "text": "4111 1111 1111 1111"
+          },
+          {
+            "start": 30,
+            "end": 49,
+            "type": "credit-card",
+            "text": "4111-1111-1111-1111"
+          },
+          {
+            "start": 54,
+            "end": 70,
+            "type": "credit-card",
+            "text": "4111111111111111"
+          }
+        ],
+        "filtered_text": "cards b9a296a413d12fc6 and b9a296a413d12fc6 and b9a296a413d12fc6"
+      },
+      "rationale": [
+        "A card number keeps only its digits, so one card gets one token however its digits are grouped.",
+        "Normalized to '4111111111111111', whose token is b9a296a413d12fc6."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-ein",
+      "text": "EIN 12-3456789",
+      "policy": "policies/ein-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 14,
+            "type": "ein",
+            "text": "12-3456789"
+          }
+        ],
+        "filtered_text": "EIN e14a1195aad4a72f"
+      },
+      "rationale": [
+        "An EIN keeps only its digits, so its token is that of the number without its hyphen, as a system may store it. Nine digits with no hyphen are not an EIN by their shape alone, so only the hyphenated form is in the text.",
+        "Normalized to '123456789', whose token is e14a1195aad4a72f."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-zip-code",
+      "text": "zip codes 12345-6789 and 123456789 and 12345",
+      "policy": "policies/zip-code-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 20,
+            "type": "zip-code",
+            "text": "12345-6789"
+          },
+          {
+            "start": 25,
+            "end": 34,
+            "type": "zip-code",
+            "text": "123456789"
+          },
+          {
+            "start": 39,
+            "end": 44,
+            "type": "zip-code",
+            "text": "12345"
+          }
+        ],
+        "filtered_text": "zip codes e14a1195aad4a72f and e14a1195aad4a72f and b78388f83744bd1e"
+      },
+      "rationale": [
+        "A ZIP code keeps only its digits, so a ZIP+4 gets one token with and without its hyphen. The five-digit code covers a larger area, so it is a different value and gets a different token.",
+        "Normalized to '123456789', whose token is e14a1195aad4a72f and to '12345', whose token is b78388f83744bd1e."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-iban-code",
+      "text": "accounts gb82 west 1234 5698 7654 32 and GB82WEST12345698765432.",
+      "policy": "policies/iban-code-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 36,
+            "type": "iban-code",
+            "text": "gb82 west 1234 5698 7654 32"
+          },
+          {
+            "start": 41,
+            "end": 63,
+            "type": "iban-code",
+            "text": "GB82WEST12345698765432"
+          }
+        ],
+        "filtered_text": "accounts b10e95a22aa5a578 and b10e95a22aa5a578."
+      },
+      "rationale": [
+        "An IBAN keeps only its letters and digits, upper-cased. Banks print it in groups of four, and systems store it without spaces.",
+        "Normalized to 'GB82WEST12345698765432', whose token is b10e95a22aa5a578."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-vin",
+      "text": "vehicles 1hgcm82633a004352 and 1HGCM82633A004352",
+      "policy": "policies/vin-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 26,
+            "type": "vin",
+            "text": "1hgcm82633a004352"
+          },
+          {
+            "start": 31,
+            "end": 48,
+            "type": "vin",
+            "text": "1HGCM82633A004352"
+          }
+        ],
+        "filtered_text": "vehicles 22bdccea9005b5a1 and 22bdccea9005b5a1"
+      },
+      "rationale": [
+        "A VIN is upper-cased, since its letters mean the same in either case.",
+        "Normalized to '1HGCM82633A004352', whose token is 22bdccea9005b5a1."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-tracking-number",
+      "text": "UPS tracking number 1Z 999 AA1 01 2345 6784 and UPS tracking number 1Z999AA10123456784",
+      "policy": "policies/tracking-number-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 20,
+            "end": 43,
+            "type": "tracking-number",
+            "text": "1Z 999 AA1 01 2345 6784"
+          },
+          {
+            "start": 68,
+            "end": 86,
+            "type": "tracking-number",
+            "text": "1Z999AA10123456784"
+          }
+        ],
+        "filtered_text": "UPS tracking number 20de50c2e1fd254a and UPS tracking number 20de50c2e1fd254a"
+      },
+      "rationale": [
+        "A tracking number keeps only its letters and digits, so the printed form with spaces gets the token of the form without them.",
+        "Normalized to '1Z999AA10123456784', whose token is 20de50c2e1fd254a."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-mac-address",
+      "text": "devices 00:1A:2B:3C:4D:5E and 00-1a-2b-3c-4d-5e",
+      "policy": "policies/mac-address-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 25,
+            "type": "mac-address",
+            "text": "00:1A:2B:3C:4D:5E"
+          },
+          {
+            "start": 30,
+            "end": 47,
+            "type": "mac-address",
+            "text": "00-1a-2b-3c-4d-5e"
+          }
+        ],
+        "filtered_text": "devices 7337b2b296f83c50 and 7337b2b296f83c50"
+      },
+      "rationale": [
+        "A MAC address keeps only its hexadecimal digits, lowercased, so it gets one token with colons or hyphens and in either case.",
+        "Normalized to '001a2b3c4d5e', whose token is 7337b2b296f83c50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-mac-address-contextual-forms",
+      "text": "MAC address 001a.2b3c.4d5e and MAC address 001A2B3C4D5E",
+      "policy": "policies/mac-address-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 26,
+            "type": "mac-address",
+            "text": "001a.2b3c.4d5e"
+          },
+          {
+            "start": 43,
+            "end": 55,
+            "type": "mac-address",
+            "text": "001A2B3C4D5E"
+          }
+        ],
+        "filtered_text": "MAC address 7337b2b296f83c50 and MAC address 7337b2b296f83c50"
+      },
+      "rationale": [
+        "The Cisco and unseparated forms, which need the contextual term, get the token of the same address written with colons in strategies/hmac-normalized-mac-address.",
+        "Normalized to '001a2b3c4d5e', whose token is 7337b2b296f83c50."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-email-address",
+      "text": "write to Jane.Doe@Example.com or jane.doe@example.com",
+      "policy": "policies/email-address-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 29,
+            "type": "email-address",
+            "text": "Jane.Doe@Example.com"
+          },
+          {
+            "start": 33,
+            "end": 53,
+            "type": "email-address",
+            "text": "jane.doe@example.com"
+          }
+        ],
+        "filtered_text": "write to 6d478d476eced4d4 or 6d478d476eced4d4"
+      },
+      "rationale": [
+        "An email address is lowercased, since mail systems treat the two as one mailbox.",
+        "Normalized to 'jane.doe@example.com', whose token is 6d478d476eced4d4."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-first-name",
+      "text": "found Thrandia and THRANDIA here",
+      "policy": "policies/first-name-terms-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 14,
+            "type": "first-name",
+            "text": "Thrandia"
+          },
+          {
+            "start": 19,
+            "end": 27,
+            "type": "first-name",
+            "text": "THRANDIA"
+          }
+        ],
+        "filtered_text": "found 0b158b0d5969e1b5 and 0b158b0d5969e1b5 here"
+      },
+      "rationale": [
+        "A name is lowercased, so a form that writes names in capitals gets the same token as one that does not.",
+        "Normalized to 'thrandia', whose token is 0b158b0d5969e1b5."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-surname",
+      "text": "found Thrackmoor and THRACKMOOR here",
+      "policy": "policies/surname-terms-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 16,
+            "type": "surname",
+            "text": "Thrackmoor"
+          },
+          {
+            "start": 21,
+            "end": 31,
+            "type": "surname",
+            "text": "THRACKMOOR"
+          }
+        ],
+        "filtered_text": "found 1d08913f80fccd98 and 1d08913f80fccd98 here"
+      },
+      "rationale": [
+        "A name is lowercased, so a form that writes names in capitals gets the same token as one that does not.",
+        "Normalized to 'thrackmoor', whose token is 1d08913f80fccd98."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-city",
+      "text": "found Morvaton Falls and MORVATON FALLS here",
+      "policy": "policies/city-terms-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 20,
+            "type": "city",
+            "text": "Morvaton Falls"
+          },
+          {
+            "start": 25,
+            "end": 39,
+            "type": "city",
+            "text": "MORVATON FALLS"
+          }
+        ],
+        "filtered_text": "found 8dcfa3cd2a4ee49b and 8dcfa3cd2a4ee49b here"
+      },
+      "rationale": [
+        "A name is lowercased, so a form that writes names in capitals gets the same token as one that does not.",
+        "Normalized to 'morvaton falls', whose token is 8dcfa3cd2a4ee49b."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-county",
+      "text": "found Quillmarsh Vale and QUILLMARSH VALE here",
+      "policy": "policies/county-terms-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 21,
+            "type": "county",
+            "text": "Quillmarsh Vale"
+          },
+          {
+            "start": 26,
+            "end": 41,
+            "type": "county",
+            "text": "QUILLMARSH VALE"
+          }
+        ],
+        "filtered_text": "found dea8f05c245600b0 and dea8f05c245600b0 here"
+      },
+      "rationale": [
+        "A name is lowercased, so a form that writes names in capitals gets the same token as one that does not.",
+        "Normalized to 'quillmarsh vale', whose token is dea8f05c245600b0."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-state",
+      "text": "found Nordavia West and NORDAVIA WEST here",
+      "policy": "policies/state-terms-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 19,
+            "type": "state",
+            "text": "Nordavia West"
+          },
+          {
+            "start": 24,
+            "end": 37,
+            "type": "state",
+            "text": "NORDAVIA WEST"
+          }
+        ],
+        "filtered_text": "found eb0ae193f911a0ab and eb0ae193f911a0ab here"
+      },
+      "rationale": [
+        "A name is lowercased, so a form that writes names in capitals gets the same token as one that does not.",
+        "Normalized to 'nordavia west', whose token is eb0ae193f911a0ab."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-hospital",
+      "text": "found Ashfen General and ASHFEN GENERAL here",
+      "policy": "policies/hospital-terms-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 20,
+            "type": "hospital",
+            "text": "Ashfen General"
+          },
+          {
+            "start": 25,
+            "end": 39,
+            "type": "hospital",
+            "text": "ASHFEN GENERAL"
+          }
+        ],
+        "filtered_text": "found 3fa59b4ab944adfe and 3fa59b4ab944adfe here"
+      },
+      "rationale": [
+        "A name is lowercased, so a form that writes names in capitals gets the same token as one that does not.",
+        "Normalized to 'ashfen general', whose token is 3fa59b4ab944adfe."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-surname-final-sigma",
+      "text": "found ΝΙΚΟΣ and Νικος and νικοσ here",
+      "policy": "policies/surname-final-sigma-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 11,
+            "type": "surname",
+            "text": "ΝΙΚΟΣ"
+          },
+          {
+            "start": 16,
+            "end": 21,
+            "type": "surname",
+            "text": "Νικος"
+          },
+          {
+            "start": 26,
+            "end": 31,
+            "type": "surname",
+            "text": "νικοσ"
+          }
+        ],
+        "filtered_text": "found 6a8626f5941efcc7 and 6a8626f5941efcc7 and 6a8626f5941efcc7 here"
+      },
+      "rationale": [
+        "Greek writes a small sigma as ς (U+03C2) at the end of a word and as σ (U+03C3) elsewhere. Runtimes differ on which one a capital Σ becomes, so every ς is replaced with σ after lowercasing. The policy lists the name with each small sigma, so detection does not depend on that difference.",
+        "Normalized to 'νικοσ', whose token is 6a8626f5941efcc7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-identifier-final-sigma",
+      "text": "found ΝΙΚΟΣ and νικος here",
+      "policy": "policies/identifier-final-sigma-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 11,
+            "type": "id",
+            "text": "ΝΙΚΟΣ"
+          },
+          {
+            "start": 16,
+            "end": 21,
+            "type": "id",
+            "text": "νικος"
+          }
+        ],
+        "filtered_text": "found 6a8626f5941efcc7 and 6a8626f5941efcc7 here"
+      },
+      "rationale": [
+        "A custom identifier with caseSensitive false is lowercased, and a final sigma (U+03C2) is written as U+03C3, as for names. The pattern lists both cases, so detection does not depend on how a regex engine ignores the case of Greek letters.",
+        "Normalized to 'νικοσ', whose token is 6a8626f5941efcc7."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-fullwidth-digits",
+      "text": "codes １２３４５６ and 123456",
+      "policy": "policies/identifier-fullwidth-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 12,
+            "type": "id",
+            "text": "１２３４５６"
+          },
+          {
+            "start": 17,
+            "end": 23,
+            "type": "id",
+            "text": "123456"
+          }
+        ],
+        "filtered_text": "codes 3208c5c65614f51a and 3208c5c65614f51a"
+      },
+      "rationale": [
+        "Every value is converted with Unicode NFKC first, so fullwidth digits (U+FF10 to U+FF19) become ASCII digits. The built-in filters find only ASCII digits, so a custom identifier shows this.",
+        "Normalized to '123456', whose token is 3208c5c65614f51a."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-dictionary",
+      "text": "found ACME Corp and acme corp and ACME  Corp here",
+      "policy": "policies/custom-dictionary-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 15,
+            "type": "custom-dictionary",
+            "text": "ACME Corp"
+          },
+          {
+            "start": 20,
+            "end": 29,
+            "type": "custom-dictionary",
+            "text": "acme corp"
+          },
+          {
+            "start": 34,
+            "end": 44,
+            "type": "custom-dictionary",
+            "text": "ACME  Corp"
+          }
+        ],
+        "filtered_text": "found f602f85bdcbdc398 and f602f85bdcbdc398 and f602f85bdcbdc398 here"
+      },
+      "rationale": [
+        "A dictionary term is lowercased, with each run of whitespace as one space, so a term gets one token however it is capitalized and spaced.",
+        "Normalized to 'acme corp', whose token is f602f85bdcbdc398."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-full-name",
+      "text": "found John Smith and JOHN SMITH and John  Smith here",
+      "policy": "policies/custom-dictionary-names-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 16,
+            "type": "custom-dictionary",
+            "text": "John Smith"
+          },
+          {
+            "start": 21,
+            "end": 31,
+            "type": "custom-dictionary",
+            "text": "JOHN SMITH"
+          },
+          {
+            "start": 36,
+            "end": 47,
+            "type": "custom-dictionary",
+            "text": "John  Smith"
+          }
+        ],
+        "filtered_text": "found c7d05f56f228f568 and c7d05f56f228f568 and c7d05f56f228f568 here"
+      },
+      "rationale": [
+        "Capitalization and spacing do not make a different name. The filters that find full names use a model, which the corpus leaves out, so a dictionary, which has the same rule, supplies the name.",
+        "Normalized to 'john smith', whose token is c7d05f56f228f568."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-place-name",
+      "text": "found New York and NEW YORK here",
+      "policy": "policies/custom-dictionary-names-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 14,
+            "type": "custom-dictionary",
+            "text": "New York"
+          },
+          {
+            "start": 19,
+            "end": 27,
+            "type": "custom-dictionary",
+            "text": "NEW YORK"
+          }
+        ],
+        "filtered_text": "found f01cc9d6ac9e6acb and f01cc9d6ac9e6acb here"
+      },
+      "rationale": [
+        "The policy schema gives this place name as an example for city, which has the rule of a dictionary. A dictionary supplies it here, since a runtime may bundle it in its list of cities.",
+        "Normalized to 'new york', whose token is f01cc9d6ac9e6acb."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-name-order",
+      "text": "found Smith, John and John Smith here",
+      "policy": "policies/custom-dictionary-names-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 6,
+            "end": 17,
+            "type": "custom-dictionary",
+            "text": "Smith, John"
+          },
+          {
+            "start": 22,
+            "end": 32,
+            "type": "custom-dictionary",
+            "text": "John Smith"
+          }
+        ],
+        "filtered_text": "found c769d0b887588682 and c7d05f56f228f568 here"
+      },
+      "rationale": [
+        "Names are matched only by capitalization and spacing. Reordering the parts would need a guess about which one is the surname, so the two forms get different tokens.",
+        "Normalized to 'smith, john', whose token is c769d0b887588682 and to 'john smith', whose token is c7d05f56f228f568."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-phone-number",
+      "text": "call (215) 555-0123 or 215-555-0123 today",
+      "policy": "policies/phone-number-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 19,
+            "type": "phone-number",
+            "text": "(215) 555-0123"
+          },
+          {
+            "start": 23,
+            "end": 35,
+            "type": "phone-number",
+            "text": "215-555-0123"
+          }
+        ],
+        "filtered_text": "call 4330f82824848b7d or 56b82cbb87488d92 today"
+      },
+      "rationale": [
+        "A phone number only has surrounding whitespace removed. Deciding whether two forms are one number needs a region and an extension rule, so they get different tokens.",
+        "Normalized to '(215) 555-0123', whose token is 4330f82824848b7d and to '215-555-0123', whose token is 56b82cbb87488d92."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-normalized-bitcoin-address",
+      "text": "addresses 1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2 and 1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVn2",
+      "policy": "policies/bitcoin-address-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 10,
+            "end": 44,
+            "type": "bitcoin-address",
+            "text": "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2"
+          },
+          {
+            "start": 49,
+            "end": 83,
+            "type": "bitcoin-address",
+            "text": "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVn2"
+          }
+        ],
+        "filtered_text": "addresses 2ab7f9eede869b27 and 601206ee3be3a023"
+      },
+      "rationale": [
+        "Base58 uses upper and lower case as different digits, so two addresses that differ only in case are different addresses and get different tokens.",
+        "Normalized to '1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2', whose token is 2ab7f9eede869b27 and to '1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVn2', whose token is 601206ee3be3a023."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

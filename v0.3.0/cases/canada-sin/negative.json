@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "policy": "policies/canada-sin-redact.json",
+  "tags": [
+    "regex",
+    "canada-sin",
+    "negative"
+  ],
+  "cases": [
+    {
+      "id": "canada-sin/negative-luhn-invalid",
+      "text": "the number 123 456 789 is not a sin.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the number 123 456 789 is not a sin."
+      },
+      "rationale": [
+        "The grouping is right but the Luhn check fails, and the check is always run because nine digits in threes are common."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "canada-sin/negative-one-digit-off",
+      "text": "the number 046 454 287 is not a sin.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the number 046 454 287 is not a sin."
+      },
+      "rationale": [
+        "Only the check digit differs from a valid number, so this case passes only if the check is run."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "canada-sin/negative-inside-longer-run",
+      "text": "the number 04645428612 is not a sin.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "the number 04645428612 is not a sin."
+      },
+      "rationale": [
+        "The first nine digits pass the check, but they are part of a longer number."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

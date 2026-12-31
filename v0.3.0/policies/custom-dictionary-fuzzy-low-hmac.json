@@ -1,0 +1,25 @@
+{
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "dictionaries": [
+      {
+        "classification": "project-codename",
+        "terms": [
+          "Bluebird",
+          "Redwood",
+          "Harrier"
+        ],
+        "fuzzy": true,
+        "sensitivity": "low",
+        "customFilterStrategies": [
+          {
+            "strategy": "HMAC_SHA256_REPLACE",
+            "hmacLength": 16
+          }
+        ]
+      }
+    ]
+  }
+}

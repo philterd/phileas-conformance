@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "trackingNumber": {
+      "trackingNumberFilterStrategies": [
+        {
+          "strategy": "REDACT",
+          "redactionFormat": "[%t/%l]"
+        }
+      ]
+    }
+  }
+}

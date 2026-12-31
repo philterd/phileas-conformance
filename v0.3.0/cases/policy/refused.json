@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "tags": [
+    "policy",
+    "refused"
+  ],
+  "cases": [
+    {
+      "id": "policy/refused-single-equals",
+      "text": "number 123-45-6789",
+      "policy": "policies/refused-single-equals.json",
+      "expect": {
+        "refused": true
+      },
+      "rationale": [
+        "The form for equality is ==. philterd/phisql#58 settled that = is not a condition. Reading it as always true or always false would apply the wrong strategy without a sign."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "policy/refused-unparseable-condition",
+      "text": "number 123-45-6789",
+      "policy": "policies/refused-unparseable-condition.json",
+      "expect": {
+        "refused": true
+      },
+      "rationale": [
+        "A condition that cannot be read cannot be applied, and guessing would redact too little or too much."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "policy/refused-class-on-unsupported-filter",
+      "text": "number 123-45-6789",
+      "policy": "policies/refused-class-on-unsupported-filter.json",
+      "expect": {
+        "refused": true
+      },
+      "rationale": [
+        "An SSN has no classes, so the condition could never hold and the strategy would never apply (philterd/phisql#50)."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "policy/refused-unknown-class-in-class-cues",
+      "text": "Deliver to 12 Elm Street today.",
+      "policy": "policies/refused-unknown-class-in-class-cues.json",
+      "expect": {
+        "refused": true
+      },
+      "rationale": [
+        "'commercial' is not a class of a street address, so its cue words would be ignored (philterd/phisql#50)."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "policy/refused-class-cues-with-no-words",
+      "text": "Deliver to 12 Elm Street today.",
+      "policy": "policies/refused-class-cues-with-no-words.json",
+      "expect": {
+        "refused": true
+      },
+      "rationale": [
+        "A cue word with no letter or digit can never match (philterd/phisql#50)."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

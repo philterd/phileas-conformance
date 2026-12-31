@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "financialAccount": {
+      "financialAccountFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "windowSize": 2
+    }
+  }
+}

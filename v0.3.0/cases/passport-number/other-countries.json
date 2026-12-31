@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "policy": "policies/passport-number-redact.json",
+  "tags": [
+    "regex",
+    "passport-number"
+  ],
+  "cases": [
+    {
+      "id": "passport-number/canada",
+      "text": "passport number AB123456 issued",
+      "expect": {
+        "spans": [
+          {
+            "start": 16,
+            "end": 24,
+            "type": "passport-number",
+            "text": "AB123456"
+          }
+        ],
+        "filtered_text": "passport number {{{REDACTED-passport-number}}} issued"
+      },
+      "rationale": [
+        "A passport number has up to nine letters and digits (ICAO Doc 9303), and each country sets its own form. The cue word before it says what it is, and it is as sensitive as a US number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/india",
+      "text": "passport number J1234567 issued",
+      "expect": {
+        "spans": [
+          {
+            "start": 16,
+            "end": 24,
+            "type": "passport-number",
+            "text": "J1234567"
+          }
+        ],
+        "filtered_text": "passport number {{{REDACTED-passport-number}}} issued"
+      },
+      "rationale": [
+        "A passport number has up to nine letters and digits (ICAO Doc 9303), and each country sets its own form. The cue word before it says what it is, and it is as sensitive as a US number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/germany",
+      "text": "passport number C7F2K9X4T issued",
+      "expect": {
+        "spans": [
+          {
+            "start": 16,
+            "end": 25,
+            "type": "passport-number",
+            "text": "C7F2K9X4T"
+          }
+        ],
+        "filtered_text": "passport number {{{REDACTED-passport-number}}} issued"
+      },
+      "rationale": [
+        "A passport number has up to nine letters and digits (ICAO Doc 9303), and each country sets its own form. The cue word before it says what it is, and it is as sensitive as a US number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/france",
+      "text": "passport number 34AB56789 issued",
+      "expect": {
+        "spans": [
+          {
+            "start": 16,
+            "end": 25,
+            "type": "passport-number",
+            "text": "34AB56789"
+          }
+        ],
+        "filtered_text": "passport number {{{REDACTED-passport-number}}} issued"
+      },
+      "rationale": [
+        "A passport number has up to nine letters and digits (ICAO Doc 9303), and each country sets its own form. The cue word before it says what it is, and it is as sensitive as a US number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/spain",
+      "text": "passport number PAB654321 issued",
+      "expect": {
+        "spans": [
+          {
+            "start": 16,
+            "end": 25,
+            "type": "passport-number",
+            "text": "PAB654321"
+          }
+        ],
+        "filtered_text": "passport number {{{REDACTED-passport-number}}} issued"
+      },
+      "rationale": [
+        "A passport number has up to nine letters and digits (ICAO Doc 9303), and each country sets its own form. The cue word before it says what it is, and it is as sensitive as a US number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/netherlands",
+      "text": "passport number NW1234AB5 issued",
+      "expect": {
+        "spans": [
+          {
+            "start": 16,
+            "end": 25,
+            "type": "passport-number",
+            "text": "NW1234AB5"
+          }
+        ],
+        "filtered_text": "passport number {{{REDACTED-passport-number}}} issued"
+      },
+      "rationale": [
+        "A passport number has up to nine letters and digits (ICAO Doc 9303), and each country sets its own form. The cue word before it says what it is, and it is as sensitive as a US number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/philippines",
+      "text": "passport number P1234567A issued",
+      "expect": {
+        "spans": [
+          {
+            "start": 16,
+            "end": 25,
+            "type": "passport-number",
+            "text": "P1234567A"
+          }
+        ],
+        "filtered_text": "passport number {{{REDACTED-passport-number}}} issued"
+      },
+      "rationale": [
+        "A passport number has up to nine letters and digits (ICAO Doc 9303), and each country sets its own form. The cue word before it says what it is, and it is as sensitive as a US number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/sweden",
+      "text": "passport number 87654321 issued",
+      "expect": {
+        "spans": [
+          {
+            "start": 16,
+            "end": 24,
+            "type": "passport-number",
+            "text": "87654321"
+          }
+        ],
+        "filtered_text": "passport number {{{REDACTED-passport-number}}} issued"
+      },
+      "rationale": [
+        "A passport number has up to nine letters and digits (ICAO Doc 9303), and each country sets its own form. The cue word before it says what it is, and it is as sensitive as a US number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/us-nine-digits-after-cue",
+      "text": "passport number 123456789 issued",
+      "expect": {
+        "spans": [
+          {
+            "start": 16,
+            "end": 25,
+            "type": "passport-number",
+            "text": "123456789"
+          }
+        ],
+        "filtered_text": "passport number {{{REDACTED-passport-number}}} issued"
+      },
+      "rationale": [
+        "A passport number has up to nine letters and digits (ICAO Doc 9303), and each country sets its own form. The cue word before it says what it is, and it is as sensitive as a US number.",
+        "The US form is nine digits."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/other-country-json-key",
+      "text": "{\"passport_number\": \"C7F2K9X4T\"}",
+      "expect": {
+        "spans": [
+          {
+            "start": 21,
+            "end": 30,
+            "type": "passport-number",
+            "text": "C7F2K9X4T"
+          }
+        ],
+        "filtered_text": "{\"passport_number\": \"{{{REDACTED-passport-number}}}\"}"
+      },
+      "rationale": [
+        "A passport number has up to nine letters and digits (ICAO Doc 9303), and each country sets its own form. The cue word before it says what it is, and it is as sensitive as a US number.",
+        "A key in structured data is a cue word too."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/other-country-camel-case-key",
+      "text": "passportNumber=NW1234AB5",
+      "expect": {
+        "spans": [
+          {
+            "start": 15,
+            "end": 24,
+            "type": "passport-number",
+            "text": "NW1234AB5"
+          }
+        ],
+        "filtered_text": "passportNumber={{{REDACTED-passport-number}}}"
+      },
+      "rationale": [
+        "A passport number has up to nine letters and digits (ICAO Doc 9303), and each country sets its own form. The cue word before it says what it is, and it is as sensitive as a US number.",
+        "A key in structured data is a cue word too."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/negative-other-country-order-number",
+      "text": "order C7F2K9X4T shipped",
+      "expect": {
+        "spans": [],
+        "filtered_text": "order C7F2K9X4T shipped"
+      },
+      "rationale": [
+        "This shape also fits order and tracking codes, so it needs a cue word."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "passport-number/negative-other-country-reference",
+      "text": "ref NW1234AB5",
+      "expect": {
+        "spans": [],
+        "filtered_text": "ref NW1234AB5"
+      },
+      "rationale": [
+        "This shape also fits reference codes, so it needs a cue word."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

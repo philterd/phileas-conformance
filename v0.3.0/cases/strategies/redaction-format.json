@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "tags": [
+    "strategies",
+    "redact"
+  ],
+  "cases": [
+    {
+      "id": "strategies/redaction-format-type",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-redaction-format.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn [ssn]"
+      },
+      "rationale": [
+        "A custom redactionFormat replaces the default {{{REDACTED-%t}}}, with %t the filter type."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/redaction-format-empty-label",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-redaction-format-label.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn <ssn:>"
+      },
+      "rationale": [
+        "%l is the classification of the filter that found the value. The SSN filter has none, so %l is replaced with an empty string rather than left in the output."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/redaction-format-tracking-carrier",
+      "text": "tracking 1Z9YF1280343418566",
+      "policy": "policies/tracking-number-redaction-format-label.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 9,
+            "end": 27,
+            "type": "tracking-number",
+            "text": "1Z9YF1280343418566"
+          }
+        ],
+        "filtered_text": "tracking [tracking-number/ups]"
+      },
+      "rationale": [
+        "For a tracking number, %l is the carrier, here ups for a 1Z number."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/redaction-format-identifier-classification",
+      "text": "see ACCT-482913 now",
+      "policy": "policies/identifier-redaction-format-label.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "id",
+            "text": "ACCT-482913"
+          }
+        ],
+        "filtered_text": "see [account] now"
+      },
+      "rationale": [
+        "For a custom identifier, %l is its classification."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

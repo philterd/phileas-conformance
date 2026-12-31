@@ -1,0 +1,19 @@
+{
+  "hmac": {
+    "key": "test-key"
+  },
+  "identifiers": {
+    "state": {
+      "terms": [
+        "Nordavia West"
+      ],
+      "fuzzy": false,
+      "stateFilterStrategies": [
+        {
+          "strategy": "HMAC_SHA256_REPLACE",
+          "hmacLength": 16
+        }
+      ]
+    }
+  }
+}

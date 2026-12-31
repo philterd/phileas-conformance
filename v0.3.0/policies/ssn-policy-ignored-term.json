@@ -1,0 +1,19 @@
+{
+  "ignored": [
+    {
+      "name": "known-test-value",
+      "terms": [
+        "123-45-6789"
+      ]
+    }
+  ],
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

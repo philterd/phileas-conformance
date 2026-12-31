@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "policy": "policies/cue-words-added.json",
+  "tags": [
+    "regex",
+    "cue-word"
+  ],
+  "cases": [
+    {
+      "id": "medical-record-number/added-cue-word",
+      "text": "Patient No. 00482913 admitted.",
+      "expect": {
+        "spans": [
+          {
+            "start": 12,
+            "end": 20,
+            "type": "medical-record-number",
+            "text": "00482913"
+          }
+        ],
+        "filtered_text": "Patient No. {{{REDACTED-medical-record-number}}} admitted."
+      },
+      "rationale": [
+        "The policy adds \"patient no.\" to the default cue words. Punctuation ending a cue word is optional in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "medical-record-number/default-cue-word-kept",
+      "text": "MRN: 00482913 admitted.",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 13,
+            "type": "medical-record-number",
+            "text": "00482913"
+          }
+        ],
+        "filtered_text": "MRN: {{{REDACTED-medical-record-number}}} admitted."
+      },
+      "rationale": [
+        "Cue words in the policy are added to the defaults, which stay in use unless defaultCueWords is false."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

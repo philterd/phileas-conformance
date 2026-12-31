@@ -1,0 +1,14 @@
+{
+  "identifiers": {
+    "financialAccount": {
+      "financialAccountFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "cueWords": [
+        "escrow"
+      ]
+    }
+  }
+}

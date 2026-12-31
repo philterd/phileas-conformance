@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "phoneNumber": {
+      "phoneNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "leniency": "POSSIBLE"
+    }
+  }
+}

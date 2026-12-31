@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "policy": "policies/date-condition-birthdate.json",
+  "tags": [
+    "conditions",
+    "date"
+  ],
+  "cases": [
+    {
+      "id": "conditions/birthdate-born-on",
+      "text": "Pat Avery was born on 04/12/1961 in Dover.",
+      "expect": {
+        "spans": [
+          {
+            "start": 22,
+            "end": 32,
+            "type": "date",
+            "text": "04/12/1961"
+          }
+        ],
+        "filtered_text": "Pat Avery was born on 1961 in Dover."
+      },
+      "rationale": [
+        "'born on' before a date says it is a birth date, so it takes the strategy whose condition is token is \"birthdate\"."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/birthdate-dob-label",
+      "text": "DOB: 04/12/1961",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 15,
+            "type": "date",
+            "text": "04/12/1961"
+          }
+        ],
+        "filtered_text": "DOB: 1961"
+      },
+      "rationale": [
+        "'DOB' is the usual field label for a birth date. Case and the punctuation after it do not matter."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/birthdate-cue-after-date",
+      "text": "04/12/1961 is the date of birth on file.",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 10,
+            "type": "date",
+            "text": "04/12/1961"
+          }
+        ],
+        "filtered_text": "1961 is the date of birth on file."
+      },
+      "rationale": [
+        "The words that say what a date is can follow it, so the window covers both sides of the date."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/birthdate-hearing-falls-through",
+      "text": "The hearing is set for 03/02/2026 at noon.",
+      "expect": {
+        "spans": [
+          {
+            "start": 23,
+            "end": 33,
+            "type": "date",
+            "text": "03/02/2026"
+          }
+        ],
+        "filtered_text": "The hearing is set for {{{REDACTED-date}}} at noon."
+      },
+      "rationale": [
+        "No word near a hearing date says it is a birth date, so the condition is not satisfied and the next strategy applies."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/birthdate-filing-falls-through",
+      "text": "This motion was filed on 03/02/2026 with the clerk.",
+      "expect": {
+        "spans": [
+          {
+            "start": 25,
+            "end": 35,
+            "type": "date",
+            "text": "03/02/2026"
+          }
+        ],
+        "filtered_text": "This motion was filed on {{{REDACTED-date}}} with the clerk."
+      },
+      "rationale": [
+        "A filing date is not a birth date. Distinguishing the two is what the condition is for: FRCP 5.2 reduces only birth dates to the year."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/birthdate-death-falls-through",
+      "text": "Pat Avery died on 04/12/2021 in Dover.",
+      "expect": {
+        "spans": [
+          {
+            "start": 18,
+            "end": 28,
+            "type": "date",
+            "text": "04/12/2021"
+          }
+        ],
+        "filtered_text": "Pat Avery died on {{{REDACTED-date}}} in Dover."
+      },
+      "rationale": [
+        "A death date is not a birth date, so token is \"birthdate\" is not satisfied."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "conditions/birthdate-each-date-classified-separately",
+      "text": "Pat Avery, born on 04/12/1961, has a hearing scheduled in the main building on 03/02/2026.",
+      "expect": {
+        "spans": [
+          {
+            "start": 19,
+            "end": 29,
+            "type": "date",
+            "text": "04/12/1961"
+          },
+          {
+            "start": 79,
+            "end": 89,
+            "type": "date",
+            "text": "03/02/2026"
+          }
+        ],
+        "filtered_text": "Pat Avery, born on 1961, has a hearing scheduled in the main building on {{{REDACTED-date}}}."
+      },
+      "rationale": [
+        "Each date is decided from its own surrounding words, so two dates in one sentence can take different strategies."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

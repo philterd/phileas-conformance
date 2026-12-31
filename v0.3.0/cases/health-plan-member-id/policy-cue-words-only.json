@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "policy": "policies/cue-words-only-policy.json",
+  "tags": [
+    "regex",
+    "cue-word"
+  ],
+  "cases": [
+    {
+      "id": "health-plan-member-id/only-policy-cue-word",
+      "text": "Plan ID XJH4827193 on file.",
+      "expect": {
+        "spans": [
+          {
+            "start": 8,
+            "end": 18,
+            "type": "health-plan-member-id",
+            "text": "XJH4827193"
+          }
+        ],
+        "filtered_text": "Plan ID {{{REDACTED-health-plan-member-id}}} on file."
+      },
+      "rationale": [
+        "defaultCueWords is false, and the policy's own cue word still finds the value."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "health-plan-member-id/default-cue-word-off",
+      "text": "Member ID: XJH4827193 on file.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Member ID: XJH4827193 on file."
+      },
+      "rationale": [
+        "defaultCueWords is false, so \"member ID\" is no longer a cue word."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

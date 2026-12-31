@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "policy": "policies/custom-dictionary-fuzzy-low-hmac.json",
+  "tags": [
+    "dictionary",
+    "custom-dictionary",
+    "fuzzy",
+    "hash"
+  ],
+  "cases": [
+    {
+      "id": "custom-dictionary/fuzzy-hmac",
+      "text": "Redwod then lunch",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 6,
+            "type": "custom-dictionary",
+            "text": "Redwod"
+          }
+        ],
+        "filtered_text": "8f726f869d6989bb then lunch"
+      },
+      "rationale": [
+        "The misspelling is within the edits low allows, and its token is computed from the word as written."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "custom-dictionary/fuzzy-hmac-before-comma",
+      "text": "Redwod, then lunch",
+      "expect": {
+        "spans": [
+          {
+            "start": 0,
+            "end": 6,
+            "type": "custom-dictionary",
+            "text": "Redwod"
+          }
+        ],
+        "filtered_text": "8f726f869d6989bb, then lunch"
+      },
+      "rationale": [
+        "Punctuation beside a word belongs to the sentence, not to the word, so it is not an edit and is not replaced.",
+        "A misspelled word gets the same token whatever punctuation is beside it, so counts and joins on tokens hold."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "custom-dictionary/fuzzy-hmac-in-parentheses",
+      "text": "the project (Redwod) ships",
+      "expect": {
+        "spans": [
+          {
+            "start": 13,
+            "end": 19,
+            "type": "custom-dictionary",
+            "text": "Redwod"
+          }
+        ],
+        "filtered_text": "the project (8f726f869d6989bb) ships"
+      },
+      "rationale": [
+        "Punctuation beside a word belongs to the sentence, not to the word, so it is not an edit and is not replaced.",
+        "A misspelled word gets the same token whatever punctuation is beside it, so counts and joins on tokens hold."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

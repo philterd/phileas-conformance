@@ -1,0 +1,9 @@
+{
+  "identifiers": {
+    "firstName": {
+      "terms": ["Thrandia", "Melisor", "Quorlan"],
+      "fuzzy": false,
+      "firstNameFilterStrategies": [ { "strategy": "REDACT" } ]
+    }
+  }
+}

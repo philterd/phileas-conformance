@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "REDACT",
+          "condition": "token is \"residential\""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "tags": [
+    "regex",
+    "options",
+    "email-address"
+  ],
+  "cases": [
+    {
+      "id": "email-address/strict-rejects-trailing-dot",
+      "text": "mail pat.@example.com ok",
+      "policy": "policies/email-address-strict-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mail pat.@example.com ok"
+      },
+      "rationale": [
+        "onlyStrictMatches is true: a local part ending in a dot is not a valid unquoted address (RFC 5322), so it is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/relaxed-keeps-trailing-dot",
+      "text": "mail pat.@example.com ok",
+      "policy": "policies/email-address-strict-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 21,
+            "type": "email-address",
+            "text": "pat.@example.com"
+          }
+        ],
+        "filtered_text": "mail {{{REDACTED-email-address}}} ok"
+      },
+      "rationale": [
+        "onlyStrictMatches is false: the relaxed pattern detects the same value as email-address/strict-rejects-trailing-dot, as mail software often accepts it."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/valid-tlds-rejects-unknown-tld",
+      "text": "mail pat@example.zzzq ok",
+      "policy": "policies/email-address-valid-tlds-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mail pat@example.zzzq ok"
+      },
+      "rationale": [
+        "onlyValidTLDs is true: zzzq is not a top-level domain in the IANA list, so the address is not detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/valid-tlds-keeps-known-tld",
+      "text": "mail pat@example.com ok",
+      "policy": "policies/email-address-valid-tlds-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 20,
+            "type": "email-address",
+            "text": "pat@example.com"
+          }
+        ],
+        "filtered_text": "mail {{{REDACTED-email-address}}} ok"
+      },
+      "rationale": [
+        "onlyValidTLDs is true, and com is in the IANA list, so the address is detected."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/any-tld",
+      "text": "mail pat@example.zzzq ok",
+      "policy": "policies/email-address-valid-tlds-false.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 21,
+            "type": "email-address",
+            "text": "pat@example.zzzq"
+          }
+        ],
+        "filtered_text": "mail {{{REDACTED-email-address}}} ok"
+      },
+      "rationale": [
+        "onlyValidTLDs is false: the same address as email-address/valid-tlds-rejects-unknown-tld is detected whatever its top-level domain."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/valid-tlds-keeps-uppercase-domain",
+      "text": "mail PAT@EXAMPLE.COM ok",
+      "policy": "policies/email-address-valid-tlds-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 20,
+            "type": "email-address",
+            "text": "PAT@EXAMPLE.COM"
+          }
+        ],
+        "filtered_text": "mail {{{REDACTED-email-address}}} ok"
+      },
+      "rationale": [
+        "Domain names are not case-sensitive, so an address has a valid top-level domain when its lowercase form does. The span keeps the address as written."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/valid-tlds-keeps-mixed-case-domain",
+      "text": "mail pat@Example.Com ok",
+      "policy": "policies/email-address-valid-tlds-true.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 5,
+            "end": 20,
+            "type": "email-address",
+            "text": "pat@Example.Com"
+          }
+        ],
+        "filtered_text": "mail {{{REDACTED-email-address}}} ok"
+      },
+      "rationale": [
+        "Domain names are not case-sensitive, so an address has a valid top-level domain when its lowercase form does. The span keeps the address as written."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/valid-tlds-rejects-unknown-uppercase-tld",
+      "text": "mail PAT@EXAMPLE.ZZZQ ok",
+      "policy": "policies/email-address-valid-tlds-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mail PAT@EXAMPLE.ZZZQ ok"
+      },
+      "rationale": [
+        "An unknown top-level domain is rejected whatever its case."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/relaxed-ignores-ipv6-literal",
+      "text": "mail x@[IPv6:2001:db8::1] ok",
+      "policy": "policies/email-address-strict-false.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mail x@[IPv6:2001:db8::1] ok"
+      },
+      "rationale": [
+        "With onlyStrictMatches off, the relaxed pattern expects a domain name and has no address literal."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "email-address/valid-tlds-rejects-ipv6-literal",
+      "text": "mail x@[IPv6:::1] ok",
+      "policy": "policies/email-address-valid-tlds-true.json",
+      "expect": {
+        "spans": [],
+        "filtered_text": "mail x@[IPv6:::1] ok"
+      },
+      "rationale": [
+        "A literal has no top-level domain, so onlyValidTLDs rejects it."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

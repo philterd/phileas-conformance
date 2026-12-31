@@ -1,0 +1,1016 @@
+{
+  "version": "0.3.0",
+  "cases": 1336,
+  "files": [
+    {
+      "path": "cases/adjacency/separated.json",
+      "type": "adjacency",
+      "cases": 2
+    },
+    {
+      "path": "cases/adjacency/unseparated.json",
+      "type": "adjacency",
+      "cases": 4
+    },
+    {
+      "path": "cases/age/ignored.json",
+      "type": "age",
+      "cases": 2
+    },
+    {
+      "path": "cases/age/labeled.json",
+      "type": "age",
+      "cases": 18
+    },
+    {
+      "path": "cases/age/negative.json",
+      "type": "age",
+      "cases": 7
+    },
+    {
+      "path": "cases/age/numeric-forms.json",
+      "type": "age",
+      "cases": 14
+    },
+    {
+      "path": "cases/age/word-forms.json",
+      "type": "age",
+      "cases": 10
+    },
+    {
+      "path": "cases/bank-routing-number/formats.json",
+      "type": "bank-routing-number",
+      "cases": 3
+    },
+    {
+      "path": "cases/bank-routing-number/negative.json",
+      "type": "bank-routing-number",
+      "cases": 4
+    },
+    {
+      "path": "cases/bank-routing-number/prefixes.json",
+      "type": "bank-routing-number",
+      "cases": 17
+    },
+    {
+      "path": "cases/bitcoin-address/formats.json",
+      "type": "bitcoin-address",
+      "cases": 4
+    },
+    {
+      "path": "cases/bitcoin-address/negative.json",
+      "type": "bitcoin-address",
+      "cases": 2
+    },
+    {
+      "path": "cases/canada-sin/formats.json",
+      "type": "canada-sin",
+      "cases": 5
+    },
+    {
+      "path": "cases/canada-sin/negative.json",
+      "type": "canada-sin",
+      "cases": 3
+    },
+    {
+      "path": "cases/canada-sin/prefixes.json",
+      "type": "canada-sin",
+      "cases": 5
+    },
+    {
+      "path": "cases/canada-sin/separators.json",
+      "type": "canada-sin",
+      "cases": 4
+    },
+    {
+      "path": "cases/city/fuzzy.json",
+      "type": "city",
+      "cases": 4
+    },
+    {
+      "path": "cases/city/terms.json",
+      "type": "city",
+      "cases": 4
+    },
+    {
+      "path": "cases/conditions/address-class-policies.json",
+      "type": "conditions",
+      "cases": 6
+    },
+    {
+      "path": "cases/conditions/address-class.json",
+      "type": "conditions",
+      "cases": 9
+    },
+    {
+      "path": "cases/conditions/age-number.json",
+      "type": "conditions",
+      "cases": 6
+    },
+    {
+      "path": "cases/conditions/all-conditional.json",
+      "type": "conditions",
+      "cases": 2
+    },
+    {
+      "path": "cases/conditions/confidence.json",
+      "type": "conditions",
+      "cases": 6
+    },
+    {
+      "path": "cases/conditions/context-other.json",
+      "type": "conditions",
+      "cases": 1
+    },
+    {
+      "path": "cases/conditions/context.json",
+      "type": "conditions",
+      "cases": 1
+    },
+    {
+      "path": "cases/conditions/date-birthdate-or-deathdate.json",
+      "type": "conditions",
+      "cases": 3
+    },
+    {
+      "path": "cases/conditions/date-birthdate-window.json",
+      "type": "conditions",
+      "cases": 2
+    },
+    {
+      "path": "cases/conditions/date-birthdate.json",
+      "type": "conditions",
+      "cases": 7
+    },
+    {
+      "path": "cases/conditions/date-deathdate.json",
+      "type": "conditions",
+      "cases": 4
+    },
+    {
+      "path": "cases/conditions/date-not-birthdate.json",
+      "type": "conditions",
+      "cases": 2
+    },
+    {
+      "path": "cases/conditions/date-not-deathdate.json",
+      "type": "conditions",
+      "cases": 2
+    },
+    {
+      "path": "cases/conditions/no-strategies.json",
+      "type": "conditions",
+      "cases": 1
+    },
+    {
+      "path": "cases/conditions/operators.json",
+      "type": "conditions",
+      "cases": 4
+    },
+    {
+      "path": "cases/conditions/population.json",
+      "type": "conditions",
+      "cases": 2
+    },
+    {
+      "path": "cases/conditions/token-no-match.json",
+      "type": "conditions",
+      "cases": 1
+    },
+    {
+      "path": "cases/conditions/token.json",
+      "type": "conditions",
+      "cases": 1
+    },
+    {
+      "path": "cases/conditions/zip-code-class.json",
+      "type": "conditions",
+      "cases": 4
+    },
+    {
+      "path": "cases/confidence/patterns.json",
+      "type": "confidence",
+      "cases": 52
+    },
+    {
+      "path": "cases/config/post-filters.json",
+      "type": "config",
+      "cases": 6
+    },
+    {
+      "path": "cases/config/splitting.json",
+      "type": "config",
+      "cases": 4
+    },
+    {
+      "path": "cases/county/common-words.json",
+      "type": "county",
+      "cases": 4
+    },
+    {
+      "path": "cases/county/terms.json",
+      "type": "county",
+      "cases": 3
+    },
+    {
+      "path": "cases/credit-card/formats.json",
+      "type": "credit-card",
+      "cases": 10
+    },
+    {
+      "path": "cases/credit-card/issuers.json",
+      "type": "credit-card",
+      "cases": 16
+    },
+    {
+      "path": "cases/credit-card/lengths.json",
+      "type": "credit-card",
+      "cases": 8
+    },
+    {
+      "path": "cases/credit-card/negative.json",
+      "type": "credit-card",
+      "cases": 11
+    },
+    {
+      "path": "cases/credit-card/options.json",
+      "type": "credit-card",
+      "cases": 8
+    },
+    {
+      "path": "cases/credit-card/separators.json",
+      "type": "credit-card",
+      "cases": 17
+    },
+    {
+      "path": "cases/crypto/fpe.json",
+      "type": "crypto",
+      "cases": 2
+    },
+    {
+      "path": "cases/crypto/replace.json",
+      "type": "crypto",
+      "cases": 1
+    },
+    {
+      "path": "cases/currency/adversarial.json",
+      "type": "currency",
+      "cases": 18
+    },
+    {
+      "path": "cases/currency/formats.json",
+      "type": "currency",
+      "cases": 6
+    },
+    {
+      "path": "cases/currency/international.json",
+      "type": "currency",
+      "cases": 23
+    },
+    {
+      "path": "cases/currency/names.json",
+      "type": "currency",
+      "cases": 9
+    },
+    {
+      "path": "cases/custom-dictionary/exact.json",
+      "type": "custom-dictionary",
+      "cases": 6
+    },
+    {
+      "path": "cases/custom-dictionary/fuzzy-hmac.json",
+      "type": "custom-dictionary",
+      "cases": 3
+    },
+    {
+      "path": "cases/custom-dictionary/fuzzy.json",
+      "type": "custom-dictionary",
+      "cases": 8
+    },
+    {
+      "path": "cases/custom-dictionary/joined.json",
+      "type": "custom-dictionary",
+      "cases": 11
+    },
+    {
+      "path": "cases/date/day-of-month.json",
+      "type": "date",
+      "cases": 7
+    },
+    {
+      "path": "cases/date/delimiters.json",
+      "type": "date",
+      "cases": 10
+    },
+    {
+      "path": "cases/date/loose-matching.json",
+      "type": "date",
+      "cases": 13
+    },
+    {
+      "path": "cases/date/month-name-forms.json",
+      "type": "date",
+      "cases": 19
+    },
+    {
+      "path": "cases/date/more-forms.json",
+      "type": "date",
+      "cases": 15
+    },
+    {
+      "path": "cases/date/negative.json",
+      "type": "date",
+      "cases": 2
+    },
+    {
+      "path": "cases/date/numeric-forms.json",
+      "type": "date",
+      "cases": 14
+    },
+    {
+      "path": "cases/date/options.json",
+      "type": "date",
+      "cases": 3
+    },
+    {
+      "path": "cases/dea-number/check-digit.json",
+      "type": "dea-number",
+      "cases": 4
+    },
+    {
+      "path": "cases/degenerate/empty-document.json",
+      "type": "degenerate",
+      "cases": 1
+    },
+    {
+      "path": "cases/degenerate/inputs.json",
+      "type": "degenerate",
+      "cases": 4
+    },
+    {
+      "path": "cases/device-identifier/cue-words.json",
+      "type": "device-identifier",
+      "cases": 6
+    },
+    {
+      "path": "cases/device-identifier/policy-cue-words-only.json",
+      "type": "device-identifier",
+      "cases": 3
+    },
+    {
+      "path": "cases/device-identifier/policy-cue-words.json",
+      "type": "device-identifier",
+      "cases": 2
+    },
+    {
+      "path": "cases/device-identifier/udi.json",
+      "type": "device-identifier",
+      "cases": 5
+    },
+    {
+      "path": "cases/drivers-license-number/contextual-terms.json",
+      "type": "drivers-license-number",
+      "cases": 6
+    },
+    {
+      "path": "cases/drivers-license-number/formats.json",
+      "type": "drivers-license-number",
+      "cases": 11
+    },
+    {
+      "path": "cases/drivers-license-number/printed-forms.json",
+      "type": "drivers-license-number",
+      "cases": 12
+    },
+    {
+      "path": "cases/drivers-license-number/state-forms.json",
+      "type": "drivers-license-number",
+      "cases": 8
+    },
+    {
+      "path": "cases/ein/formats.json",
+      "type": "ein",
+      "cases": 3
+    },
+    {
+      "path": "cases/ein/negative.json",
+      "type": "ein",
+      "cases": 4
+    },
+    {
+      "path": "cases/ein/options.json",
+      "type": "ein",
+      "cases": 3
+    },
+    {
+      "path": "cases/ein/separators.json",
+      "type": "ein",
+      "cases": 4
+    },
+    {
+      "path": "cases/email-address/formats.json",
+      "type": "email-address",
+      "cases": 22
+    },
+    {
+      "path": "cases/email-address/internationalized.json",
+      "type": "email-address",
+      "cases": 15
+    },
+    {
+      "path": "cases/email-address/negative.json",
+      "type": "email-address",
+      "cases": 11
+    },
+    {
+      "path": "cases/email-address/options.json",
+      "type": "email-address",
+      "cases": 10
+    },
+    {
+      "path": "cases/email-address/percent-encoded.json",
+      "type": "email-address",
+      "cases": 5
+    },
+    {
+      "path": "cases/financial-account/cue-words.json",
+      "type": "financial-account",
+      "cases": 14
+    },
+    {
+      "path": "cases/financial-account/formats.json",
+      "type": "financial-account",
+      "cases": 11
+    },
+    {
+      "path": "cases/financial-account/last-four.json",
+      "type": "financial-account",
+      "cases": 2
+    },
+    {
+      "path": "cases/financial-account/policy-cue-words.json",
+      "type": "financial-account",
+      "cases": 2
+    },
+    {
+      "path": "cases/financial-account/policy-patterns.json",
+      "type": "financial-account",
+      "cases": 3
+    },
+    {
+      "path": "cases/financial-account/several-numbers.json",
+      "type": "financial-account",
+      "cases": 11
+    },
+    {
+      "path": "cases/financial-account/window-size.json",
+      "type": "financial-account",
+      "cases": 2
+    },
+    {
+      "path": "cases/first-name/common-words.json",
+      "type": "first-name",
+      "cases": 4
+    },
+    {
+      "path": "cases/first-name/fuzzy.json",
+      "type": "first-name",
+      "cases": 3
+    },
+    {
+      "path": "cases/first-name/terms.json",
+      "type": "first-name",
+      "cases": 6
+    },
+    {
+      "path": "cases/health-plan-member-id/cue-words.json",
+      "type": "health-plan-member-id",
+      "cases": 7
+    },
+    {
+      "path": "cases/health-plan-member-id/policy-cue-words-only.json",
+      "type": "health-plan-member-id",
+      "cases": 2
+    },
+    {
+      "path": "cases/health-plan-member-id/policy-cue-words.json",
+      "type": "health-plan-member-id",
+      "cases": 2
+    },
+    {
+      "path": "cases/hospital/terms.json",
+      "type": "hospital",
+      "cases": 6
+    },
+    {
+      "path": "cases/iban-code/countries.json",
+      "type": "iban-code",
+      "cases": 40
+    },
+    {
+      "path": "cases/iban-code/formats.json",
+      "type": "iban-code",
+      "cases": 3
+    },
+    {
+      "path": "cases/iban-code/negative.json",
+      "type": "iban-code",
+      "cases": 2
+    },
+    {
+      "path": "cases/iban-code/options.json",
+      "type": "iban-code",
+      "cases": 5
+    },
+    {
+      "path": "cases/identifier/cue-words.json",
+      "type": "identifier",
+      "cases": 11
+    },
+    {
+      "path": "cases/identifier/default-pattern.json",
+      "type": "identifier",
+      "cases": 3
+    },
+    {
+      "path": "cases/identifier/negative.json",
+      "type": "identifier",
+      "cases": 2
+    },
+    {
+      "path": "cases/identifier/options.json",
+      "type": "identifier",
+      "cases": 4
+    },
+    {
+      "path": "cases/ignored/filter-ignored-patterns.json",
+      "type": "ignored",
+      "cases": 3
+    },
+    {
+      "path": "cases/ignored/filter-terms.json",
+      "type": "ignored",
+      "cases": 1
+    },
+    {
+      "path": "cases/ignored/policy-dictionary-term.json",
+      "type": "ignored",
+      "cases": 1
+    },
+    {
+      "path": "cases/ignored/policy-pattern-around-ssn.json",
+      "type": "ignored",
+      "cases": 1
+    },
+    {
+      "path": "cases/ignored/policy-patterns.json",
+      "type": "ignored",
+      "cases": 1
+    },
+    {
+      "path": "cases/ignored/policy-term-around-ssn.json",
+      "type": "ignored",
+      "cases": 2
+    },
+    {
+      "path": "cases/ignored/policy-terms.json",
+      "type": "ignored",
+      "cases": 1
+    },
+    {
+      "path": "cases/ignored/policy-url-pattern.json",
+      "type": "ignored",
+      "cases": 3
+    },
+    {
+      "path": "cases/ip-address/embedded-ipv4.json",
+      "type": "ip-address",
+      "cases": 7
+    },
+    {
+      "path": "cases/ip-address/formats.json",
+      "type": "ip-address",
+      "cases": 8
+    },
+    {
+      "path": "cases/ip-address/negative.json",
+      "type": "ip-address",
+      "cases": 5
+    },
+    {
+      "path": "cases/itin/boxes.json",
+      "type": "itin",
+      "cases": 5
+    },
+    {
+      "path": "cases/itin/formats.json",
+      "type": "itin",
+      "cases": 8
+    },
+    {
+      "path": "cases/itin/negative.json",
+      "type": "itin",
+      "cases": 6
+    },
+    {
+      "path": "cases/itin/ranges.json",
+      "type": "itin",
+      "cases": 6
+    },
+    {
+      "path": "cases/itin/separators.json",
+      "type": "itin",
+      "cases": 4
+    },
+    {
+      "path": "cases/mac-address/contextual-term.json",
+      "type": "mac-address",
+      "cases": 8
+    },
+    {
+      "path": "cases/mac-address/formats.json",
+      "type": "mac-address",
+      "cases": 3
+    },
+    {
+      "path": "cases/mac-address/negative.json",
+      "type": "mac-address",
+      "cases": 2
+    },
+    {
+      "path": "cases/mbi/format.json",
+      "type": "mbi",
+      "cases": 6
+    },
+    {
+      "path": "cases/medical-record-number/cue-words.json",
+      "type": "medical-record-number",
+      "cases": 17
+    },
+    {
+      "path": "cases/medical-record-number/policy-cue-words-only.json",
+      "type": "medical-record-number",
+      "cases": 2
+    },
+    {
+      "path": "cases/medical-record-number/policy-cue-words.json",
+      "type": "medical-record-number",
+      "cases": 2
+    },
+    {
+      "path": "cases/medical-record-number/window-size.json",
+      "type": "medical-record-number",
+      "cases": 2
+    },
+    {
+      "path": "cases/multi-filter/cue-word-overlaps.json",
+      "type": "multi-filter",
+      "cases": 10
+    },
+    {
+      "path": "cases/multi-filter/documents.json",
+      "type": "multi-filter",
+      "cases": 4
+    },
+    {
+      "path": "cases/multi-filter/financial-account-and-routing-number.json",
+      "type": "multi-filter",
+      "cases": 7
+    },
+    {
+      "path": "cases/multi-filter/financial-account-overlaps.json",
+      "type": "multi-filter",
+      "cases": 18
+    },
+    {
+      "path": "cases/multi-filter/itin-ssn.json",
+      "type": "multi-filter",
+      "cases": 3
+    },
+    {
+      "path": "cases/multi-filter/names.json",
+      "type": "multi-filter",
+      "cases": 2
+    },
+    {
+      "path": "cases/multi-filter/npi-phone.json",
+      "type": "multi-filter",
+      "cases": 2
+    },
+    {
+      "path": "cases/multiline/documents.json",
+      "type": "multiline",
+      "cases": 4
+    },
+    {
+      "path": "cases/npi/check-digit.json",
+      "type": "npi",
+      "cases": 5
+    },
+    {
+      "path": "cases/passport-number/cue-word.json",
+      "type": "passport-number",
+      "cases": 10
+    },
+    {
+      "path": "cases/passport-number/formats.json",
+      "type": "passport-number",
+      "cases": 2
+    },
+    {
+      "path": "cases/passport-number/other-countries.json",
+      "type": "passport-number",
+      "cases": 13
+    },
+    {
+      "path": "cases/pdf/preserve-unredacted-pages.json",
+      "type": "pdf",
+      "cases": 5
+    },
+    {
+      "path": "cases/phone-number-extension/formats.json",
+      "type": "phone-number-extension",
+      "cases": 2
+    },
+    {
+      "path": "cases/phone-number-extension/negative.json",
+      "type": "phone-number-extension",
+      "cases": 1
+    },
+    {
+      "path": "cases/phone-number/formats.json",
+      "type": "phone-number",
+      "cases": 14
+    },
+    {
+      "path": "cases/phone-number/leniency.json",
+      "type": "phone-number",
+      "cases": 8
+    },
+    {
+      "path": "cases/phone-number/negative.json",
+      "type": "phone-number",
+      "cases": 2
+    },
+    {
+      "path": "cases/phone-number/region.json",
+      "type": "phone-number",
+      "cases": 9
+    },
+    {
+      "path": "cases/policy/filter-enabled.json",
+      "type": "policy",
+      "cases": 1
+    },
+    {
+      "path": "cases/policy/filter-flags.json",
+      "type": "policy",
+      "cases": 1
+    },
+    {
+      "path": "cases/policy/refused.json",
+      "type": "policy",
+      "cases": 5
+    },
+    {
+      "path": "cases/priority/tie-break-order.json",
+      "type": "priority",
+      "cases": 1
+    },
+    {
+      "path": "cases/priority/tie-break.json",
+      "type": "priority",
+      "cases": 1
+    },
+    {
+      "path": "cases/reassembly/mixed-lengths.json",
+      "type": "reassembly",
+      "cases": 1
+    },
+    {
+      "path": "cases/section/delimited.json",
+      "type": "section",
+      "cases": 2
+    },
+    {
+      "path": "cases/ssn/boxes.json",
+      "type": "ssn",
+      "cases": 11
+    },
+    {
+      "path": "cases/ssn/formats.json",
+      "type": "ssn",
+      "cases": 16
+    },
+    {
+      "path": "cases/ssn/negative.json",
+      "type": "ssn",
+      "cases": 25
+    },
+    {
+      "path": "cases/ssn/separators.json",
+      "type": "ssn",
+      "cases": 6
+    },
+    {
+      "path": "cases/state/terms.json",
+      "type": "state",
+      "cases": 5
+    },
+    {
+      "path": "cases/strategies/abbreviate.json",
+      "type": "strategies",
+      "cases": 1
+    },
+    {
+      "path": "cases/strategies/date-shift.json",
+      "type": "strategies",
+      "cases": 6
+    },
+    {
+      "path": "cases/strategies/deterministic.json",
+      "type": "strategies",
+      "cases": 1
+    },
+    {
+      "path": "cases/strategies/hash.json",
+      "type": "strategies",
+      "cases": 5
+    },
+    {
+      "path": "cases/strategies/hmac-normalization.json",
+      "type": "strategies",
+      "cases": 24
+    },
+    {
+      "path": "cases/strategies/last-four-short-values.json",
+      "type": "strategies",
+      "cases": 12
+    },
+    {
+      "path": "cases/strategies/last-four.json",
+      "type": "strategies",
+      "cases": 1
+    },
+    {
+      "path": "cases/strategies/map-replace.json",
+      "type": "strategies",
+      "cases": 1
+    },
+    {
+      "path": "cases/strategies/random-replace.json",
+      "type": "strategies",
+      "cases": 5
+    },
+    {
+      "path": "cases/strategies/redaction-format.json",
+      "type": "strategies",
+      "cases": 4
+    },
+    {
+      "path": "cases/strategies/static-replace.json",
+      "type": "strategies",
+      "cases": 1
+    },
+    {
+      "path": "cases/strategies/truncate-options.json",
+      "type": "strategies",
+      "cases": 5
+    },
+    {
+      "path": "cases/strategies/truncate.json",
+      "type": "strategies",
+      "cases": 1
+    },
+    {
+      "path": "cases/strategies/zip-code.json",
+      "type": "strategies",
+      "cases": 3
+    },
+    {
+      "path": "cases/street-address/formats.json",
+      "type": "street-address",
+      "cases": 15
+    },
+    {
+      "path": "cases/street-address/house-numbers-and-units.json",
+      "type": "street-address",
+      "cases": 11
+    },
+    {
+      "path": "cases/street-address/letters.json",
+      "type": "street-address",
+      "cases": 7
+    },
+    {
+      "path": "cases/street-address/line-breaks.json",
+      "type": "street-address",
+      "cases": 6
+    },
+    {
+      "path": "cases/street-address/negative.json",
+      "type": "street-address",
+      "cases": 4
+    },
+    {
+      "path": "cases/street-address/routes-and-boxes.json",
+      "type": "street-address",
+      "cases": 20
+    },
+    {
+      "path": "cases/street-address/secondary-unit.json",
+      "type": "street-address",
+      "cases": 6
+    },
+    {
+      "path": "cases/street-address/street-types.json",
+      "type": "street-address",
+      "cases": 5
+    },
+    {
+      "path": "cases/surname/capitalized.json",
+      "type": "surname",
+      "cases": 4
+    },
+    {
+      "path": "cases/surname/fuzzy.json",
+      "type": "surname",
+      "cases": 6
+    },
+    {
+      "path": "cases/surname/terms.json",
+      "type": "surname",
+      "cases": 12
+    },
+    {
+      "path": "cases/tracking-number/carriers.json",
+      "type": "tracking-number",
+      "cases": 9
+    },
+    {
+      "path": "cases/tracking-number/formats.json",
+      "type": "tracking-number",
+      "cases": 18
+    },
+    {
+      "path": "cases/tracking-number/negative.json",
+      "type": "tracking-number",
+      "cases": 10
+    },
+    {
+      "path": "cases/unicode/bmp.json",
+      "type": "unicode",
+      "cases": 3
+    },
+    {
+      "path": "cases/url/formats.json",
+      "type": "url",
+      "cases": 11
+    },
+    {
+      "path": "cases/url/negative.json",
+      "type": "url",
+      "cases": 2
+    },
+    {
+      "path": "cases/url/options.json",
+      "type": "url",
+      "cases": 3
+    },
+    {
+      "path": "cases/vin/formats.json",
+      "type": "vin",
+      "cases": 4
+    },
+    {
+      "path": "cases/vin/negative.json",
+      "type": "vin",
+      "cases": 5
+    },
+    {
+      "path": "cases/zip-code/formats.json",
+      "type": "zip-code",
+      "cases": 14
+    },
+    {
+      "path": "cases/zip-code/negative.json",
+      "type": "zip-code",
+      "cases": 8
+    },
+    {
+      "path": "cases/zip-code/options.json",
+      "type": "zip-code",
+      "cases": 3
+    },
+    {
+      "path": "cases/zip-code/plus-four-hyphens.json",
+      "type": "zip-code",
+      "cases": 9
+    },
+    {
+      "path": "cases/zip-code/strategy-key.json",
+      "type": "zip-code",
+      "cases": 2
+    }
+  ]
+}

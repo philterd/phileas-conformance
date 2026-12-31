@@ -1,0 +1,9 @@
+{
+  "identifiers": {
+    "city": {
+      "terms": ["Zzyzxville", "Morvaton"],
+      "fuzzy": false,
+      "cityFilterStrategies": [ { "strategy": "REDACT" } ]
+    }
+  }
+}

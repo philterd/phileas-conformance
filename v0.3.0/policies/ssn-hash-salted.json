@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "HASH_SHA256_REPLACE",
+          "salt": true
+        }
+      ]
+    }
+  }
+}

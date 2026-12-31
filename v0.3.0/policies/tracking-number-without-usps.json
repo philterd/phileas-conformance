@@ -1,0 +1,14 @@
+{
+  "identifiers": {
+    "trackingNumber": {
+      "trackingNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "ups": true,
+      "fedex": true,
+      "usps": false
+    }
+  }
+}

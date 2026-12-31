@@ -1,0 +1,12 @@
+{
+  "identifiers": {
+    "ein": {
+      "einFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "onlyValidPrefixes": false
+    }
+  }
+}

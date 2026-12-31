@@ -1,0 +1,14 @@
+{
+  "identifiers": {
+    "hospital": {
+      "terms": [
+        "Brindlewood Hospital"
+      ],
+      "hospitalFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

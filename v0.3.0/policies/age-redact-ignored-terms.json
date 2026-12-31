@@ -1,0 +1,18 @@
+{
+  "ignored": [
+    {
+      "name": "literal-age-phrase",
+      "terms": ["35yEaRs old"],
+      "caseSensitive": false
+    }
+  ],
+  "identifiers": {
+    "age": {
+      "ageFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

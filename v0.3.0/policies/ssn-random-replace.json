@@ -1,0 +1,11 @@
+{
+  "identifiers": {
+    "ssn": {
+      "ssnFilterStrategies": [
+        {
+          "strategy": "RANDOM_REPLACE"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "identifiers": {
+    "financialAccount": {
+      "financialAccountFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ],
+      "patterns": [
+        "\\b[A-Z]{2}[0-9]{8}\\b",
+        "\\b[0-9]{9} [0-9]{7}\\b"
+      ]
+    },
+    "bankRoutingNumber": {
+      "bankRoutingNumberFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "policy": "policies/date-redact.json",
+  "tags": [
+    "regex",
+    "date"
+  ],
+  "cases": [
+    {
+      "id": "date/hyphen-u2010",
+      "text": "on 15‐01‐1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 13,
+            "type": "date",
+            "text": "15‐01‐1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "Word processors and PDFs replace an ordinary hyphen with another character that looks the same, and OCR puts spaces around a delimiter. The date is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/non-breaking-hyphen",
+      "text": "on 15‑01‑1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 13,
+            "type": "date",
+            "text": "15‑01‑1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "Word processors and PDFs replace an ordinary hyphen with another character that looks the same, and OCR puts spaces around a delimiter. The date is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/figure-dash",
+      "text": "on 15‒01‒1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 13,
+            "type": "date",
+            "text": "15‒01‒1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "Word processors and PDFs replace an ordinary hyphen with another character that looks the same, and OCR puts spaces around a delimiter. The date is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/minus-sign",
+      "text": "on 15−01−1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 13,
+            "type": "date",
+            "text": "15−01−1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "Word processors and PDFs replace an ordinary hyphen with another character that looks the same, and OCR puts spaces around a delimiter. The date is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/soft-hyphen",
+      "text": "on 15­01­1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 13,
+            "type": "date",
+            "text": "15­01­1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "Word processors and PDFs replace an ordinary hyphen with another character that looks the same, and OCR puts spaces around a delimiter. The date is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/small-hyphen-minus",
+      "text": "on 15﹣01﹣1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 13,
+            "type": "date",
+            "text": "15﹣01﹣1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "Word processors and PDFs replace an ordinary hyphen with another character that looks the same, and OCR puts spaces around a delimiter. The date is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/fullwidth-hyphen-minus",
+      "text": "on 15－01－1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 13,
+            "type": "date",
+            "text": "15－01－1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "Word processors and PDFs replace an ordinary hyphen with another character that looks the same, and OCR puts spaces around a delimiter. The date is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/spaced-slashes",
+      "text": "on 01 / 15 / 1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 17,
+            "type": "date",
+            "text": "01 / 15 / 1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "Word processors and PDFs replace an ordinary hyphen with another character that looks the same, and OCR puts spaces around a delimiter. The date is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/spaced-hyphens",
+      "text": "on 01 - 15 - 1990 ok",
+      "expect": {
+        "spans": [
+          {
+            "start": 3,
+            "end": 17,
+            "type": "date",
+            "text": "01 - 15 - 1990"
+          }
+        ],
+        "filtered_text": "on {{{REDACTED-date}}} ok"
+      },
+      "rationale": [
+        "Word processors and PDFs replace an ordinary hyphen with another character that looks the same, and OCR puts spaces around a delimiter. The date is the same."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "date/negative-mixed-delimiters",
+      "text": "on 01/15-1990 ok",
+      "expect": {
+        "spans": [],
+        "filtered_text": "on 01/15-1990 ok"
+      },
+      "rationale": [
+        "A date has the same delimiter in both places, so two different ones do not make one."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

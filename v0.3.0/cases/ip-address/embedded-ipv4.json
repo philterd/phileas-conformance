@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "policy": "policies/ip-address-redact.json",
+  "tags": [
+    "regex",
+    "ip-address"
+  ],
+  "cases": [
+    {
+      "id": "ip-address/ipv6-embedded-ipv4-compressed-middle",
+      "text": "Connect to 2001:db8::ffff:192.0.2.1 now.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 35,
+            "type": "ip-address",
+            "text": "2001:db8::ffff:192.0.2.1"
+          }
+        ],
+        "filtered_text": "Connect to {{{REDACTED-ip-address}}} now."
+      },
+      "rationale": [
+        "RFC 4291 section 2.2 allows the last 32 bits of an IPv6 address to be written as an IPv4 address, with :: anywhere before it. It is one address. Redacting only the IPv4 part would leave the network prefix in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ip-address/ipv6-embedded-ipv4-five-groups",
+      "text": "Connect to 1:2:3:4:5::192.0.2.1 now.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 31,
+            "type": "ip-address",
+            "text": "1:2:3:4:5::192.0.2.1"
+          }
+        ],
+        "filtered_text": "Connect to {{{REDACTED-ip-address}}} now."
+      },
+      "rationale": [
+        "RFC 4291 section 2.2 allows the last 32 bits of an IPv6 address to be written as an IPv4 address, with :: anywhere before it. It is one address. Redacting only the IPv4 part would leave the network prefix in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ip-address/ipv6-embedded-ipv4-leading-compression",
+      "text": "Connect to ::1:2:192.0.2.1 now.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 26,
+            "type": "ip-address",
+            "text": "::1:2:192.0.2.1"
+          }
+        ],
+        "filtered_text": "Connect to {{{REDACTED-ip-address}}} now."
+      },
+      "rationale": [
+        "RFC 4291 section 2.2 allows the last 32 bits of an IPv6 address to be written as an IPv4 address, with :: anywhere before it. It is one address. Redacting only the IPv4 part would leave the network prefix in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ip-address/ipv6-embedded-ipv4-mapped",
+      "text": "Connect to ::ffff:192.0.2.1 now.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 27,
+            "type": "ip-address",
+            "text": "::ffff:192.0.2.1"
+          }
+        ],
+        "filtered_text": "Connect to {{{REDACTED-ip-address}}} now."
+      },
+      "rationale": [
+        "RFC 4291 section 2.2 allows the last 32 bits of an IPv6 address to be written as an IPv4 address, with :: anywhere before it. It is one address. Redacting only the IPv4 part would leave the network prefix in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ip-address/ipv6-embedded-ipv4-nat64",
+      "text": "Connect to 64:ff9b::192.0.2.33 now.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 30,
+            "type": "ip-address",
+            "text": "64:ff9b::192.0.2.33"
+          }
+        ],
+        "filtered_text": "Connect to {{{REDACTED-ip-address}}} now."
+      },
+      "rationale": [
+        "RFC 4291 section 2.2 allows the last 32 bits of an IPv6 address to be written as an IPv4 address, with :: anywhere before it. It is one address. Redacting only the IPv4 part would leave the network prefix in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ip-address/ipv6-embedded-ipv4-full",
+      "text": "Connect to 2001:db8:1:2:3:4:192.0.2.1 now.",
+      "expect": {
+        "spans": [
+          {
+            "start": 11,
+            "end": 37,
+            "type": "ip-address",
+            "text": "2001:db8:1:2:3:4:192.0.2.1"
+          }
+        ],
+        "filtered_text": "Connect to {{{REDACTED-ip-address}}} now."
+      },
+      "rationale": [
+        "RFC 4291 section 2.2 allows the last 32 bits of an IPv6 address to be written as an IPv4 address, with :: anywhere before it. It is one address. Redacting only the IPv4 part would leave the network prefix in the text."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "ip-address/negative-scope-operator",
+      "text": "Use std::vector here.",
+      "expect": {
+        "spans": [],
+        "filtered_text": "Use std::vector here."
+      },
+      "rationale": [
+        "Two colons in source code are not an address."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

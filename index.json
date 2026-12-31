@@ -1,6 +1,12 @@
 {
-  "latest": "0.2.0",
+  "latest": "0.3.0",
   "versions": [
+    {
+      "version": "0.3.0",
+      "manifest": "v0.3.0/manifest.json",
+      "zip": "v0.3.0/corpus.zip",
+      "sha256": "effb4d1d2e44176112df4e973b48f849821935e961a5f1b41b685c21be21260e"
+    },
     {
       "version": "0.2.0",
       "manifest": "v0.2.0/manifest.json",

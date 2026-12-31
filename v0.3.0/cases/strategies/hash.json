@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "tags": [
+    "strategies",
+    "hash"
+  ],
+  "cases": [
+    {
+      "id": "strategies/hmac-normalized-ssn",
+      "text": "ssn 123-45-6789 and 123456789",
+      "policy": "policies/ssn-hmac.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 20,
+            "end": 29,
+            "type": "ssn",
+            "text": "123456789"
+          }
+        ],
+        "filtered_text": "ssn e14a1195aad4a72f97667b742568d0ee633965278be016a958608e486e3dc662 and e14a1195aad4a72f97667b742568d0ee633965278be016a958608e486e3dc662"
+      },
+      "rationale": [
+        "The HMAC is reproducible outside Phileas: HMAC-SHA256 over the normalized value's UTF-8 bytes, with the key test-key's UTF-8 bytes as the key, written as lowercase hex. In Python, hmac.new(b\"test-key\", b\"123456789\", hashlib.sha256).hexdigest().",
+        "An SSN is normalized to its digits first, so 123-45-6789 and 123456789 get the same token, which is what lets records be joined across documents."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-length",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-hmac-length-16.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn e14a1195aad4a72f"
+      },
+      "rationale": [
+        "hmacLength 16 keeps the first 16 hex characters of the same HMAC as strategies/hmac-normalized-ssn."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hmac-format",
+      "text": "ssn 123-45-6789",
+      "policy": "policies/ssn-hmac-format.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn [ssn-e14a1195aad4a72f]"
+      },
+      "rationale": [
+        "hmacFormat [%t-%h] writes the filter type and the token, so a reader can tell what kind of value a token replaced."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hash-unsalted",
+      "text": "ssn 123-45-6789 and 123-45-6789",
+      "policy": "policies/ssn-hash.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 20,
+            "end": 31,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "filtered_text": "ssn 01a54629efb952287e554eb23ef69c52097a75aecc0e3a93ca0855ab6d7a31a0 and 01a54629efb952287e554eb23ef69c52097a75aecc0e3a93ca0855ab6d7a31a0"
+      },
+      "rationale": [
+        "Without salt, HASH_SHA256_REPLACE replaces a value with the lowercase hex SHA-256 of the value as found, so it is reproducible: in Python, hashlib.sha256(b\"123-45-6789\").hexdigest().",
+        "Unlike HMAC_SHA256_REPLACE, the value is not normalized first."
+      ],
+      "since": "0.2.0"
+    },
+    {
+      "id": "strategies/hash-salted",
+      "text": "ssn 123-45-6789 and 123-45-6789",
+      "policy": "policies/ssn-hash-salted.json",
+      "expect": {
+        "spans": [
+          {
+            "start": 4,
+            "end": 15,
+            "type": "ssn",
+            "text": "123-45-6789"
+          },
+          {
+            "start": 20,
+            "end": 31,
+            "type": "ssn",
+            "text": "123-45-6789"
+          }
+        ],
+        "properties": [
+          "original-absent",
+          "replacement-differs"
+        ]
+      },
+      "rationale": [
+        "With salt, a random salt is added to each value before hashing, so the hash cannot be reproduced and is asserted by property.",
+        "consistent-within-document is deliberately not asserted: each occurrence is salted separately."
+      ],
+      "since": "0.2.0"
+    }
+  ]
+}

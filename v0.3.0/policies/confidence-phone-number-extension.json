@@ -1,0 +1,11 @@
+{
+  "identifiers": {
+    "phoneNumberExtension": {
+      "phoneNumberExtensionFilterStrategies": [
+        {
+          "strategy": "REDACT"
+        }
+      ]
+    }
+  }
+}

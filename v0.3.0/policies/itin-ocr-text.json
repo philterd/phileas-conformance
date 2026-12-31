@@ -1,0 +1,17 @@
+{
+  "config": {
+    "ocr": {
+      "textSource": "ocr"
+    }
+  },
+  "identifiers": {
+    "itin": {
+      "itinFilterStrategies": [
+        {
+          "strategy": "REDACT",
+          "redactionFormat": "{{{REDACTED-%t}}}"
+        }
+      ]
+    }
+  }
+}

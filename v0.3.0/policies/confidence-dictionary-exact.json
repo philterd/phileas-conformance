@@ -1,0 +1,16 @@
+{
+  "identifiers": {
+    "dictionaries": [
+      {
+        "terms": [
+          "Redwood"
+        ],
+        "customFilterStrategies": [
+          {
+            "strategy": "REDACT"
+          }
+        ]
+      }
+    ]
+  }
+}
